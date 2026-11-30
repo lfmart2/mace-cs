@@ -9,6 +9,7 @@ Pipeline, one function per step:
     embed_conformers     ETKDG 3D coordinates, cleaned up with the MMFF94 force field
     conformer_to_atoms   one RDKit conformer -> ASE Atoms
     check_spin_parity    can this (charge, multiplicity) exist for this molecule?
+    make_calculator      tblite calculator for one state (also used by sampling.py)
     xtb_single_point     GFN2-xTB energy (eV) and forces (eV/A) with tblite
     structure_hash       SHA-256 fingerprint of (structure, state, method settings)
     label_structure      runs one single point; returns a labelled record or a quarantine record
@@ -113,6 +114,14 @@ def check_spin_parity(atoms: Atoms, charge: int, multiplicity: int) -> None:
         raise ValueError(f"{n_electrons} electrons cannot have multiplicity {multiplicity}")
 
 
+def make_calculator(charge: int, multiplicity: int, settings: dict | None = None):
+    """A tblite GFN2-xTB ASE calculator for one electronic state, with the project settings."""
+    from tblite.ase import TBLite   # imported here so the structure code works without tblite
+
+    settings = {**XTB_SETTINGS, **(settings or {})}
+    return TBLite(charge=charge, multiplicity=multiplicity, verbosity=0, **settings)
+
+
 def xtb_single_point(atoms: Atoms, charge: int, multiplicity: int,
                      settings: dict | None = None) -> tuple[float, np.ndarray]:
     """GFN2-xTB energy (eV) and forces (eV/A) for one structure in one electronic state.
@@ -121,11 +130,8 @@ def xtb_single_point(atoms: Atoms, charge: int, multiplicity: int,
     any non-finite number in the result, is turned into XTBFailure so the caller can
     quarantine the structure instead of losing it.
     """
-    from tblite.ase import TBLite   # imported here so the structure code works without tblite
-
-    settings = {**XTB_SETTINGS, **(settings or {})}
     work = atoms.copy()            # never attach a calculator to the caller's object
-    work.calc = TBLite(charge=charge, multiplicity=multiplicity, verbosity=0, **settings)
+    work.calc = make_calculator(charge, multiplicity, settings)
     try:
         energy = float(work.get_potential_energy())
         forces = np.array(work.get_forces(), dtype=float)
@@ -165,18 +171,20 @@ class Outcome:
 
 
 def label_structure(atoms: Atoms, mol_id: str, smiles: str, state: str, conf_id: int,
-                    outcome: Outcome, settings: dict | None = None) -> None:
+                    outcome: Outcome, settings: dict | None = None,
+                    extra: dict | None = None) -> None:
     """Label one structure in one state and append it to `outcome`.
 
     Success -> a copy of `atoms` with REF_energy, REF_forces, total_charge, total_spin and
-    provenance (mol_id, smiles, state, conf_id, hash, wall time) in atoms.info/arrays.
+    provenance (mol_id, smiles, state, conf_id, hash, wall time, plus anything in `extra`,
+    e.g. how the geometry was generated) in atoms.info/arrays.
     Failure -> a quarantine record with the reason and the coordinates, so the case can be
     inspected and rerun later. Nothing is dropped silently.
     """
     charge, mult = STATES[state]
     h = structure_hash(atoms, charge, mult, settings)
     meta = {"mol_id": mol_id, "smiles": smiles, "state": state, "conf_id": conf_id,
-            "total_charge": charge, "total_spin": mult, "hash": h}
+            "total_charge": charge, "total_spin": mult, "hash": h, **(extra or {})}
     try:
         check_spin_parity(atoms, charge, mult)
         t0 = time.perf_counter()
