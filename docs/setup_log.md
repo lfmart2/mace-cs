@@ -149,3 +149,16 @@ Harmless warnings printed during the run (not errors): the expected
 deprecated` FutureWarnings and TorchScript annotation UserWarnings from e3nn/MACE code
 compiled at model construction; "cuequivariance ... not available" (GPU-only acceleration
 library, irrelevant on CPU).
+
+## 2026-11-30: Git and GitHub (Step 7)
+
+- `sudo apt install git gh`; `gh auth login` (GitHub.com, HTTPS, browser device code).
+- Commit identity: GitHub noreply address (public repo), set with
+  `git config --global user.email "$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"')"`.
+- Repository layout: `env/` (environment.yml, lock files, env_record.json), `scripts/`
+  (record_env.py), `checks/` (check_builtin_embedding.py), `docs/` (this log, source notes).
+  `.gitignore` excludes caches, model files, checkpoints, logs and raw data/results.
+  The `prefix:` line (local install path) was removed from `environment.lock.yml`.
+- The GitHub repo had an initial commit, so the local history was merged in
+  (`git config --global pull.rebase false`; `git pull origin main --allow-unrelated-histories`),
+  then pushed to https://github.com/lfmart2/mace-cs (2026-11-30, ~09:45 CST).
