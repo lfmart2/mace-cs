@@ -65,10 +65,10 @@ matches the foundation's exactly, and everything else is re-initialised uniforml
 
 1. **E0 is per element and state-blind.** The neutral-versus-cation energy gap (an
    ionisation energy, several eV) must be learned by the network unless
-   `--use_embedding_readout True` is used. Whether model B (built-in) gets the embedding
+   `--use_embedding_readout True` is used. Whether the built-in model gets the embedding
    readout changes its parameter count and likely its accuracy on the cation. Pick one
    setting and state it.
-2. **Per-node one-hot vs built-in (corrected 2026-11-30).** My first note said these might
+2. **Per-node one-hot (model B) vs built-in (corrected 2026-11-30).** My first note said these might
    be near-duplicates. That was wrong for the obvious implementation. If the state one-hot is
    appended to `node_attrs` (the element one-hot), it reaches **every layer**: `node_attrs`
    feeds the self-connection `skip_tp` in each interaction block (`blocks.py` L1009, L1246)
@@ -79,7 +79,7 @@ matches the foundation's exactly, and everything else is re-initialised uniforml
    baseline than the built-in embedding. Caveats: the GPU cuEquivariance path takes
    `node_attrs.argmax` (`blocks.py` L504) and would silently ignore the state (irrelevant on
    CPU, but worth one line in the report), and how the one-hot is wired must be specified
-   exactly before it counts as model A.
+   exactly before it counts as model B.
 3. `emb_dim` adds parameters; match total parameter counts across models or report them.
 
 ## 6. Independent check
@@ -89,15 +89,24 @@ specs above and asserts: module present only with specs; energy changes with sta
 invariance per state; forces match finite differences; every embedding parameter receives a
 gradient. Run on the WSL2 machine on 2026-11-29: all five checks pass.
 
-## 7. Design decisions agreed with Fernando (2026-11-30, pending the Project Brief)
+## 7. Design decisions agreed with Fernando (2026-11-30)
 
-1. **Same energy offset for every state-aware model.** B runs with `--use_embedding_readout
-   True`; A and C get an equivalent per-element, per-state offset. Plain MACE has none
-   (state-blind baseline). Purpose: the constant part of the inter-state gap is handled
+Model labels follow the Bridging Plan (Project 1): **A** = unmodified MACE (no state),
+**B** = state one-hot on every node, **C** = FiLM (Fernando's modification), plus
+**Built-in** = MACE's own `embedding_specs` (added in the project scope). Earlier sections and
+the 2026-11-29/30 discussion used B for built-in and A for one-hot; the labels below are the
+correct ones.
+
+1. **Same energy offset for every state-aware model.** Built-in runs with
+   `--use_embedding_readout True`; B and C get an equivalent per-element, per-state offset.
+   A (plain MACE) has none (state-blind baseline). Purpose: the constant part of the inter-state gap is handled
    equally, so differences reflect how the state enters the layers (controls a confounder).
-2. **Model A = state one-hot appended to `node_attrs`.** It is per-layer (additive, via
-   learned weights), not a duplicate of B. Ladder: plain (none) → B (once, input) →
-   A (every layer, additive) → C (every layer, FiLM: h → γ(s)·h + β(s)). C may turn out no
-   better than A; that is reported as is. To be checked against the Brief's definition.
+2. **Model B = state one-hot appended to `node_attrs`.** It is per-layer (additive, via
+   learned weights), not a duplicate of Built-in. Ladder: A (none) → Built-in (once, input) →
+   B (every layer, additive) → C (every layer, FiLM: h → γ(s)·h + β(s)). C may turn out no
+   better than B; that is reported as is (the Bridging Plan says the same).
 3. **Parameter counts reported for every model;** FiLM networks kept small (target: C within
-   ~5% of A). If C is noticeably larger, add a width-matched A as a size control.
+   ~5% of B). If C is noticeably larger, add a width-matched B as a size control.
+4. **Offset and the derived quantities.** The plan evaluates vertical ionization energy and
+   singlet–triplet gap errors. These depend directly on the per-state offset of decision 1,
+   so the offset must be identical across state-aware models and its fitting described.
