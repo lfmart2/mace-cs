@@ -1,0 +1,4280 @@
+{
+ "created_utc": "2026-11-30T18:49:39Z",
+ "n_molecules": 200,
+ "missing_molecules": [],
+ "n_quarantined": 0,
+ "n_duplicates_removed": 600,
+ "duplicates_removed": [
+  {
+   "mol_id": "train_000",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "7cbded483823d9eaba589fb057a86bddb135b53bdf5b8b2bc2088b3aebd3b80b"
+  },
+  {
+   "mol_id": "train_000",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "af404eaaa59c5cb1d797061dc62e71189cf4937c8e04bab549d6e06ed206ca98"
+  },
+  {
+   "mol_id": "train_000",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "4f10189f091f7fd215c71147c3fcfb042b37f913f1341c6d0eb3d99962f8ceae"
+  },
+  {
+   "mol_id": "train_001",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "dd829a6d93b4ab9361dfa272e1b5c092dd6f7dde5fc5d61c89cd8013c727a370"
+  },
+  {
+   "mol_id": "train_001",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "16017df385c4d84eeb42862077eafca6e923245a20bae0b57492543d357c0f06"
+  },
+  {
+   "mol_id": "train_001",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "3c56b7970a629b3419f55de13008967d78cadf33c77bf7964a64b71c3b539404"
+  },
+  {
+   "mol_id": "train_002",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "ecfba62f57a76b8d0e3eefd61fc6ec8d9ccb8787d262585e4cc005810f6158cb"
+  },
+  {
+   "mol_id": "train_002",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "f3ec78c6efe652f736c70d26f91e648c0a86ea15e8f139e25dd5f2382835bf32"
+  },
+  {
+   "mol_id": "train_002",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "cd48c3e11fbeee5784313aa558cb3ed0cd8c2562f6b3b949ee192bb5e6c90ce2"
+  },
+  {
+   "mol_id": "train_003",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "a3a201d586bccabf3d3fcad8c18e5b95c946e06f6a0dd1e1318094e9ace6ad6e"
+  },
+  {
+   "mol_id": "train_003",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "9020ec07e634aab5e90d5832fd0b872f19676914de837181fe51b72b9bc79958"
+  },
+  {
+   "mol_id": "train_003",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "0329736f91d17bff14a918807eb727c142eda36d70ea97aa71e5a23308045bea"
+  },
+  {
+   "mol_id": "train_004",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "3f67f5aa8c996facbd7adf0b5e7e4ae28a0aa92dce9fdddfdd3d0eecfe8839a9"
+  },
+  {
+   "mol_id": "train_004",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "76a7bf9c6ca3ad851bc2f44a7a0c16496c109655272de7cab4d9bf4b8c944620"
+  },
+  {
+   "mol_id": "train_004",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "372998cfb02fcf079b0db267a09d8a2a2eda45c2550dac8c9ad6d27991dc29b3"
+  },
+  {
+   "mol_id": "train_005",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "89a511b757c72cecc064491be4d1e25da0d78ee7cb4181be140a7209218a5d48"
+  },
+  {
+   "mol_id": "train_005",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "3dfafb8c53b67c8d1d8f44c0751f4dad8c7017abeef8e374e15e77e367160f7d"
+  },
+  {
+   "mol_id": "train_005",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "99ec87405af8aba0fdaf70d8bdc10c7a1abcb227c0f0261f115eb8b6b28b9e1e"
+  },
+  {
+   "mol_id": "train_006",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "5a278541f20fad26356d99e2e58f5e70a243b0cb956eb407fdeb0df5e65ec8bb"
+  },
+  {
+   "mol_id": "train_006",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "81b518f0564a6991d61fd89482ff0eacef85091e1f1caddc5646c18339121b05"
+  },
+  {
+   "mol_id": "train_006",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "0a7b39561fb0da756285d325ee3a96b4384bf9980bef1baab457649bce27a186"
+  },
+  {
+   "mol_id": "train_007",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "bbb78f5722ed75f5b29088d8e0ee3bff5f14bee16d5cf87b8dac4d4a8bd99af0"
+  },
+  {
+   "mol_id": "train_007",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "87d1ca9f7b472e66be20de0702855a43c9998cdfd2239a3e2b5986d7982800e7"
+  },
+  {
+   "mol_id": "train_007",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "9d6f694ab79c36dc0e36acea006bbdd26eef9a0e57ed480329f7c1485d6a6889"
+  },
+  {
+   "mol_id": "train_008",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "d56ce27fed796d42306fe18077f53644cdc44f9e73b0e00717c748dd21ccbbe9"
+  },
+  {
+   "mol_id": "train_008",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "e1dbc012afd89f115d0e5516fa80fd9350aa035a98fba5e9a23690a913056695"
+  },
+  {
+   "mol_id": "train_008",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "0c3c2e2f66c02e8585f5974ab91926ff30da56b77392535352d2238e89882577"
+  },
+  {
+   "mol_id": "train_009",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "7af4f95d150a6a971a1f495547e37a79f83a9142fec64523134e4e3b9aaf4f3d"
+  },
+  {
+   "mol_id": "train_009",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "56ca5155f773a0bea12ed85cbb3421e17c3dda5d94307fd2e332f1605df7dd61"
+  },
+  {
+   "mol_id": "train_009",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "0b2a03f150cbccf20551dac4384f38568f372e9e3874834800aac300c0b71297"
+  },
+  {
+   "mol_id": "train_010",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "27dd30d9195a6f7a5b6e738ef24cecbb01cfb95b172c867f41accfac846fe4bf"
+  },
+  {
+   "mol_id": "train_010",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "1aa8c447a69ffb292c25dad595fea1914cadebeb72c92175ead8f5a08118bc09"
+  },
+  {
+   "mol_id": "train_010",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "6a99fc2ca20eaa898ee42082f2cbe3b7315a00e64a3300246b54e2ba23497b13"
+  },
+  {
+   "mol_id": "train_011",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "d58d790b4e8fcf1c2c91fe1586baa096b163ecf5c00e7ba75e9f28a8bb678998"
+  },
+  {
+   "mol_id": "train_011",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "708f86da670e204399f9b5cdda2fc9eb462a5f7503eeaacc9ac68fda753e08b5"
+  },
+  {
+   "mol_id": "train_011",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "5c347a1b305d228fd051e0ecf7758ce17ec9722c45f5608373587be79480deb8"
+  },
+  {
+   "mol_id": "train_012",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "c217d02d1c8899ce51b71acea1b9c31f4b19444fd825d67f973bfb91daa3f64f"
+  },
+  {
+   "mol_id": "train_012",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "981dc0ecc950b23a1863a3e35e4efd6d4fc8202f42d658cc8e63bbb8ebec1438"
+  },
+  {
+   "mol_id": "train_012",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "9eeba7ce7b49ad64ecef45a2e25b35eaa5585b90e34503d1642f22e41a98126c"
+  },
+  {
+   "mol_id": "train_013",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "01e7d135a55eb3d493acd0e760f4392e2faf0c95e15a7b6b4bf0f589b0a0db84"
+  },
+  {
+   "mol_id": "train_013",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "6f57ec22677ab93a8e29ae36fc219eec046390d90518bd5be724129451f7720a"
+  },
+  {
+   "mol_id": "train_013",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "b1662de70b69d590a881121901334c30ab813eece74ff120a3746db49b07f0f3"
+  },
+  {
+   "mol_id": "train_014",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "7d2c981a53577202ff68798019e0b0faa592275a67baf61636e9eefd645cadf9"
+  },
+  {
+   "mol_id": "train_014",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "4a5882d739a19c84762a83fe8a653048cfc82e7ed0f507781754b7f8f0224e95"
+  },
+  {
+   "mol_id": "train_014",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "d37005b268c8eba0368a7cc64e57503c615a6d22444de8bd394b175573a597cb"
+  },
+  {
+   "mol_id": "train_015",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "ba30a1a50005b77bd8ec6575e8808b3931a4f9fda438cce631ba7bb08a798cea"
+  },
+  {
+   "mol_id": "train_015",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "d62f83fecb90be1ac9534985f5ad96aafc47ddeea4e77f2013d44e1f8c6040ec"
+  },
+  {
+   "mol_id": "train_015",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "5b733c7f4e92b723f5c713be61b753f7338a00bb91c0e45740badd18079032c2"
+  },
+  {
+   "mol_id": "train_016",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "2290285f1f21f10b3b6ac8d64b7cd1cce89c2ac0baef73bd60077c04c87d74a2"
+  },
+  {
+   "mol_id": "train_016",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "93b19f345c8bbd7865895208f967f203ae0590dcc060af653cd4698a988a92b1"
+  },
+  {
+   "mol_id": "train_016",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "696c03c6e46badab61981cee24116bd489cb5607d3f7bfe61b70f411aab8e91c"
+  },
+  {
+   "mol_id": "train_017",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "12077dfb181f2b1b022b343255fdb9623945f0bdf8a55826a735645077cb6cb5"
+  },
+  {
+   "mol_id": "train_017",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "37847722b12e3bca3683d312dbaa5a633a86a02271fc4a15581a013af076c4dc"
+  },
+  {
+   "mol_id": "train_017",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "39b962541b48b2af069cc6944855525e1b8d6f7f7025b2f99f33757a1fc8975a"
+  },
+  {
+   "mol_id": "train_018",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "6acf13fc3d864ebfb90c7ee5443f4b8eec4631a0d387a400bd14d4b2b010ac2e"
+  },
+  {
+   "mol_id": "train_018",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "d905d35dfc2f685ba98627b6dccb5b4f32b7a11f8bbcaec6bc446ababf5082f3"
+  },
+  {
+   "mol_id": "train_018",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "c7930741815df8711e0eb34277f4d337cbf22bb3f7de0e053f2e1d7cb1c46a0f"
+  },
+  {
+   "mol_id": "train_019",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "d1454fa122e6941d77ba2e5fc6820788054411dc7086084fc8112c2cacd76ece"
+  },
+  {
+   "mol_id": "train_019",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "e5ca2fa72daaee8225efdc7a44837f9b09bc915321d611ecf7c4d5c5e56e9adb"
+  },
+  {
+   "mol_id": "train_019",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "80ba51656c4bdc6e334544c0aee997f98469089b63e10d4f0f3eb766d8264d77"
+  },
+  {
+   "mol_id": "train_020",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "2d717bb89061b0da79bead986fbdbb956e285a7c6f7e8a8c8681ca6d47f15de8"
+  },
+  {
+   "mol_id": "train_020",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "7adbce63c636d3826eeb79ffcced11128b1e52c254166ac1c9db474c42c05fee"
+  },
+  {
+   "mol_id": "train_020",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "e4d9c34833bc2b7c6f1b30aee0b3c9a8ed245c303e0ce71f2eafd5cae977a4e3"
+  },
+  {
+   "mol_id": "train_021",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "0cd53d2024c84f3e33154dc6e5206e11f28673a8f9a323907014de150117f7c5"
+  },
+  {
+   "mol_id": "train_021",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "5aa4f7db2a43cf63ca3ee5899966725bcdbd8f7dfa84c4de6626018ce1d5f4be"
+  },
+  {
+   "mol_id": "train_021",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "4922d2ee3e1c3d75de77b655507a5470b408627e88f5479b1325675481c8237f"
+  },
+  {
+   "mol_id": "train_022",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "544899eb25883b0b884c530cc227180b83492694d3be5b602ce62dd0387659cf"
+  },
+  {
+   "mol_id": "train_022",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "c3e492fa27e43222c991e72956ab7691d3177673f8ee336be54eb0e72413c2fe"
+  },
+  {
+   "mol_id": "train_022",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "0dd438f845ef8ba5523e0aac5fee41aca89059b8f52c74045b98b80ad4bc45b6"
+  },
+  {
+   "mol_id": "train_023",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "1e9bc54ff4e195dae627713471a46a6dc5cba53e5949cc473eb209ccb456e4ee"
+  },
+  {
+   "mol_id": "train_023",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "54aefed87b8a6565934d92356ef84ae3fd87e896aad403a2ddf8b381889240a0"
+  },
+  {
+   "mol_id": "train_023",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "64a8df4ba8559108cb4bea7823da51fbfc1b50334b847b496a0968a4b0ecbfe2"
+  },
+  {
+   "mol_id": "train_024",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "113bbbe7c8e57dae371ee891791e71c326412c2073c93e8dfa68fa1f09beb87d"
+  },
+  {
+   "mol_id": "train_024",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "3786f92196f75696a46e02cd8c69335ed0b14d83efeb47ce12632a449ebaa1e2"
+  },
+  {
+   "mol_id": "train_024",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "8a8bc166509304976af66a0db7a8fdb94704b253061d87c5c9cd8a4a6ee30cd3"
+  },
+  {
+   "mol_id": "train_025",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "9ffce79a3fe424570486a4f133c26873036ab3327d4bb1a0d22099431b37f8c1"
+  },
+  {
+   "mol_id": "train_025",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "2a1989fe98db0acb42e2536f2337bfbd7a7c2a91eab4e747900d2c03bea3d727"
+  },
+  {
+   "mol_id": "train_025",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "1753e3ff9ade77f8a1745b5e5505aebbccce085cdf8fa53fe0df5a32e559e9b0"
+  },
+  {
+   "mol_id": "train_026",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "aec3c401c23a7e3e28d225dc306cf597c20242466827b998e5c327a8a202b3aa"
+  },
+  {
+   "mol_id": "train_026",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "a6b682a49778a1118f25ae8a5eee158d37ae12e70f9abd42274c6ec441cfcac4"
+  },
+  {
+   "mol_id": "train_026",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "44d2ad11f8e99269255d13a8e6d185edcef4c008a3ead3a4ec07712efc676f0f"
+  },
+  {
+   "mol_id": "train_027",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "10fa783d8161065cffc0f5eb6ec659189e0854ec284a8022b698b771c1ce9638"
+  },
+  {
+   "mol_id": "train_027",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "e31d65b03c28775aef1990d893be0380d0bc371aee13484c1d5c99b20491c1a5"
+  },
+  {
+   "mol_id": "train_027",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "f5bae1b2e97a166635b7eb3fafc49eaee18ce63d1c36f86d6f02420d39dd4587"
+  },
+  {
+   "mol_id": "train_028",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "77e3a2f3506c84547bbe32d15d9b041f8d8ef36041a28713ab18466ab22eb887"
+  },
+  {
+   "mol_id": "train_028",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "b4632b7c16f96a57b275e7b38b19ea7c973c1c827371fd5611e8cb02d86b13ab"
+  },
+  {
+   "mol_id": "train_028",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "2f527f7978842941489865c43f26ebe3ad86649b7bbfc59b8098525ea5ae897f"
+  },
+  {
+   "mol_id": "train_029",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "c041634cd06eac9d42f4620bdf85a87e5994bbdaf1d1429c27b08c9d22355358"
+  },
+  {
+   "mol_id": "train_029",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "492a5da078de0cf6e360a53a7ca8d1a499e015f96c83abfb52c0aa16cfb96120"
+  },
+  {
+   "mol_id": "train_029",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "ebfc119faea63d807d29dead72f4c0279e0c104974d3e9fc7dfd5680d44d322a"
+  },
+  {
+   "mol_id": "train_030",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "a73782b7dbdef553038da6c3ebc6f43368e305d9a55a43a5780c076e4894bd2a"
+  },
+  {
+   "mol_id": "train_030",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "30bbe6400a8dde50004ab2d249f4f6a92f0d77235012c7bdfadfdce80662fe95"
+  },
+  {
+   "mol_id": "train_030",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "4d340098444325ae814e801ab34f2713ccc1c66941ee45e32f54dd2bacf7abb1"
+  },
+  {
+   "mol_id": "train_031",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "f4b881436378b26b9a52953e62efaed751ae391040292c2dd377f803d41479c8"
+  },
+  {
+   "mol_id": "train_031",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "0a01cba67e6aab6253fe58bda799a6788d0101fd04b536ab326b213df33bbc9e"
+  },
+  {
+   "mol_id": "train_031",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "ae212cb17476e17e33804eb192e9ff4ca3516deef094c9d3bc578d7a9b8e1ed3"
+  },
+  {
+   "mol_id": "train_032",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "dad4018ef3c7533b1fa2a442d144abcb3b96595bde9737d03c6539a0a0175378"
+  },
+  {
+   "mol_id": "train_032",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "ff07b5813e20b3e4d7243114c5fce550d69d689ce3909778573338aedb93349a"
+  },
+  {
+   "mol_id": "train_032",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "b22fc0cb01f473270a7c400f1f6bda8eaf3a939f0aea5dac47ab22c225096883"
+  },
+  {
+   "mol_id": "train_033",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "257261a5792a8c06bc4bab6495a2f7b536f5eef59b0724db8b572309fb4e99bd"
+  },
+  {
+   "mol_id": "train_033",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "1b2745d620a01311daaa58e3f25536c4a6f9730e5c8b3b7e615e2ad1273922cd"
+  },
+  {
+   "mol_id": "train_033",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "94e7da5dcfb503434eea0025e636b276c09e16d34e16cbe6eaabd5549e25ac4e"
+  },
+  {
+   "mol_id": "train_034",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "f34878364db48021a5e07b5ed66301dffa684d72ff5a78fa715b71deb80c8248"
+  },
+  {
+   "mol_id": "train_034",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "c7903d6d3ebc43c53a882654f92b0c335f9f02a200124ada609ba1e989a50a62"
+  },
+  {
+   "mol_id": "train_034",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "0e2cd1903af2a5779f043c11cd0bff3be066f8ac6483b6dc2801a0da5d16d1d5"
+  },
+  {
+   "mol_id": "train_035",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "dac3bd853b54fcba102a0cd805412e0dc10ac3a566b133aa0c38681e0f34a6f1"
+  },
+  {
+   "mol_id": "train_035",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "750f945fcb821e9b6eb299e075364f160790af6ad21ccc45fa11c4b3b71e7178"
+  },
+  {
+   "mol_id": "train_035",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "19ac1d4fe4b5877c698815977eeb7907e5b949d75804d9a78ad07975ea5913d4"
+  },
+  {
+   "mol_id": "train_036",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "e4f651dec5b261ab629588233117af383f583b8ec7c660e16a6a7668014a163b"
+  },
+  {
+   "mol_id": "train_036",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "48cd90c9479720456bcb7b0f6f6f38ff0762eb38eb58304bf0ad4f682fcc4142"
+  },
+  {
+   "mol_id": "train_036",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "58174bffe575bb3b20da55fa8b9643b2c0b0f57a51c532eed092c96fa5d0f9f3"
+  },
+  {
+   "mol_id": "train_037",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "ada8f199c9f1100d319d7626ed74d178f037dfbf354e3944cc1cb936c12289d7"
+  },
+  {
+   "mol_id": "train_037",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "77eb78aaad8add85515aaa7dddda0e55bb75efffd87fd321dc76cdbd87b2f827"
+  },
+  {
+   "mol_id": "train_037",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "07ddbeeeb2c3e77aba7912be6120a4838bd82602e4a88b9e33bf779a6023b6dc"
+  },
+  {
+   "mol_id": "train_038",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "81fca763969233164b842a840c7dcf59c1520526aa4d31a49d1400ec38c31499"
+  },
+  {
+   "mol_id": "train_038",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "a42682d025b95c62975e7a6c3e8efb8546be1023181aff72aa5b3d75488986ca"
+  },
+  {
+   "mol_id": "train_038",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "ea96529b501c73a04d72d05875b3bad3f32dc654a5fd50f2b2616e7136296630"
+  },
+  {
+   "mol_id": "train_039",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "91fd97e2627f27152cc59a20339716ed491575dfa6e323ffd2a599d25833615d"
+  },
+  {
+   "mol_id": "train_039",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "875a58d8353c338e96911e6c95a1685daa567968b925a198857206a72d87fffa"
+  },
+  {
+   "mol_id": "train_039",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "e0558d965821661de1f853361b929bf40a0d463ea56a9514b7f903d6f1f4ce54"
+  },
+  {
+   "mol_id": "train_040",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "125c33aac90850bd0a0a3863f1c48b34249b62cdfd56afcfd1ffb53b7133d44d"
+  },
+  {
+   "mol_id": "train_040",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "8c2706dbf269c5c043ee384ff13272e48c9ec494a524c6f6d8757a00f75355cb"
+  },
+  {
+   "mol_id": "train_040",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "a7a3c6d4a0d56baf3e729e76e8aca4ec6a66ec7f2e0e4d18f4c0943e8e63f047"
+  },
+  {
+   "mol_id": "train_041",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "bf515038d9ffb50cffe59aad3ffcf691ed92986083eafaac48eb38ba38cb03e4"
+  },
+  {
+   "mol_id": "train_041",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "381925c0e77d0f5236612a27ce0c88add96402a0836cb4364310265383556a3b"
+  },
+  {
+   "mol_id": "train_041",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "73efdfef794e69da110de24e011b9e93df1a501ab91df851cd87ac35520d05e6"
+  },
+  {
+   "mol_id": "train_042",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "e0f8b6e698dd6eb1faa5d5575ff176ba8632e1aad556a54f10becccf1191d09e"
+  },
+  {
+   "mol_id": "train_042",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "21b3fe0935b42a1d92d2f365afcf1bd533539faf42963cdcb306de713db674a7"
+  },
+  {
+   "mol_id": "train_042",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "e69b1984224362c4598c69d4db332f9c55c0cf4f34e7878254e726549a728099"
+  },
+  {
+   "mol_id": "train_043",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "535de1fb15f29c9c5927ca0770f8215a4a6ed84bafcdb50d3d6486f8cea65e09"
+  },
+  {
+   "mol_id": "train_043",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "6b477ad9edf6ca789400a0d964c9a0d394a5f1a338cd5aa2c95bf259418cd856"
+  },
+  {
+   "mol_id": "train_043",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "dd02396e661b765d1fa8d5271a818fcc68790c3f1d7664116b1776ce4def6d03"
+  },
+  {
+   "mol_id": "train_044",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "490fc5f157d8784cd16f3f843b3ce5c8c6f1b5409df03753f689fcf7d3f42f80"
+  },
+  {
+   "mol_id": "train_044",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "3b683245c2b836b71af5642c0c8ba551f159100098e31359aa51835f7a8bcedf"
+  },
+  {
+   "mol_id": "train_044",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "3a6956a96345b031e9f033cbdd573961bcf2de607ae640b7396349b861b0b354"
+  },
+  {
+   "mol_id": "train_045",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "fa3b1d3d48a70315d4a94c319e934a0d9536f9bfc3f074a967662ed074b469ca"
+  },
+  {
+   "mol_id": "train_045",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "2f1c9517a1d350d6a2aa6e6f060512aa29b3be9c98dd54781036e8a72e3325b3"
+  },
+  {
+   "mol_id": "train_045",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "8aa57bd4a68d14df709306284fb8f9f24a587f39fd8bc50e14742478c8047ef9"
+  },
+  {
+   "mol_id": "train_046",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "4304670f45d1f656b273ef61d76d88ae5a90e8018738ac3a57043aed29b1ccbc"
+  },
+  {
+   "mol_id": "train_046",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "cf7893e41c802de30738b8c4ddc5753d8a8117cd60d2bfecd739ba4f14ea9572"
+  },
+  {
+   "mol_id": "train_046",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "88d36288503f706b07b6ca3fdeac74c8d59521b745b35b39026ce6ecaa1a7724"
+  },
+  {
+   "mol_id": "train_047",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "61c3e105765fa131664b345ede124d956c5efa2aa9a1e9dfed61090eb3e9fe77"
+  },
+  {
+   "mol_id": "train_047",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "9de20bda4f43248dcac7ad4544e6724233ee37d011106ecadc19c4a17606ba5e"
+  },
+  {
+   "mol_id": "train_047",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "657ced81562843cd538e4dacad4326de76354a340e03d317b5b4d6859ff18d1a"
+  },
+  {
+   "mol_id": "train_048",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "2787b82956c94f7932ebf157daf90b9d8b8de51956eaaeb1929d24b569e6ab24"
+  },
+  {
+   "mol_id": "train_048",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "7ad8f81ad6f76fd59be73ee219f38cef59092c6b61bc858385e28de5ed53d3df"
+  },
+  {
+   "mol_id": "train_048",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "0ce400170decaa502b0a9d51f190f5d1e2804047abc863f83439da12a60bedf3"
+  },
+  {
+   "mol_id": "train_049",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "99764d4d5ea468f9b4d20cd504a9d07f13bdb8fb5d9c1aedf4f69ecb1d7ed07d"
+  },
+  {
+   "mol_id": "train_049",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "f439877607afce5233387ab89107c06e36fe760a101b0a85e3f680024e335be4"
+  },
+  {
+   "mol_id": "train_049",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "4198e5fd26e08ebf1160a06a779f884eda378bc4394933766329e5c93dd51840"
+  },
+  {
+   "mol_id": "train_050",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "8fbddfbb3fc5b3da4402140678fccca6829c7892ef07e10557db7c2b6f4aeba5"
+  },
+  {
+   "mol_id": "train_050",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "65c49124a11f62ee5d9d3a1645b17944a43d2d2329dd475a9ab55483e79811ec"
+  },
+  {
+   "mol_id": "train_050",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "74d4dc60e80b794ba7250f8009ec3ca1674dafdae5d2e4b3240f876545d6340f"
+  },
+  {
+   "mol_id": "train_051",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "b1ae68e9b034272684d028c81069fb98fbba7ae33fcc01cb02d63eb5681ff0fa"
+  },
+  {
+   "mol_id": "train_051",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "e2eda998b73ed24ca436c56ee5f76c6b75623d93e3fc64f0967eff8422fbebb9"
+  },
+  {
+   "mol_id": "train_051",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "14c71fca684e66a15541bd998f0eee4b28fcf4715b1ae282313dcda0756017f8"
+  },
+  {
+   "mol_id": "train_052",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "515598f93b17e9238482c762f166c34a0af6a5175d8401d77ab8595bee3bcbc9"
+  },
+  {
+   "mol_id": "train_052",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "a33f559a7612b1190815c1be1d0d70f47fcb98006e78ba5322c8b10aef5b36a5"
+  },
+  {
+   "mol_id": "train_052",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "8f138de8407abbce68b6a46bb2bae60c457adaa027fff7e864ad1e1ee73d6944"
+  },
+  {
+   "mol_id": "train_053",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "a4ed05945553e5933ce28e13f729e544d39de7c9eec0f29b3ff816bb3c2097e8"
+  },
+  {
+   "mol_id": "train_053",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "9a10de761c50272d298845cd2bfa5e19ee3c87836253fdc6e9ae3ac024d15157"
+  },
+  {
+   "mol_id": "train_053",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "862e17a64f1ee38fb1e84de75e884cc54a74d092a983361400128c8f1e30dcdd"
+  },
+  {
+   "mol_id": "train_054",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "8eecba44ae7b1dd3cc8f7c578de65626690cb041597ff5469cd813f136e5420a"
+  },
+  {
+   "mol_id": "train_054",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "5cec1e66990e7e4033adcdf65210af5c89025ef5bd11a59327d0dd710edf3037"
+  },
+  {
+   "mol_id": "train_054",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "4c609931ceae4c4697ab9ab920e0d4694a25b19ba3e34c5ff5a3492d79ee829a"
+  },
+  {
+   "mol_id": "train_055",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "e85e56d38dac1af40c670576f1d2af74e0d5bb017a4738294955288117a1b255"
+  },
+  {
+   "mol_id": "train_055",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "a45d77aed621ccb250bfd4a35f2f66a943df38cd97ce1b6c0499406fc9e15c7c"
+  },
+  {
+   "mol_id": "train_055",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "6072b9bf907b5874d5bf3e092203ae14367c0bdd1fff63081ccab47f23baaed2"
+  },
+  {
+   "mol_id": "train_056",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "2d891216923938a5a1993780af2791d88ad1bf1b3613aecee8e6c61bcf35614d"
+  },
+  {
+   "mol_id": "train_056",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "66d403848727c032f11c20fa3f94204d61c7f69d1a51af65997a75a8fd3a878a"
+  },
+  {
+   "mol_id": "train_056",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "d13f05b628bdacbb0010b97b4a7ce69f9c04e1bbc1c99485bbf9c8a8e9a91ade"
+  },
+  {
+   "mol_id": "train_057",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "d8417cdcf4093817e3e9b7c8405ab0b982b7de6de66264b2861476f4814c9863"
+  },
+  {
+   "mol_id": "train_057",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "33f787f52843a90df6c7bb937f97e7d5790a768bb9afff5428013814837ecdeb"
+  },
+  {
+   "mol_id": "train_057",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "6576342485a0e580bc9982ac59b66475f2e8f600de847ed48a9cc4f4eed0c72f"
+  },
+  {
+   "mol_id": "train_058",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "b73d7035d9f5c5a0604ed52565e325b74d5a8c783f9125d2567e4f583805f1a9"
+  },
+  {
+   "mol_id": "train_058",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "a37b6d4918e27de73ea8588c21fcd34502341ca423a5fba5599aa9ff155f5fcf"
+  },
+  {
+   "mol_id": "train_058",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "7af8e681605869422bde9e5433f7cd7a6e9cc2e54df6da3edc25ac6a140cb23c"
+  },
+  {
+   "mol_id": "train_059",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "a8beb0989adcde9beb811f2a566460838f05a4884a816bfb313446e2c45c71c9"
+  },
+  {
+   "mol_id": "train_059",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "798c9074e710a2ad334a2ccfb761deeefc3ad10f5438d23de6893d7e925ecd75"
+  },
+  {
+   "mol_id": "train_059",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "8c36764b83f1bccc1f1914708c50c9e0b9fa3b08454d1afef48e08b33cd7b96d"
+  },
+  {
+   "mol_id": "train_060",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "52cb0d82fc54085b4f4561fed67fd0dbbf2076f7578fe14613f5a443f80aee76"
+  },
+  {
+   "mol_id": "train_060",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "c95739fe184d9550eb94376fdcd925966e862270cc3e8642960ef42d47169a41"
+  },
+  {
+   "mol_id": "train_060",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "6644997409e10388e60b8e4d9bbf577344c8454b589d20f05ca5fb74a5f4e6ff"
+  },
+  {
+   "mol_id": "train_061",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "f73c9a45c3312e5c24982ea9182f1904b395e405f8accc26e3b65dfcb2ac0141"
+  },
+  {
+   "mol_id": "train_061",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "df9a6a1af389d6a2a9b065c6c3ca63dd4d4578bb9be4c22b571d9477bc861fa5"
+  },
+  {
+   "mol_id": "train_061",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "82499a7e89bbb040635c9e11c0a70cf05d7aeb1e825bd09d1ac81cd813c6c270"
+  },
+  {
+   "mol_id": "train_062",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "b70c91aee66222c043906c0f265789ede4b0115daa7b473f3565bdf04261627a"
+  },
+  {
+   "mol_id": "train_062",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "e5976270579f44256190ab6668676c893ffb480dfde14b46717325e15dd7f48c"
+  },
+  {
+   "mol_id": "train_062",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "0aae598eb76862cdf4229276ffe0c2934a81fdb8207e6c9fbcab500c4bf821df"
+  },
+  {
+   "mol_id": "train_063",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "ff0fe6f89f037b923e0e53d9ca9d6d6c085ffe38c116de7e16e94dfbf73a2bdb"
+  },
+  {
+   "mol_id": "train_063",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "271ec22948072d2c540390a9a0af10b52fe17deaeadeff000f60627197a6870d"
+  },
+  {
+   "mol_id": "train_063",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "d2a89dad8e527ef514edec1d2991ff991ea166cdcf445b3b1f1d90950bc06dd2"
+  },
+  {
+   "mol_id": "train_064",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "bab6f1e0b4f73d0ac5692f52590798bd388dddd3fb7747448077428eb217106f"
+  },
+  {
+   "mol_id": "train_064",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "8cc85a8ec3c378ee8e6da8c5a51b377182868e01377490264041d61e768c8af2"
+  },
+  {
+   "mol_id": "train_064",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "f084b124918f19f5ebf19192c7137627808ca4da09497425dec4c16c437797a7"
+  },
+  {
+   "mol_id": "train_065",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "195481991d20e314c1f5d0e852ee2289e896c2a56b14ec9e076bfd4c06e68a27"
+  },
+  {
+   "mol_id": "train_065",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "1df1b66d8d0f6bb47c8c13876f83873731d490dec0e9637060118518b4ee0cd5"
+  },
+  {
+   "mol_id": "train_065",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "ffabe167e3b8cf028348b8434542921cf4e75c8bec831441c32c0dd2260d6874"
+  },
+  {
+   "mol_id": "train_066",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "c124188117738282ec2717b7bc7f6d8963060a4fcff98ecda6afc635e620fed1"
+  },
+  {
+   "mol_id": "train_066",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "684705cc14d983237876afb401978ea1cf73adee69e578bd1b87af047d3eaaad"
+  },
+  {
+   "mol_id": "train_066",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "ecb2b583cfc204b18567f3285b0305915d961818c19a3a4d19ab7cdde226c163"
+  },
+  {
+   "mol_id": "train_067",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "fd68ba0646abf17e1d9c86b08e107b9e9bec3213f9a8095d04b1e929c1358af4"
+  },
+  {
+   "mol_id": "train_067",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "dc40efad5d63941267a9cc792107f99818f53ea2249dfe665632b8ddd80cb2b7"
+  },
+  {
+   "mol_id": "train_067",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "8965dfb883bfd09519ba9c772a33b0054313c2cf88b9ef7dc3fa00dd52be40ef"
+  },
+  {
+   "mol_id": "train_068",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "d0c0fd30879824e260ba90f109bc39b3f4a32a942ce952c0e8d898ec9a379c9c"
+  },
+  {
+   "mol_id": "train_068",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "e5e9cc52ffc703a4d965f08b195b2a0ab25ab7922e9ac587ff21b3765ab06247"
+  },
+  {
+   "mol_id": "train_068",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "cfd878775938d500263e6c588088114cc82ac18ebce2b9a5a1b4fe266950edc2"
+  },
+  {
+   "mol_id": "train_069",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "72e9bd4de2a3c10a7d1311e691285eeb94e11b2a63c6f3076a7ae2e88ec5e95c"
+  },
+  {
+   "mol_id": "train_069",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "3384c3d3a9aaf0221204a19708d2c9ae043cfcf0b4702ae84199dab036717ac0"
+  },
+  {
+   "mol_id": "train_069",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "adf1eedb4c28b2d0767fa0867fb9b518c1349a6ec3cb783a1fb5fafd6c9ae774"
+  },
+  {
+   "mol_id": "train_070",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "4e53a8d0f57e4b102a61189587f48c5978693e0c67faab95cd4449f59ea313c9"
+  },
+  {
+   "mol_id": "train_070",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "f43af1e193f4b43a12ccfb86ba722b4d184b734502b5f3c6185953e53c032a9c"
+  },
+  {
+   "mol_id": "train_070",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "d89f1e378bfb6a25f031d52c321c951fee98f9d2f5c1d422976d450ef2a77e48"
+  },
+  {
+   "mol_id": "train_071",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "da34e416d0a420dc82cb8030a1520ff95c8d4383fd4270ae8755ef9ac82bdc98"
+  },
+  {
+   "mol_id": "train_071",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "e080f12d3fd6338b944dbe755aac5e43f7cf647d9ab975cc92dea1a44b5b5275"
+  },
+  {
+   "mol_id": "train_071",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "cb35e26a8a77d29c21af47ea764c787650be46737732c19ad802d9806681c9af"
+  },
+  {
+   "mol_id": "train_072",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "befce5e3906cb043fcd29928b5952ffeb59fe08e44262b9a78b0cfcef9c80801"
+  },
+  {
+   "mol_id": "train_072",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "3e5906ca39c919f05b4260ebf8409058657a650e0e04439acaf2f28b67bef774"
+  },
+  {
+   "mol_id": "train_072",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "13b9665896cff9cb982b5a23fed165424de0426c9596f9f82ffa63575a20798d"
+  },
+  {
+   "mol_id": "train_073",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "d15458530590613c8b313a1c0745677312c7c5a8e0d917acd806802ac9e2c3a6"
+  },
+  {
+   "mol_id": "train_073",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "fc6a73c4de09301b62bb16cc5736ac7777c37da6f9152bb54ec5d87b7e3aeb62"
+  },
+  {
+   "mol_id": "train_073",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "03ff6466e3c31db78cabd6e0333495c81f9c059d081470d5a0fa0f7eec228e39"
+  },
+  {
+   "mol_id": "train_074",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "f1d4d6a7c4eda5f5f4449ccf1070605e5c14628cae8e371a460013427a162db0"
+  },
+  {
+   "mol_id": "train_074",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "27e0db28791bbd80b0f3c634e025a83b89bf626af63e56f676edbfe1b61c21dd"
+  },
+  {
+   "mol_id": "train_074",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "bf8cf885b87987e911e5f37d332082e8f8178fe6ad10487434de9b9b104f3606"
+  },
+  {
+   "mol_id": "train_075",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "53e48fff7a197be82613b50a08f2230ab60e30b1b9d4eb960cdc55903f14b866"
+  },
+  {
+   "mol_id": "train_075",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "2bae94255b0c69b7a3ba0c450c4bfa4e287b533ddacf7e71b89089e609d94a5b"
+  },
+  {
+   "mol_id": "train_075",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "ff9eb8979c79f9ebd42b8b46fb09e81a95c2a692d8248c0f90f28d0e732d7177"
+  },
+  {
+   "mol_id": "train_076",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "e12f32e0cc3bed789cd560522f749646c0b7698986be5ffbe8ad5c469159da2a"
+  },
+  {
+   "mol_id": "train_076",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "b74c72745109bad4d8062e5d2b4134c34f6eca36d4e6bab2e25d2993290b3db6"
+  },
+  {
+   "mol_id": "train_076",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "636baea97b1972879d0fa6792aef6335c8f1dd4637120a9baa8d0a747b0539b4"
+  },
+  {
+   "mol_id": "train_077",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "6946227610daf17bf416ad1aa703864ce5b08c5d818267945c4f4f8a50a31705"
+  },
+  {
+   "mol_id": "train_077",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "1c5ac920a8d6ad7d57fbc1ff1943eead31444ff64149f7136085ccd88ca341e0"
+  },
+  {
+   "mol_id": "train_077",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "47c4ca5d2330a5f11bbfd262a1c209236c29d652dede783fff184cce07c5baaa"
+  },
+  {
+   "mol_id": "train_078",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "124c0976253908a486eee5d6240ba854da86deffb9f95261c7018749c6da1aab"
+  },
+  {
+   "mol_id": "train_078",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "660ac17b0e06c875487191d4f1e7a2f324760abb7fb4858348006a73baa9fd19"
+  },
+  {
+   "mol_id": "train_078",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "3c5ee9fdb2b75faeb41ca04771e94e9a68bf87952cdcfadbc57f1f461f8151d4"
+  },
+  {
+   "mol_id": "train_079",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "a2fb253dd1b1f7320bd6e7fcfd82c2a38425373de488340b1fd3d772ed86aa23"
+  },
+  {
+   "mol_id": "train_079",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "597a0a7a76a051bafb467e4b5968eb37dd51aacf795fd1cccaceb42d3c1ec9ac"
+  },
+  {
+   "mol_id": "train_079",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "60ef21dd906d8b824dad5df29a4b5f9ee8bc2bf4bd58d69a388cbc4ad7e15cb8"
+  },
+  {
+   "mol_id": "train_080",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "570276f4ebe4c717f0e2c3996c73560681da81b56a8adf65b75be96ff4e2a075"
+  },
+  {
+   "mol_id": "train_080",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "070635cfd612b730977009285a274dcb0dc4aece6328b8bcc5b73f2ca0873f93"
+  },
+  {
+   "mol_id": "train_080",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "5614f7abb203139f469256fb2ccf8a252f07e660f0938bf5738656217deacf15"
+  },
+  {
+   "mol_id": "train_081",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "e243afe1fb363442a818bcfae4ba8e27ec52392cd09195e96592bb3acfc5eec3"
+  },
+  {
+   "mol_id": "train_081",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "52572d746524a43687f8da0a707a93cbc1990bdbede9ef6c26ec6cf3d2afc11d"
+  },
+  {
+   "mol_id": "train_081",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "6b848258bb2ec37d14881f0ad4bc0da113d6f22bae30911b79a76bf6b70d0842"
+  },
+  {
+   "mol_id": "train_082",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "96ee4197e757347f75cb06a545c6835bd945a350a6afa513973779bb5e6f190e"
+  },
+  {
+   "mol_id": "train_082",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "d34757aca545bea4a0c3236a184c1cdca8337520fe97aa8c31d6424e173ad40e"
+  },
+  {
+   "mol_id": "train_082",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "74eeaef2899347bc4167ebeaac016a4d0a8619f5b4bc7370474618a7df63f335"
+  },
+  {
+   "mol_id": "train_083",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "cc872768e3b051d8d035dba6c4bf28b46588ea9c3192ffa92d0fd7a3478969f1"
+  },
+  {
+   "mol_id": "train_083",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "46463e5923d20a8c0a174e745f7557154a03898b593294129cf70d929984e481"
+  },
+  {
+   "mol_id": "train_083",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "77266af65c71000411fa8a9c861f9d756d562efbc7ea950e4d6b2693431239e4"
+  },
+  {
+   "mol_id": "train_084",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "54805d908654fd9dbc54225cc5eda5b2cfe09d81aa2d81a725b2e9483af055af"
+  },
+  {
+   "mol_id": "train_084",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "40e7cebf561847081f50598853b2222cf7e0c800372bacb926f727a581359b31"
+  },
+  {
+   "mol_id": "train_084",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "71272eee959db78946c5a9bbeb416e6fedccab7ad68c2d3e2305d158fdcc5364"
+  },
+  {
+   "mol_id": "train_085",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "cfff2d438729f3046b125ca8cdc139f35c3c40def3c0b128ee066983fe0180b4"
+  },
+  {
+   "mol_id": "train_085",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "df9e660c4f2eaa1123dc04ec9f8878db65618b5c9abab2b800dcd84673c15384"
+  },
+  {
+   "mol_id": "train_085",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "49f93d0e182e3b5291099c2d606a508d368601294b49d2db12b054b11eaf938e"
+  },
+  {
+   "mol_id": "train_086",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "8eef9cd57f2bcea7999f7c3937910536f7316bb3a93d13cd94c5cb3d08ca5b5e"
+  },
+  {
+   "mol_id": "train_086",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "3b666f0afb3bcc22c4e3dd4c9829832df48f0714f3b495be618c82271b35b070"
+  },
+  {
+   "mol_id": "train_086",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "159cc676dd6167965015e893e4569cfadfaa9a12eaae36f35670e4a320855539"
+  },
+  {
+   "mol_id": "train_087",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "177a4b954fe88e2e849bf43e9b9ced3237062b6c01036a8202225525ac83d10f"
+  },
+  {
+   "mol_id": "train_087",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "0adb94cd2c5d2749db4ff736ee98429398709235e25de44475c416757b286d21"
+  },
+  {
+   "mol_id": "train_087",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "a2b4f1c80e525ce5621866d993484ea8873a240223df35e6c5db3fba8e00c1ab"
+  },
+  {
+   "mol_id": "train_088",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "3dc7409e1530d7dbd361112465118c9d554440596213a05a6a5e5633067c3aa7"
+  },
+  {
+   "mol_id": "train_088",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "8f3ca75f230a448599f16b4f57ae10d8286ab1395324cf577d21a7dff73213a6"
+  },
+  {
+   "mol_id": "train_088",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "a4c84c55a532c4fc72a41f331193236f6067be5adbf4f0117bdb936f56d9e53c"
+  },
+  {
+   "mol_id": "train_089",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "42ccf9115ae62ece769fdbe662b012470be0edfa68ff98609a81a332b7fae5de"
+  },
+  {
+   "mol_id": "train_089",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "ecd327279e84eea9d987f21001472dab16a12a2585c02031dfa3944414766853"
+  },
+  {
+   "mol_id": "train_089",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "9c51be6d5ab4472d9c2b5720d8152cb2ce118ae6b1220c7af19f6e0e6c7c8935"
+  },
+  {
+   "mol_id": "train_090",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "506c38614c2f5b2ed7ed58669c58e6de113c98258c028410af90068ce179e209"
+  },
+  {
+   "mol_id": "train_090",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "436f7dde61a7a20c93af2efe38d60d61f691938c8e04ca9dcb5e7723df12b403"
+  },
+  {
+   "mol_id": "train_090",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "637e29ef8b8c4f4116f44b25f392c23b85a5828104d18de24796a9af7ce24528"
+  },
+  {
+   "mol_id": "train_091",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "ca234b9dc8d59bafbd058aabefa79f8d4a751a0572c5cc9ddfaf0e2c5dc1ba01"
+  },
+  {
+   "mol_id": "train_091",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "39737449f7b744abff1c37166fb05b3e4d8b8db1c7b8e9fd69e0f2e592e0529e"
+  },
+  {
+   "mol_id": "train_091",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "e166d82a97968fa30e7b342ca1816625f609c1eaad8daf9ccd991820bb8de820"
+  },
+  {
+   "mol_id": "train_092",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "9b7cc7d7c2d8465ed4bdab6e9462058fd3353077b404bc9737a161f481848889"
+  },
+  {
+   "mol_id": "train_092",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "730af7311b0d865aad32308480d2b35aad623c92d69ae7221aee99145755663e"
+  },
+  {
+   "mol_id": "train_092",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "7226993361cc51f29ea2894afa76550b7d9a8a839c9895afcb064c6ed101126c"
+  },
+  {
+   "mol_id": "train_093",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "deb2ba22c7e92254c1c9fe076601aace039c8bd9bcd75013a2e37b552cf07fe9"
+  },
+  {
+   "mol_id": "train_093",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "543c768f07d64730dbfa47009cbc1b6b404a88767d4d5b1b0d85e1ca7d5a5107"
+  },
+  {
+   "mol_id": "train_093",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "c7457b937817bf6747a6178e6dc60d9aab7dbbcdf5e3cf564d58427971d8fa5f"
+  },
+  {
+   "mol_id": "train_094",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "2200e615570005ec2818cf817a1e5e368999e1a569d7aa273b9b40e34ae6f528"
+  },
+  {
+   "mol_id": "train_094",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "f32c587ee198cf8bb5c8090dd408f3c9f6953f85de1442c743a553d6e5e897d3"
+  },
+  {
+   "mol_id": "train_094",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "8cc1ea80d3bb2772ff5a73cdae6631023b6ff225841e47a89aea619503a8e202"
+  },
+  {
+   "mol_id": "train_095",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "4401e1bba7009a7752044125effc19ac3b35ba5bd933768a8ba01c7722346e37"
+  },
+  {
+   "mol_id": "train_095",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "a1e560bbdbc03737dc6c5a5793908d988bf7f01aaecd5b87ac8028b20f038f98"
+  },
+  {
+   "mol_id": "train_095",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "eb5c71c9f1625367fd76ab01308381493c374279c27a7499b3c3f4121343db27"
+  },
+  {
+   "mol_id": "train_096",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "84bf9ce4c312832778258ace82daf0df5fd266c29197fc6861e504a805523491"
+  },
+  {
+   "mol_id": "train_096",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "2325f218397693066cf7bdb5e9ea7290feb285ffe4ff10d4b8212b8c03994edc"
+  },
+  {
+   "mol_id": "train_096",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "8241f8a3a41013d3360303913da8fdc224486516232e85de5a529c84db1d2850"
+  },
+  {
+   "mol_id": "train_097",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "2d9c9d358c8bdf38405566d939b9586e55eb9256d7d09234b1b9b9f9dbe7f00c"
+  },
+  {
+   "mol_id": "train_097",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "8cb902fe28b5d01dd0fdd90248a490eb509f8e17a91690e135d747b821d33df0"
+  },
+  {
+   "mol_id": "train_097",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "2567dac9a3a1ebc88ab5515ad1b2872e11268ad5df04489bf788f1c0b29ecb04"
+  },
+  {
+   "mol_id": "train_098",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "5e3766ac90bb0a2213203ee54c1549bba0c53c5c01a7ffa53bdc9fb0b3dadea8"
+  },
+  {
+   "mol_id": "train_098",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "8fc7e1ad95c73ced9f16251e1d6765b2403d8d658d36d4271faa521fe86580a4"
+  },
+  {
+   "mol_id": "train_098",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "8f4c425086418d30ac8de7b74ac8a2efb1677d857c9898fa25a40b65edb86a48"
+  },
+  {
+   "mol_id": "train_099",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "f3463eb33669895c682731727d95666b980aaad0559b1ac0693c6ca7d99f4a53"
+  },
+  {
+   "mol_id": "train_099",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "140325f2a5bc028dc8554892a8a7beaa6df67a4b0039a5a7a8fe380064a41353"
+  },
+  {
+   "mol_id": "train_099",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "f5630f3225b625a92113bd23c27c74ee38fec17618d42861c7e5bf0560f410b3"
+  },
+  {
+   "mol_id": "train_100",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "46068124879f0b9e7f6a4a9cf7c4f6ee091904bf212133978ab59f35e0047545"
+  },
+  {
+   "mol_id": "train_100",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "f465fb0fafa9036436c8229d46d575a4f4dd1985c010e3f3ba4db544a9758db0"
+  },
+  {
+   "mol_id": "train_100",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "63cf5967ebe9ecd712b356632b541f77ff7865ec5e262467bb2129364c80f50f"
+  },
+  {
+   "mol_id": "train_101",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "f30b49f169ecabb229633adbe2d53c72e3cf9acc26a15a3bf9424749167b066c"
+  },
+  {
+   "mol_id": "train_101",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "dacf1f46c82cbf41b0b1496eb1234566b74ce624b2f060527ed47b1ffeef6b96"
+  },
+  {
+   "mol_id": "train_101",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "225a8731a3b07456b8cab5f5dab88a5afc2cb2b63b033a3315d74716c40dfc90"
+  },
+  {
+   "mol_id": "train_102",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "5ff6d392b76fc3a90a2559712aec85b8a95d3e5d4749e16154180e7b86791a38"
+  },
+  {
+   "mol_id": "train_102",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "221624c0e1551d7402b1e172488727b1a6440db5510b4ccb816fd7800942517e"
+  },
+  {
+   "mol_id": "train_102",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "81e4795dcf839bbd5279980f08a6c10b5559047baefbd064d504095f8ddca1f6"
+  },
+  {
+   "mol_id": "train_103",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "ca127904cd900ab7557978bf0d0e1459590405e967eb53b61c39228b84c9bcbb"
+  },
+  {
+   "mol_id": "train_103",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "b7ec14e7a767a31b012260c8b68b3db5beea07562976710255733e406d41eda0"
+  },
+  {
+   "mol_id": "train_103",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "e7d274f1bff02a102f21712f88bc5bcc7ecc440fae3fecbdc06717ab877fe5fd"
+  },
+  {
+   "mol_id": "train_104",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "4379ef91de582005211a73d35bc66ee4d14d9f89de1858b88fc217db74770295"
+  },
+  {
+   "mol_id": "train_104",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "b48e2af0803b7899ac320b12f021db20339c58d574dc6d9bc25598c8c07bb6c9"
+  },
+  {
+   "mol_id": "train_104",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "79ea2caf3d92488983e2600aa6612fbdec1f69dd9da13c849be2b0c638ff4066"
+  },
+  {
+   "mol_id": "train_105",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "f890da4d9adc3d8e2322e5daea703e9ee6a9bfdba62c0fb3bc68835dba256ddd"
+  },
+  {
+   "mol_id": "train_105",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "2bc1a2dd837d563cfac705f4777c08961384de47709ab757c48be95af6f344b9"
+  },
+  {
+   "mol_id": "train_105",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "ee7a8c638f88763dbee013fa084ce8a0212d266a396cc31a95ea6dc450d1275b"
+  },
+  {
+   "mol_id": "train_106",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "9d1811c3a3a7fb0f52bad451654b7972f5889cfaa1a795866f3f519b661b0f60"
+  },
+  {
+   "mol_id": "train_106",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "c3114d58545ee0cdeff58867a915cc225d6add7a368366fde81b507da009d4fb"
+  },
+  {
+   "mol_id": "train_106",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "eb2aebdee9411271707e0bb0f7862e6ac18a56053972879e1994f07132db1df0"
+  },
+  {
+   "mol_id": "train_107",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "777162bd890ddeef2ccf75c13b3de1a0ec8cc0ebe5ed7d5a5ffb50b5d9d1a88d"
+  },
+  {
+   "mol_id": "train_107",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "fec1ed075f99a0077eec5d8a591e975bb55bc8c74f9c78fd0a42bbd3c942a70e"
+  },
+  {
+   "mol_id": "train_107",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "08411e7af59715344f821c0bc07cec875b179b390d3cf0944f898e6acd3e3d25"
+  },
+  {
+   "mol_id": "train_108",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "da0454b1b6703a5c22f09835178e7d1e51060f8b50f6530815784af6d0d362cc"
+  },
+  {
+   "mol_id": "train_108",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "4330d61e9946e8c3c97c7bb5a4e2e1114e53a9f23e66b7638c5074b5ff249a9e"
+  },
+  {
+   "mol_id": "train_108",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "fb6462b2900c0e2b16f96eeaff8e0a81b5a67540be230a4fa0a3ea15bfe10180"
+  },
+  {
+   "mol_id": "train_109",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "a5dd572831492a2916f2dcff850325d694b693bd14e2541393e354d4c00d79da"
+  },
+  {
+   "mol_id": "train_109",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "732828858f8b3a92c89c524fd9d6113e8de38c6bd9a50d32a9d57715f959d047"
+  },
+  {
+   "mol_id": "train_109",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "7ba608f1b1e49d6a6a6e661f524df1ad582f1702c3fb4f279d9f92e7cb06491f"
+  },
+  {
+   "mol_id": "train_110",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "6c39ffa5a6b4c57530e5829d9794ca49ae757222ea8218adf0bcca0fd727cd6c"
+  },
+  {
+   "mol_id": "train_110",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "7f763dc4deed29928dc8ae27b9b480b4a5efce9026c82fcfaa9e3f587fe4ba72"
+  },
+  {
+   "mol_id": "train_110",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "9922a34beef1f6f80e14a56ba891fe4e22a20fcc0fd3700f141eb46955ef1826"
+  },
+  {
+   "mol_id": "train_111",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "8974d698f412f869385aa3d778de1d3a1441ad204c83601aa8a1146e52746d34"
+  },
+  {
+   "mol_id": "train_111",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "573db58f8572ef3929603181fa8eff99245b09512530ddf6271b9dccbe9b09b5"
+  },
+  {
+   "mol_id": "train_111",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "180c39f3cfb57877a1bab295428eb44effad2701cb338133cba49a4299dc9217"
+  },
+  {
+   "mol_id": "train_112",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "d0b8ce20ac2a956a7058a1a1248443d3c486138ec781928f7e34c7591434652d"
+  },
+  {
+   "mol_id": "train_112",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "bbeb251e09dc1ee8cbaf6b230e05016e89bb4740d2e219e3bc2fbfaa3b7e9e92"
+  },
+  {
+   "mol_id": "train_112",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "19f95cf251934bcebddf36b83f1d590fed9cf76b3707f730a5237b0f191604de"
+  },
+  {
+   "mol_id": "train_113",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "3de512815f16fdd23d4c1b7da7cb2740bd51ee47080c1529956c0f21921664f8"
+  },
+  {
+   "mol_id": "train_113",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "c87644250c3dcf2bc872004237a908983c669b98d9d57afdce367ebd90ca82cc"
+  },
+  {
+   "mol_id": "train_113",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "849ff855a14c8c5c1ac52a46522ad6b40f5bbc916f9ca0ab366388740bec8064"
+  },
+  {
+   "mol_id": "train_114",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "47224c7fd98fcee64edc3d018fec7bd2b1954d4636042a99e0dc93b6c83bed14"
+  },
+  {
+   "mol_id": "train_114",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "136b2bda7af841831454ae8a7c1e247ef2b95367c87787f6955095c8e2c0ebb0"
+  },
+  {
+   "mol_id": "train_114",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "ae64c4843a9a1437f8e65b8b97cb641e2327599408315bffed28922a8c392bee"
+  },
+  {
+   "mol_id": "train_115",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "02b260c758b8d5827f75882cecc57f4384de5bcfd66eeb9441dec7d7a34c1330"
+  },
+  {
+   "mol_id": "train_115",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "eaff696bb58ae01d76ff4fae2c5c86e24ad57606620a636eedd6bbe67c6e8f5e"
+  },
+  {
+   "mol_id": "train_115",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "ed844cbe64833bda12318056df6b1086028f302958dad2eaf3d9849c6808cb50"
+  },
+  {
+   "mol_id": "train_116",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "5eee6baa15145dd7a91365e7bba91a368c89578dcff0c83b112c18d33445c152"
+  },
+  {
+   "mol_id": "train_116",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "70f57dae54ae1f55e0481265aaa86bc6318cdd2a8878a3f43bf716727babb943"
+  },
+  {
+   "mol_id": "train_116",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "09efe02be1b95613e63f95666dba7e68fe33d85b3c2f82f115bda3175f6e389a"
+  },
+  {
+   "mol_id": "train_117",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "8400141596c457dad64f354b1b86b6d4223146f9c8a5aa6b7ba0088f76b0f450"
+  },
+  {
+   "mol_id": "train_117",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "8a46738bb730534ab9ccf7e5eee391b368ba6d26edfcf5f5ed2b2d300cd40508"
+  },
+  {
+   "mol_id": "train_117",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "11d2010d496d0199b0ed82fd726d27fcade479d5c2ab929fc4030b79fa9c2b38"
+  },
+  {
+   "mol_id": "train_118",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "96cd7533ca723a918856dcb48ffcaa7de12417a0167a929f95a3b32417a11eb3"
+  },
+  {
+   "mol_id": "train_118",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "b648b8f955c88f9479309ef852abfb392a337f3fbbd8f87d47f514d8dad2d23b"
+  },
+  {
+   "mol_id": "train_118",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "117dc849cbe9393b5806615aef9e4e5675974cbc5b027fb840ca11b21ee39fe7"
+  },
+  {
+   "mol_id": "train_119",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "2234c27a339937efe71b4d1fe6897f14c6d44ab72b0b637fc79fcdb43ed434db"
+  },
+  {
+   "mol_id": "train_119",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "41c89f9fc6c61d52c2b5060f0e9e0ab68c61a6cbabe9e34fac294c4d4a542202"
+  },
+  {
+   "mol_id": "train_119",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "210863d941e4d7ad2d03bf3979a096c0d57ef136e2ca0ad935e5088142dc5ff9"
+  },
+  {
+   "mol_id": "train_120",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "84b31c9dcb3c9b069ea8af29ac8087f3c41f864e348b766d9f9a50631f1b235b"
+  },
+  {
+   "mol_id": "train_120",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "c261188f74d7b2470f0a61c1b48f5200442fd482e52fd697d05545277a50a686"
+  },
+  {
+   "mol_id": "train_120",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "0d26f4c01ee49df4ee04cc1f72690cc9da82218bcc47e6c2007257bf8ae83a87"
+  },
+  {
+   "mol_id": "train_121",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "70a96abacbbafa3cbd7cb21a61c358765a2cebfacb28e690eda78d86d9810bfc"
+  },
+  {
+   "mol_id": "train_121",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "07273ff748b00dbcf2b1a21efa02cfb497683eb52b57afb106d96774893cd3ee"
+  },
+  {
+   "mol_id": "train_121",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "5215387d789afffa4edc8136699a08b0f05d97f06a7b76b9bd4c88fd7d95127a"
+  },
+  {
+   "mol_id": "train_122",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "a652dcf1467e0539e068887fa81d1e1924831403f83ce221f47ed9380a045ad5"
+  },
+  {
+   "mol_id": "train_122",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "45f75bb6386749900b2f83eea7abdeecbccacc9a417ebd22bda17b7d8012843f"
+  },
+  {
+   "mol_id": "train_122",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "ed69d4c4083dfa5bce5bbf283995fcf16d1996eb48fbb75903bb36581baf7c7b"
+  },
+  {
+   "mol_id": "train_123",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "7c18b3a7a8928f9595e754fbb2467c698d5a3a63eff2e7aed60f00cab0d811a8"
+  },
+  {
+   "mol_id": "train_123",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "69e56599103260b8edad99ae82eeeaeba93ddca7e9c507e9a89970519cf8530f"
+  },
+  {
+   "mol_id": "train_123",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "54a524f5b85e1a8144eb456c8f86b8556bd24a29f1e6a00f4a2af0c6aa3276f2"
+  },
+  {
+   "mol_id": "train_124",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "affe51090df0a0c4448b3983345056e28a06e5eb0f08249d773b46a489635aab"
+  },
+  {
+   "mol_id": "train_124",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "844371ea0193f6270a6e5a23e9311845d9a942a98d75ef08fe988cd1fb5cc298"
+  },
+  {
+   "mol_id": "train_124",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "ed09895d26252bc5f3c8d441a6300751ccd4eb8b670d6a5c3c53b7a9c30ac81b"
+  },
+  {
+   "mol_id": "train_125",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "4bd4c4f67f9b089d94905e0dce44b39c6f465a32d43f2e06445a4591fb53c29a"
+  },
+  {
+   "mol_id": "train_125",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "448cc624aeacbb517c2b8468554b6fe15f19cef915381bab5d2d4ff57139f19c"
+  },
+  {
+   "mol_id": "train_125",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "c0816ee43354fc531c81b4ff71de64ba2af4a1e9ef0df972a5401536844ff012"
+  },
+  {
+   "mol_id": "train_126",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "f5a8c52a63874b59c67ed06bb7b89ac8811fc335768a127e94452b0a40623366"
+  },
+  {
+   "mol_id": "train_126",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "d65fbbcb1ec6f1bd83d1009da703a00d648b202d27b92ef5ecca4bb6deb5ac41"
+  },
+  {
+   "mol_id": "train_126",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "9cbc71a7e4254046af6e1a8fea91418ec4c2bc327c46c71b2e5576818607687f"
+  },
+  {
+   "mol_id": "train_127",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "74520a99b4922a11e3bfe6ce0be28291db4fcc8934997f0d03e3f79f0e856b71"
+  },
+  {
+   "mol_id": "train_127",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "ba836a84c9e2eeff537f621fe88ba951688f0b997cac63c5f42ea74d918785f3"
+  },
+  {
+   "mol_id": "train_127",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "38875a5dee36211f7a222513f94d3251479e334cd2df520d942d810afc557069"
+  },
+  {
+   "mol_id": "train_128",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "ef26661e22a044c20a2fa6c62549d89b24c03999df839eae1ba8fa387ce29d6e"
+  },
+  {
+   "mol_id": "train_128",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "bd63ae976c8a5dbadfdcdba9973fa0e3ccb57ec2a52c5247fbeaa53c47f0583f"
+  },
+  {
+   "mol_id": "train_128",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "edd417704a7032023e7c63601ee26ab9e9aeaa7716a9f178452cb3e734767f5b"
+  },
+  {
+   "mol_id": "train_129",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "c5c0bd7da19fe9ca9108942f949a00f4c886f8094faf09f4f9dc9fcd57d4405f"
+  },
+  {
+   "mol_id": "train_129",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "4b7b79da386f058b11b0bc677f8f0435c9e80a6feb55291b24b29081e6731bab"
+  },
+  {
+   "mol_id": "train_129",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "e71222ea3bf496a84c6a3f169fa479070685b2ce05ad7ad126e9ffc0b1d32f99"
+  },
+  {
+   "mol_id": "train_130",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "a59e824b9f5fbed1820d0f34f9b14feb449dc4e5321ca0b9c707fef7ad5c45f7"
+  },
+  {
+   "mol_id": "train_130",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "a5c6dc97617a439de22753c0bb15f25108be659a3f5ac899eb6ee776f2c17e5f"
+  },
+  {
+   "mol_id": "train_130",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "27794a5c1e51e3d10bdcd03291d821ce01dc54648485393818a08a057e785237"
+  },
+  {
+   "mol_id": "train_131",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "32734224d5b4067307813d7a30255535e10c71e79ceffcb6bb9c69e76463ab0e"
+  },
+  {
+   "mol_id": "train_131",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "264f7b58d094ca675c2ef8955d612be620ff25d5ca6a2a4732da1bb2d1333dc2"
+  },
+  {
+   "mol_id": "train_131",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "2a5a1f93d447e43ee862a27cb90528c2b9da67bc7bf643593bf79c3f8373d2b9"
+  },
+  {
+   "mol_id": "train_132",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "95b9e37a70bf9e1ea340ebf3148197f5eead826ba6db55d2cea934eb61011ef1"
+  },
+  {
+   "mol_id": "train_132",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "41e9e13ae40bda1854a44c9b3b3ee7a33b40d96c96278f9f7c5a15e26e185b4f"
+  },
+  {
+   "mol_id": "train_132",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "4d46707ba41030a615449cbb3d5f91074b667e767d2cbcccef1e7809164a8bf5"
+  },
+  {
+   "mol_id": "train_133",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "a61ad10fa02b5f7dc76bbceb5d5dbe4069db3565c852919a1898ae8cd2487d65"
+  },
+  {
+   "mol_id": "train_133",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "f5c03968ef58c6801acc36f3636fa6f2108c8a7be2d6af229920fc067351ba41"
+  },
+  {
+   "mol_id": "train_133",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "8c0d0b7cc49c6e8e75ab6ce512325226b9ddb43bb4a169bb7cf44dd34d9bc164"
+  },
+  {
+   "mol_id": "train_134",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "2a012f4d6ca764a0ac40950c8759d8f638e10c4cdd6fd689fc27e8a3828dcebd"
+  },
+  {
+   "mol_id": "train_134",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "7e5a0cab8bc682126061f500158a4fc4df0d824ad290331e1251f421f292804e"
+  },
+  {
+   "mol_id": "train_134",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "d899bb88e3df341e505bc8805947fce41a4e6cf436a7ef85899a8c828ea115a2"
+  },
+  {
+   "mol_id": "train_135",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "a8c369c0e4e9fd3aeb8b63d6337a9562127d97866bad6e4e6ad0abe7112067df"
+  },
+  {
+   "mol_id": "train_135",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "25e39c27f975d0db583ea474388752ade18471381956e9ca8fb9b75c4914fdca"
+  },
+  {
+   "mol_id": "train_135",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "00bf44463b9407e3876ce511edd51e9f2163bb8093c1f35773afad95c8439f16"
+  },
+  {
+   "mol_id": "train_136",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "2696cb55b4b8f66a6e034c54e3ed397e905dd626d2b8fc7596777c13e37df245"
+  },
+  {
+   "mol_id": "train_136",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "e2fd74eadef37b857601c2aa6e8e35c97964b30d0507759b356834db223dee75"
+  },
+  {
+   "mol_id": "train_136",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "ccde0b7790060664d3822c22b142b0c33e74fe5d680c976b58c504f2efbbb9b7"
+  },
+  {
+   "mol_id": "train_137",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "c8cd4e725ad875b63f0c7804d0de52696f9f5eeb5b382cd466f1c3eb09cfc53b"
+  },
+  {
+   "mol_id": "train_137",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "db40d41470b0e9c31bf67dd94dcf45571280102111ffb22378612c5f11f05ea7"
+  },
+  {
+   "mol_id": "train_137",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "c8880cfbfc2643b983462e3e806c52c82b0b804396f5ac29e9c8f772ee279391"
+  },
+  {
+   "mol_id": "train_138",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "aa1c33ff5eb3eb28e9d7dce623baae1b02acdb80a93a19b1feea60aea38c8aaf"
+  },
+  {
+   "mol_id": "train_138",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "33d1dc176cd06b9bf01a001633bfeb674eda58e3f985a347c8d893f6792e8606"
+  },
+  {
+   "mol_id": "train_138",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "e3d0ff6880b7612de2cb11cfb0fa3e39780452ca0bfd5f355cdc5035a1d885ea"
+  },
+  {
+   "mol_id": "train_139",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "d11c25f1308d87996216f44707e7f57e3850d8f78f95415390cce22e1b99007e"
+  },
+  {
+   "mol_id": "train_139",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "919426075986ac3670c798f24d1c07b1357cd0e80ed0ac921057bc91ef21e304"
+  },
+  {
+   "mol_id": "train_139",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "2d519ab0ddad0535bd741d868d452524252e810808db407bc25882ae2d0b2ccd"
+  },
+  {
+   "mol_id": "train_140",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "b3912014a8757a81db09867d5876e38a2f58975c9c52c51b9b9f32f2b2859413"
+  },
+  {
+   "mol_id": "train_140",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "4b83acf6e12fb8a626d252051296c859c4bd7132d5f00d9ed4808204e4d38fce"
+  },
+  {
+   "mol_id": "train_140",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "0c7c380316e6be837fc969b420ea68d6a5f27f54dc26f240abc124d1823e538e"
+  },
+  {
+   "mol_id": "train_141",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "12e76db33b043497dcab8b8f564da2e40849f6cf32cc2bafc4745eddd94df5aa"
+  },
+  {
+   "mol_id": "train_141",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "53770343f82f3980084d3e1956928461fd40fbfbca488d36cd96dd408277ed6f"
+  },
+  {
+   "mol_id": "train_141",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "2698cb409527661766fd7d4ee97e7e0061a11190c1f85bc871cf971d224fb383"
+  },
+  {
+   "mol_id": "train_142",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "bd6c5e020dcfbcf8f5e9735443590ebf6cb99707bb4d9240851ba2e4cb579e95"
+  },
+  {
+   "mol_id": "train_142",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "ec14fc6f3ed5447ba71f7bd4497d13cf4c83f8097ccbb53722f2b49f744b81a0"
+  },
+  {
+   "mol_id": "train_142",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "9ac005245dc1fd108d455d40e2b0cfcb04262180bfde518777a5a909a0d94cbb"
+  },
+  {
+   "mol_id": "train_143",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "4abd0c872aa81aa81a973d4de6ee1d2c2266a58776e6e37e5d4f46c50b88194a"
+  },
+  {
+   "mol_id": "train_143",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "7195a99702d69abb7703052e65bf37cdc6352b1229e94cabe63aad99e998410d"
+  },
+  {
+   "mol_id": "train_143",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "e83bd8a90968ab9ae46f0a14d61c6607cadd01a460c9e48c60a72754fc4d831f"
+  },
+  {
+   "mol_id": "val_000",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "9a45be83eb9014298fca440cbc6fdf9e4d0dcbeaffdf9839a28988bb5e41510b"
+  },
+  {
+   "mol_id": "val_000",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "e0f57ae27170db8d374b240df1a0570b06033ac9fa6ecff9fdb984782ac6a629"
+  },
+  {
+   "mol_id": "val_000",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "35ae36eb91627cb3caee16ae423aa5e78e1f2e88f5499290f926c0eef468039e"
+  },
+  {
+   "mol_id": "val_001",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "5762dff43e043e665b4f0447d7e8c9bef0d3a21720f50653a611ab5c823cdb4d"
+  },
+  {
+   "mol_id": "val_001",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "2d2aeebbb2b082ce876c832d3f1e3db63090c829aac557675e47bea5e5612fa1"
+  },
+  {
+   "mol_id": "val_001",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "a3e56f533e94043f783ec16464f6b35badbaa56f006d33186537a64763f65176"
+  },
+  {
+   "mol_id": "val_002",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "7d520a96c626b641f7ae1040adf7e98be528dcc68ecb93b1552b363e64e87d22"
+  },
+  {
+   "mol_id": "val_002",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "9c55bc759ae182168e33a7e8f9138004e9afc08d4f04236132043f22e88e9a65"
+  },
+  {
+   "mol_id": "val_002",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "e3f7bceb23401b4df3bbf23dd52da98d8ce185b0503412540a31952e79ad1b6b"
+  },
+  {
+   "mol_id": "val_003",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "d817f3dc28fd05fe391fc06431764ca322645ef13ad1082ee407c9f8820aa512"
+  },
+  {
+   "mol_id": "val_003",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "a11101397218ca35914573a49f34e42bd2673f19583997a5e633809837a38afd"
+  },
+  {
+   "mol_id": "val_003",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "998863b69d02307201f03c229e652e945aecf73a660bb82c144bf4e318f41aa0"
+  },
+  {
+   "mol_id": "val_004",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "2b2ab0b9f5f59a772e4ff3266da9dd8f58509ebb2e7c5ca00cfd4f538eb705da"
+  },
+  {
+   "mol_id": "val_004",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "9ef67ab1c2aed2379159e89ef8b23448abfccc0338608a93111ba1481a401a23"
+  },
+  {
+   "mol_id": "val_004",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "f169507deb9e2f9020a10ee9a1147ed8cca7a3624b6d1586fca098a3fd7581c2"
+  },
+  {
+   "mol_id": "val_005",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "e58cbea04b69fcfda0f025d6ebf59d15bb5399f6651509da678730fd943bc01f"
+  },
+  {
+   "mol_id": "val_005",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "bb8eee872ee62894972680e2bc81aa4a50e1e25a239a1e55028cd29073c89998"
+  },
+  {
+   "mol_id": "val_005",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "06075b4a59811e558e33043191b87506877ae8017170bbd883a1a09119a64c83"
+  },
+  {
+   "mol_id": "val_006",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "aa5331256f8472e29b8f0947a3083de3e476e41c34bdb1b5d7201c03189b62b9"
+  },
+  {
+   "mol_id": "val_006",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "67e71e5479ebaa98de5508b7236ca8c03ba12c1da37d31cbdde35613320363e8"
+  },
+  {
+   "mol_id": "val_006",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "224e5e35e8010cb308be5d293f7858f6dd72ba30a762565d366ae03169fc7e3c"
+  },
+  {
+   "mol_id": "val_007",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "91c503a08356a1c359fc3b594178e9365d1a92ecb87c4ed47c0b6dc3a5d5314c"
+  },
+  {
+   "mol_id": "val_007",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "65aba5559fb50c6d4ea08154dddf93f43ee7349ca329dbc0198d71fade2fb15d"
+  },
+  {
+   "mol_id": "val_007",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "6d62cfd0aa30c2c67b8fd4971319de0472eb7fef147e15111b5564e840865ca5"
+  },
+  {
+   "mol_id": "val_008",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "52071b165d0a8d61b315c71aeeed2c296fcba21df18ac92ccacee2d1a6d2bcf3"
+  },
+  {
+   "mol_id": "val_008",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "81743abfbe0843db9b09e15da61ba96f2a197eb83971af15eda0dbefd356d613"
+  },
+  {
+   "mol_id": "val_008",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "647c5be2a800b94b93decbc2ed9d14dac5b9b8a2f0320fc6e4cd1d7f0e8e516e"
+  },
+  {
+   "mol_id": "val_009",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "ff8087936c25eabc8042b9ab907ee3affd2ef51fcf2a7385e84e4eaaba4d20b5"
+  },
+  {
+   "mol_id": "val_009",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "9c970589966b2f7f745893f4fb926da78b5e9652a80946d3db3d6af291f9baee"
+  },
+  {
+   "mol_id": "val_009",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "c7a33198fe34571b033a878c375ce0ab80890486061d38dcf509a09b3b055ce1"
+  },
+  {
+   "mol_id": "val_010",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "b2062e364c7e2d0a1b349a34faef8fab86ba0b67e1aed0635083bacce1f586fb"
+  },
+  {
+   "mol_id": "val_010",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "c15184bdd6adbec3a014ad9fe7b08196e8ffe132c77780dec753956cec97577e"
+  },
+  {
+   "mol_id": "val_010",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "331121570f1b63b7422b2b5a3334bb9659abc968e4abb41107d8de9b0ca6e92b"
+  },
+  {
+   "mol_id": "val_011",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "75f2b00d34ab87b4707111a0bfa07cdbe1f022ab38b38e3f12b8fa4bc93f7cc1"
+  },
+  {
+   "mol_id": "val_011",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "abe0541c3cf2f428decd1b3ebbee727b9affbabd10659780666d63124a6f159c"
+  },
+  {
+   "mol_id": "val_011",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "5734f2b537efb54212ec7f21bab7c9b9ee031c48c6df416c568cd8ecd934d190"
+  },
+  {
+   "mol_id": "val_012",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "1718213a57a0f90e1730fe0d9a84601d5071355c2cee492db44c4f5fb4576139"
+  },
+  {
+   "mol_id": "val_012",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "5cf984e7353070f7cef0944d2c814b157fe54263d3ca420f0585d94498d0aa19"
+  },
+  {
+   "mol_id": "val_012",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "f8497e7171c1bfbba945ff17cc373305e4296b8ffc73cb864ed16fb9ae61ec0b"
+  },
+  {
+   "mol_id": "val_013",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "a4b043bc9ea1199a909aa971b270ee780ad9ff94df5ac975b56db9f4fd6c186e"
+  },
+  {
+   "mol_id": "val_013",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "eeb8104b47da8212e5319a22ef2fc46bd3426143d38a689fcf984d4eea1d20ad"
+  },
+  {
+   "mol_id": "val_013",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "a35f1240d9552487230bd62ebb1d43f6ff76888edde04cbfc38a3a6a169b02fe"
+  },
+  {
+   "mol_id": "val_014",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "1466c377cd64c5e6293d5ee6cd08154b9376114dd73f91348f166e96ae0ae055"
+  },
+  {
+   "mol_id": "val_014",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "3db188dde57d317c326157a65052403e48cdde7c30cfbe5ebbdd9019ba095005"
+  },
+  {
+   "mol_id": "val_014",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "58321df0137c8f3ab51b0f25d6b079514810cefd665859369ca96f80a8f2c6c3"
+  },
+  {
+   "mol_id": "val_015",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "ba55e1247e78677b610c5570101a29f08f96d61a05d5fbe7430125cbaf8c1ade"
+  },
+  {
+   "mol_id": "val_015",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "a3645c879522b005561a5d1f7482f53c7a380eeceb24f0a46aef6e9b0fd7b03a"
+  },
+  {
+   "mol_id": "val_015",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "d5b34886741144cfb39005002989a21b4930dcf62ae022207ff80b8c630989a9"
+  },
+  {
+   "mol_id": "val_016",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "3e22d23e017e0632db7d16a903f11d011f7b33b1a6cccfd5ae7acf2782255fab"
+  },
+  {
+   "mol_id": "val_016",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "bd20c32d51d59ef85c870f434176d1c8b82db860c32bcc6a8c26af1a4a43904f"
+  },
+  {
+   "mol_id": "val_016",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "399e915960181ed9d3472fceb9d26e7405c973fdefdbf8bd539f733d7db9900a"
+  },
+  {
+   "mol_id": "val_017",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "567cc8bb4587aff2b39fb1e5a77bb756a2e47d9e4b432379523f441e788364a2"
+  },
+  {
+   "mol_id": "val_017",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "5040bff5c2e5af30510ce5ed24d6dc4025fd3dfc5714f13736390f110bc4ae95"
+  },
+  {
+   "mol_id": "val_017",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "e8c83709caacb25d7dc1be35d35d4ef2d5d8bc9ba83b219c43a15fd2277c0af1"
+  },
+  {
+   "mol_id": "test_000",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "37476afdaec513020c6e0c12f7f39774f271451051864c8003a8952459468090"
+  },
+  {
+   "mol_id": "test_000",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "347c54b0cc099a94461cfc39a7fa11be6471d484bf71e66b94b99d999e5d808a"
+  },
+  {
+   "mol_id": "test_000",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "d1dcdd4f31d5b99e75de16f33f095ed9ec3519a2114026c99340ba28869fde8e"
+  },
+  {
+   "mol_id": "test_001",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "18bbd9a74167e8f7211a2a877da77bad29d09a8212bc0a5f12813be1f6eb1e27"
+  },
+  {
+   "mol_id": "test_001",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "81bef21223385ccabd14a3d5a429d81acfba2fc44344415b4c64534014f5f98a"
+  },
+  {
+   "mol_id": "test_001",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "b0b5c9821bca049cbab351d96905e4d891fcf1bd0649630d67b0a018e36ff1c4"
+  },
+  {
+   "mol_id": "test_002",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "e1a563ed4ec08da957e630133510f7433ad59e2b5aaf94ee40f06ad6438c7827"
+  },
+  {
+   "mol_id": "test_002",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "52ccb67342e03f9a207268fd5540731fba16f84a041dd3aad7431eeaf3111a38"
+  },
+  {
+   "mol_id": "test_002",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "7182979e0977e40b3d1e5eef5bb3670f4b6306f1c8a45057000c1c23c6017783"
+  },
+  {
+   "mol_id": "test_003",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "51ddf83d2254f086ef7490eb6cfc89d39fc8b62d05319340b9db426be3c3a2c9"
+  },
+  {
+   "mol_id": "test_003",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "374fe35cea4639216aa98e6ad33051239b35069a623ceb392732d37467f20754"
+  },
+  {
+   "mol_id": "test_003",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "d08fcf23a93c62571e7f18699cbbf3e8cf49e11d19b6f279f6088ae692c72d5d"
+  },
+  {
+   "mol_id": "test_004",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "c9c1966ca9462fb0f1a4a05345299a2eefbf5d800deca0a4b2890545575ba490"
+  },
+  {
+   "mol_id": "test_004",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "80852ccc03274212f9a4b66aa6294b9f75c37863dfd28406127308ecf608c859"
+  },
+  {
+   "mol_id": "test_004",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "5c23cfbe8061cc7d11790aa7546f99c02b65867152049e63bedba2dd3be366bd"
+  },
+  {
+   "mol_id": "test_005",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "f3f12b6a502845e0426a4e7d11e5a052d740ae09c1320d587b7311940da3b473"
+  },
+  {
+   "mol_id": "test_005",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "aa2d8eddd796b1234ff383ee1e24f880a36b02c0fdaedf1eb39a5c6a94f04722"
+  },
+  {
+   "mol_id": "test_005",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "64e91bfc887ab0aefdf4c28e72f38d0657dabc9878c50b9c13720d2dfc9ab793"
+  },
+  {
+   "mol_id": "test_006",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "a118e1397cb4c7aecd68877990f69b53db2c5d95d641a081bfa5b9928f996ad1"
+  },
+  {
+   "mol_id": "test_006",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "873bb1d1d42262bf22d170295071d63d12a649b8c885a445ccb8d86b0af89e4b"
+  },
+  {
+   "mol_id": "test_006",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "ca30beab8349b0605e0ade78c6c434b765117042e02c7ac9a32b8f347c7bc147"
+  },
+  {
+   "mol_id": "test_007",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "c023fec6153d470a67554a90b4e4c4528e487b6c6f84a9c8948132075c4ab049"
+  },
+  {
+   "mol_id": "test_007",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "79572fe6a4f453fabdfa7012c3527806ae69f5cf2c188fe609f839fa8a3b987f"
+  },
+  {
+   "mol_id": "test_007",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "86c3b8e989cfd24b9942e51a1eb7ea748fb9dd1895e8d54ac7f59652ee454a3e"
+  },
+  {
+   "mol_id": "test_008",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "b1509236883cb7354e22da2e5bfa006bf6102a6ce914d7db4eba6819db43deb9"
+  },
+  {
+   "mol_id": "test_008",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "f65209b6c573916599c3c9315fe1b18481eba0d23c6ebb435021f10a824faa27"
+  },
+  {
+   "mol_id": "test_008",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "2f40e79bffc91ae4165da1e9afdac7797c8645082a15b84301c6a5e46b1500df"
+  },
+  {
+   "mol_id": "test_009",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "8afa120b862e41c3dd31cd784f5acc2a5a852ca91e1593323bf050c73cfe5ce3"
+  },
+  {
+   "mol_id": "test_009",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "6d30e3e3fcac378a76ae27cf46ba7295b199df6b311ec2c42a481dc5ed3a7aff"
+  },
+  {
+   "mol_id": "test_009",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "3105fecb04df976c8a2adfb182058f240901aad4b6ef78714f11b1b56a134b79"
+  },
+  {
+   "mol_id": "test_010",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "1d50c1e4bed76a01429379f926f01235924bce3049a19b236ac280fbc2df48e0"
+  },
+  {
+   "mol_id": "test_010",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "2a106dc9a58bbb95c39b7956d8b42250abb7f2985802f8d2d6449197090460c6"
+  },
+  {
+   "mol_id": "test_010",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "9c2ff33d9f087db7f8ab0b5c7a559ad3413a1cab302e1bcb62450b040f060011"
+  },
+  {
+   "mol_id": "test_011",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "b5f197379f63a786dd00687bf573ea46b603fbf5c987e427073676bbd709217b"
+  },
+  {
+   "mol_id": "test_011",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "09e6117eeb66c33144191fc55240d1c47321fad41126552a2f69e32908c976db"
+  },
+  {
+   "mol_id": "test_011",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "0895043f71714a08b7f083282a7945bae01a56bf7cacb38912bbc370dde8f00f"
+  },
+  {
+   "mol_id": "test_012",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "10155b8250c1baacfad5ffc1ebdc0641fd6b2833907766675696a77acf438f78"
+  },
+  {
+   "mol_id": "test_012",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "2ac16680804a4623a498a29935f83d41b50ad66943424bc182c3e1d702a7e7d0"
+  },
+  {
+   "mol_id": "test_012",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "a5e917061621c43ea6743d658d1e8313f74b3097b239284d55b6d89667f0563e"
+  },
+  {
+   "mol_id": "test_013",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "65aac9cda351a80613e50e18dd94bcd190227e89c0ca246700ee5cdede98f482"
+  },
+  {
+   "mol_id": "test_013",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "8f4be89477f6468d0d58fd78097840c0093a532cb12e15561a295aeb22ef4f0c"
+  },
+  {
+   "mol_id": "test_013",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "a8b57b63246f395d6a2e599167b8811d8548bc6864c5dc7ec0331edd93ae91e2"
+  },
+  {
+   "mol_id": "test_014",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "043a3d1dcf5d58f14150493505d5ae979c15290bb49d997ef08c6069826b2143"
+  },
+  {
+   "mol_id": "test_014",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "0abc9b3a3a463c4d945df875d582a7bbedb02017e210240ada09b2482f586a12"
+  },
+  {
+   "mol_id": "test_014",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "6cc5ecdb9c74762293bf1e36869ccca06363117acb53240bc78eda6f4361e0b8"
+  },
+  {
+   "mol_id": "test_015",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "cd03af93805016cca250555dca326d485014aad6e7b3b11225b359861074e6d1"
+  },
+  {
+   "mol_id": "test_015",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "56bc6347baf2d46ac3fb110b341ad7e4d658ba3815d573f4a62d72e46c906462"
+  },
+  {
+   "mol_id": "test_015",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "4d4f67774e22b8d7b9ff7ac3d4267a42a6395b517236e022c173281e21895909"
+  },
+  {
+   "mol_id": "test_016",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "962fd078e8c729076708a3879acc52b1f2bf7463f5cc1aa99906681be1245cd5"
+  },
+  {
+   "mol_id": "test_016",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "7a6fbe4bec4f5b954f05db3c9fdc59989aaa7fbe544a32c92c63c6a26441093a"
+  },
+  {
+   "mol_id": "test_016",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "7e57415474ba3200985cf04aac29ab9084081eca9b120b40d8269c9695980418"
+  },
+  {
+   "mol_id": "test_017",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "4b331286917a44bfbb8ec0d77663748675d7700d7872446e52917d1233ecc323"
+  },
+  {
+   "mol_id": "test_017",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "6f8bacb76cb9635ee2957e2a0857b02bd8bd7221ea1fc66edc39e392459b7cc9"
+  },
+  {
+   "mol_id": "test_017",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "074ef6a3fd8f50ad73a39f5d74366ee65d4dda0b119e8a6f98d9160c2aafd772"
+  },
+  {
+   "mol_id": "heldout_scaffold_000",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "cd0db93a098487a77e9e77c48b91fcc119628469b5137cbfa53af8cb3ca04940"
+  },
+  {
+   "mol_id": "heldout_scaffold_000",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "49aab0a579937aa38063abf686b4d298ba63968fe27d712f3daae8b61d1defed"
+  },
+  {
+   "mol_id": "heldout_scaffold_000",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "88dd991e6986304067e8789abd8744971b9df8023df97b84f9cb771f05b35949"
+  },
+  {
+   "mol_id": "heldout_scaffold_001",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "1ba1e155f979bddce9673e17464b4a8fd3752d1230582d76397d28df27bc1305"
+  },
+  {
+   "mol_id": "heldout_scaffold_001",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "1ff6cb5a3c3ee80fdc30e904f9ba9e45564b3de6d05042b9eed4b783c3a3daa5"
+  },
+  {
+   "mol_id": "heldout_scaffold_001",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "3a9d96aa0b9046b8bf7d71f8a7fe45ff5c373f6aa1abac7300df468c7983d8b0"
+  },
+  {
+   "mol_id": "heldout_scaffold_002",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "e215b0fd1a9297556feb1b1432bd965da91ee74f172e8fccc68f0eefadfdc646"
+  },
+  {
+   "mol_id": "heldout_scaffold_002",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "169fb73002cad1be95fd169ce29b58dc5472def1c7ee2627a3055e1382b15213"
+  },
+  {
+   "mol_id": "heldout_scaffold_002",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "9d174242ff6c195dd260888ccc15c2472a04c939acfb4a61e0c854b144057f3c"
+  },
+  {
+   "mol_id": "heldout_scaffold_003",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "bfddd11a2151e6f919dd8a0b8f34f9a542ac0e1058cc6a717af6831b4832adb8"
+  },
+  {
+   "mol_id": "heldout_scaffold_003",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "cb8e9f008dee345dfbbd8d1371dca551499b0180d2234bf960539b416f6eb57d"
+  },
+  {
+   "mol_id": "heldout_scaffold_003",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "9b204a45df93d47f6259d3b2848509167cc058b223140ca16f981aefb6851562"
+  },
+  {
+   "mol_id": "heldout_scaffold_004",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "0eb22e866ffcdf86205c64b86a19e381501759b2bd1c193b8e2abce7fbbb93eb"
+  },
+  {
+   "mol_id": "heldout_scaffold_004",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "fe647d6aefb1d148fd1e7ba4aa13cd942a363bdea0e31239781a050ad48745ce"
+  },
+  {
+   "mol_id": "heldout_scaffold_004",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "e97efa049671b1a72bf4af5075600dbf4795dc036fb5f2319984d87c59834825"
+  },
+  {
+   "mol_id": "heldout_scaffold_005",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "123d283d48759a0aa502d8c21ec550a520a427749865ef7fc3c70569e72b46b9"
+  },
+  {
+   "mol_id": "heldout_scaffold_005",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "198909361b68d363cf8fae2c41e30475be7d03d4004d986aa8a3f0dde55f1c2e"
+  },
+  {
+   "mol_id": "heldout_scaffold_005",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "8b3a8f1cf1e70bd9518bfb2b5628226f21f1f5fde789be8766dd5e3b29409b07"
+  },
+  {
+   "mol_id": "heldout_scaffold_006",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "8318515e23faa3e94d203a237879a1df53cbd150e7edbf9766331851a1d2e15c"
+  },
+  {
+   "mol_id": "heldout_scaffold_006",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "a3f8223a4c5ade67cd9fc26f24227f8c7dbd54d4c704cabf9696d36bb707dcef"
+  },
+  {
+   "mol_id": "heldout_scaffold_006",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "4d62e19f6438be356a254bbdba33c09cf8e222f4a51390680e6977f4aee8d423"
+  },
+  {
+   "mol_id": "heldout_scaffold_007",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "e71908acc232b92927774cc270b5353897e349384a341539795ae1e9330cb946"
+  },
+  {
+   "mol_id": "heldout_scaffold_007",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "23da5d73df2f471fca894eb6a3c67c8dcadd4b96615144ecea1f3472b2d6ec27"
+  },
+  {
+   "mol_id": "heldout_scaffold_007",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "0f07ada227bbd47d946be50a8bd1d4dd7281950056215c504e4c36b30a6ebe68"
+  },
+  {
+   "mol_id": "heldout_scaffold_008",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "59ae5472c95a5ef455e3139c9fe0e23ee2e67803fa4c876ac21c07f37aa40765"
+  },
+  {
+   "mol_id": "heldout_scaffold_008",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "59abad3594bb750a508257adad1d4cff80995e994791cb10b1317f8fa6b9bffb"
+  },
+  {
+   "mol_id": "heldout_scaffold_008",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "0cf87be97ac7d8c593232eb8f660c1f13d6af40d86b9ab79b4618d5311495078"
+  },
+  {
+   "mol_id": "heldout_scaffold_009",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "c21229e6bcc7012a844c1dbee162161493c969a7e8034add9e4dc1901a92b181"
+  },
+  {
+   "mol_id": "heldout_scaffold_009",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "da8ebc4c28e7e8b4d057330903adb6041f49689a505f2344c61f35a5d0ad49ca"
+  },
+  {
+   "mol_id": "heldout_scaffold_009",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "20916dd8318cf49d6c90cc6f8ad668ff4602b37b076a6e568bfc50f2a6ae51e6"
+  },
+  {
+   "mol_id": "heldout_scaffold_010",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "9c3e2a551db00eaa7e1385e8b387f8b0ce5b2bbeb46ab8150214d60ffd4ef1fd"
+  },
+  {
+   "mol_id": "heldout_scaffold_010",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "b901b401e1cea58a91f7322fac1fa1788580db3d1e89e1fcfa88c6cd0127c91c"
+  },
+  {
+   "mol_id": "heldout_scaffold_010",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "05c6d494f05394f1551a09693cd620b460cf2ed443dadc1f4b274180d5ae555d"
+  },
+  {
+   "mol_id": "heldout_scaffold_011",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "d6454c5dbe34ad02a8b44916ad65f86cce6e514925c67ac2a42baf10a4744815"
+  },
+  {
+   "mol_id": "heldout_scaffold_011",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "61d0c1d2529bf53bf13de3e2bb9329566fe8f7da7abddda92afac27018e3f4c4"
+  },
+  {
+   "mol_id": "heldout_scaffold_011",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "1f477188574e3fe8f138de41ffc87fda4a43f95e3349b7930f42583e32d57a88"
+  },
+  {
+   "mol_id": "heldout_scaffold_012",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "469b5764d2905024ee544a7d91bea6d691a72522ebac2a8256f2665e6c212bc4"
+  },
+  {
+   "mol_id": "heldout_scaffold_012",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "d3219c1ca7a3feedf94c77217f9a46e1caa4c845958d298d997761cc6a4ec1c6"
+  },
+  {
+   "mol_id": "heldout_scaffold_012",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "c9cfb0420e04772c78a481f5e420478465051bf2c3f982b5be65b3b2a1f82e80"
+  },
+  {
+   "mol_id": "heldout_scaffold_013",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "145f1a61ad94713d068869348894632a883ec81a7cd22751f869b57346421998"
+  },
+  {
+   "mol_id": "heldout_scaffold_013",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "14229eabce067faffe14de7e132f18f495c4567b7775a3bcfd7f9fe4f26f7c0d"
+  },
+  {
+   "mol_id": "heldout_scaffold_013",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "e2aab9491bf677b5f6f42537bba0c04d10da727a5ad5e3edae8efe91e08b9703"
+  },
+  {
+   "mol_id": "heldout_scaffold_014",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "9d67a710cdce5e7d70afcf74ed356a1026dd66f1979722ed0536c182d6dc947c"
+  },
+  {
+   "mol_id": "heldout_scaffold_014",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "2d54c82615e80f88d79e9c87a7f8f9118021bbea9a03240e655548e35ec4e984"
+  },
+  {
+   "mol_id": "heldout_scaffold_014",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "d20864a7540ebc965e9f6a053a9a1e48e04a20e78087e1d9332ec11eb507c780"
+  },
+  {
+   "mol_id": "heldout_scaffold_015",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "c5359979ed99326fff7531007739c60011487eb09fcbddf0ce9dfc2cb08671b5"
+  },
+  {
+   "mol_id": "heldout_scaffold_015",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "928a70a5fb203e8022d98ed2a2918388fea9231367b084bdb37dea9b28786a00"
+  },
+  {
+   "mol_id": "heldout_scaffold_015",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "9a3ad457ba9f68087c978cd01cddcea4a8c7b9702c2aac1c410856304396ec44"
+  },
+  {
+   "mol_id": "heldout_scaffold_016",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "0fd0a997868f792946d275bc4fe73592c0b0dff45a56a1b55ec23ad86406ff95"
+  },
+  {
+   "mol_id": "heldout_scaffold_016",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "11c650d10c6115e3beada1c7f1e11363f359d5c9774fc1229c93a33a3977990c"
+  },
+  {
+   "mol_id": "heldout_scaffold_016",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "73f206e39e53aa27ef901e367214df72a02c21c0b5d2870265fc8edabb26bec6"
+  },
+  {
+   "mol_id": "heldout_scaffold_017",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "a9d815636c0b35774b6872dab3e65842d3ba8b913540739c7375733d8b13e53b"
+  },
+  {
+   "mol_id": "heldout_scaffold_017",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "74523c74c336659d7ee66152c2748dfbe7a536116db2a82bcfdd8bf84c1583fd"
+  },
+  {
+   "mol_id": "heldout_scaffold_017",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "caf7712770de8fb6200a71ca82bac3495d5f57dbcad04cd504ea5a364f0b45b6"
+  },
+  {
+   "mol_id": "heldout_scaffold_018",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "81797de0d4615d8cdef65d6597fb8af793d5a622f77c944223c89d44ad2d5e62"
+  },
+  {
+   "mol_id": "heldout_scaffold_018",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "87cdc45248d3ed95e50a7be6991b8b306b2e1023d21f18085bbf3f06645634c2"
+  },
+  {
+   "mol_id": "heldout_scaffold_018",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "c4c1ca5168d6a8702879179d82e03b8e32f1234a5c52c31128d3a1a2c76b166a"
+  },
+  {
+   "mol_id": "heldout_scaffold_019",
+   "geom_id": 1,
+   "state": "singlet",
+   "source": "mmff",
+   "hash": "4e15303eda32b0058da95a4400ea7cc219f392f4b6061e82b4311ec4545e6186"
+  },
+  {
+   "mol_id": "heldout_scaffold_019",
+   "geom_id": 1,
+   "state": "cation",
+   "source": "mmff",
+   "hash": "14af064b366aa0168931f13ea7e01e01d751562cacc6165a9c7f3875c411c2bf"
+  },
+  {
+   "mol_id": "heldout_scaffold_019",
+   "geom_id": 1,
+   "state": "triplet",
+   "source": "mmff",
+   "hash": "1ce227bde640c5f65e82065d1c7ee3e4cc9f7eb8e4f21c4811964e88c9904f8c"
+  }
+ ],
+ "splits": {
+  "train": {
+   "n_structures": 8208,
+   "per_state": {
+    "singlet": 2736,
+    "cation": 2736,
+    "triplet": 2736
+   },
+   "n_molecules": 144,
+   "sha256": "1965fe83e9d4eef92bab027094c954f9055bdd40000a9f7ce37e04deee8ddc33"
+  },
+  "val": {
+   "n_structures": 1026,
+   "per_state": {
+    "singlet": 342,
+    "cation": 342,
+    "triplet": 342
+   },
+   "n_molecules": 18,
+   "sha256": "7beed86ea17269da793b51cd1cc331f1843e43dc4dac6c05ff828b334ef33461"
+  },
+  "test": {
+   "n_structures": 1026,
+   "per_state": {
+    "singlet": 342,
+    "cation": 342,
+    "triplet": 342
+   },
+   "n_molecules": 18,
+   "sha256": "6677f03318887e7502c249de71240ade0c41e9ac3e8058269e7e6db7d0f028bd"
+  },
+  "heldout_scaffold": {
+   "n_structures": 1140,
+   "per_state": {
+    "singlet": 380,
+    "cation": 380,
+    "triplet": 380
+   },
+   "n_molecules": 20,
+   "sha256": "8975cd0d4b7a35f9bf898cd43267581be6becb4cbf8e65484db9bc63e6bc1864"
+  }
+ },
+ "molecules_json_sha256": "d06d2f3440178286a4a5df6f0005a69bb67b655ae6c28e527b48a11627f35b77",
+ "xtb_settings": {
+  "method": "GFN2-xTB",
+  "accuracy": 1.0,
+  "electronic_temperature": 300.0,
+  "max_iterations": 250
+ },
+ "recipe": {
+  "n_mmff": 2,
+  "n_nm": 2,
+  "n_md": 3,
+  "T_nm": 500.0,
+  "T_md": 600.0,
+  "md_steps": 300,
+  "md_timestep_fs": 0.5,
+  "relax_fmax": 0.05,
+  "relax_steps": 400
+ },
+ "versions": {
+  "tblite": "0.8.0",
+  "ase": "3.30.0",
+  "rdkit": "2026.9.3",
+  "numpy": "2.4.6"
+ },
+ "machine": {
+  "cpu": "x86_64",
+  "logical_cpus": 12
+ },
+ "stage1_wall_s": null
+}
