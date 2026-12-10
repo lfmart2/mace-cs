@@ -279,7 +279,8 @@ class Trainer:
                 fh.write(json.dumps(row) + "\n")
             v = val["all"]
             log(
-                f"epoch {self.epoch:3d}  loss {tr['loss']:.4f}  val E {v['E_mae_meV_per_atom']:.2f} "
-                f"meV/atom  F {v['F_mae_meV_A']:.1f} meV/A  lr {row['lr']:.2e}  "
+                f"epoch {self.epoch:3d}  loss {tr['loss']:.4f}  "
+                f"val E {v['E_mae_meV_per_atom']:.2f} meV/atom  "
+                f"F {v['F_mae_meV_A']:.1f} meV/A  lr {row['lr']:.2e}  "
                 f"{tr['train_s']:.0f}+{row['val_s']:.0f} s{'  *' if row.get('best') else ''}"
             )

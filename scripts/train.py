@@ -178,7 +178,7 @@ def main():
     model.load_state_dict(torch.load(run_dir / "best_model.pt", weights_only=False))
     model.eval()
     t1 = time.perf_counter()
-    results = {s: evaluate(model, l) for s, l in eval_loaders.items()}
+    results = {s: evaluate(model, l) for s, l in eval_loaders.items()}  # noqa: E741 (deferred: training under way)
     results_all = {
         "model": args.model,
         "seed": args.seed,

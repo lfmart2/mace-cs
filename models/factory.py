@@ -11,8 +11,8 @@ way the state enters is identical (Project Brief, section 3).
     C         FiLM after every layer: h -> gamma(s) h + beta(s)       shared
 
 Every model is wrapped in StateConditioned, which adds the fixed energy offset
-(models/state.py), identical for Built-in, B and C. MACE's own per-element E0 is set to zero inside the
-backbone so the offset is counted once.
+(models/state.py), identical for Built-in, B and C. MACE's own per-element E0 is set to zero
+inside the backbone so the offset is counted once.
 """
 
 from __future__ import annotations

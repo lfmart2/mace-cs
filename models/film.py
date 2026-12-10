@@ -164,7 +164,7 @@ class FiLMScaleShiftMACE(ScaleShiftMACE):
         node_es_list = [torch.zeros_like(node_e0)]
         node_feats_list: List[torch.Tensor] = []
         for i, (interaction, product, film) in enumerate(
-            zip(self.interactions, self.products, self.films)
+            zip(self.interactions, self.products, self.films)  # noqa: B905 (deferred: model code, training under way)
         ):
             node_feats, sc = interaction(
                 node_attrs=data["node_attrs"],

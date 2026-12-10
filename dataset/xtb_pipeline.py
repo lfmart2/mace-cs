@@ -87,7 +87,7 @@ def embed_conformers(
         raise ValueError("MMFF94 has no parameters for this molecule")
     results = AllChem.MMFFOptimizeMoleculeConfs(mol, maxIters=mmff_max_iters)
     # each result is (not_converged_flag, energy); flag 1 means more iterations were needed
-    for cid, (not_converged, _energy) in zip(conf_ids, results):
+    for cid, (not_converged, _energy) in zip(conf_ids, results, strict=True):
         if not_converged:
             raise ValueError(f"MMFF94 did not converge for conformer {cid}")
     return conf_ids

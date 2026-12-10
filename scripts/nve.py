@@ -60,7 +60,9 @@ def main():
         "--temperature",
         type=float,
         default=600.0,
-        help="initial Maxwell-Boltzmann temperature; starting at a minimum, the mean T is about half",
+        help=(
+            "initial Maxwell-Boltzmann temperature; starting at a minimum, the mean T is about half"
+        ),
     )
     ap.add_argument("--seed", type=int, default=0, help="selection and velocity seed")
     ap.add_argument("--threads", type=int, default=2)
@@ -112,7 +114,8 @@ def main():
             print(
                 f"{mol_id:22s} {state:8s} {'stable' if res['stable'] else res['event']:14s} "
                 f"t={res['time_to_event_ps']:.2f} ps  drift {res['drift_meV_per_atom_ps']:.3f} "
-                f"meV/atom/ps  T={res['mean_temperature_K']:.0f} K  {time.perf_counter() - t0:.0f} s",
+                f"meV/atom/ps  T={res['mean_temperature_K']:.0f} K  "
+                f"{time.perf_counter() - t0:.0f} s",
                 flush=True,
             )
 

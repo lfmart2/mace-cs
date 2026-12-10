@@ -57,11 +57,13 @@ def cpu_info():
         with open("/proc/cpuinfo") as f:
             text = f.read()
         models = [
-            l.split(":", 1)[1].strip() for l in text.splitlines() if l.startswith("model name")
+            line.split(":", 1)[1].strip()
+            for line in text.splitlines()
+            if line.startswith("model name")
         ]
         if models:
             info["model"] = models[0]
-        flags = next((l for l in text.splitlines() if l.startswith("flags")), "")
+        flags = next((line for line in text.splitlines() if line.startswith("flags")), "")
         info["avx2"] = " avx2" in flags
         info["avx512f"] = " avx512f" in flags
     except OSError:

@@ -85,8 +85,8 @@ def enumerate_family(
 
     Ring-nitrogen sites (N_SITES) only take the carbon-bonded groups in N_SITE_SUBS.
     all_pairs=True uses every (site 1, site 2) combination instead; the held-out scaffold
-    needs this to reach 20 molecules. Returns dicts {smiles, core, sub1, sub2}, unique by canonical SMILES. The parent core
-    (H, H) is included once.
+    needs this to reach 20 molecules. Returns dicts {smiles, core, sub1, sub2}, unique by
+    canonical SMILES. The parent core (H, H) is included once.
     """
     seen, out = set(), []
     for cname, core in cores.items():

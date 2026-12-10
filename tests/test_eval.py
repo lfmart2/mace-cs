@@ -76,7 +76,7 @@ def test_derived_quantities_exact_and_state_blind():
     at = molecule("C6H6")
     atoms = []
     for g in range(3):
-        for s, e in zip(range(3), (-100.0, -88.0, -97.0)):  # IE 12 eV, S-T 3 eV
+        for s, e in zip(range(3), (-100.0, -88.0, -97.0), strict=True):  # IE 12 eV, S-T 3 eV
             atoms.append(labelled(at, s, e + g, geom_id=g))
     e_ref = np.array([a.info["REF_energy"] for a in atoms])
     # a model that is exact except +0.2 eV on every cation
@@ -215,13 +215,14 @@ def test_load_run_reproduces_trained_model(tmp_path):
         if "films" in n:
             with torch.no_grad():
                 p.normal_(0, 0.3)
-    jsonable = lambda x: (
-        {k: jsonable(v) for k, v in x.items()}
-        if isinstance(x, dict)  # noqa: E731
-        else x.tolist()
-        if isinstance(x, np.ndarray)
-        else x
-    )
+
+    def jsonable(x):
+        if isinstance(x, dict):
+            return {k: jsonable(v) for k, v in x.items()}
+        if isinstance(x, np.ndarray):
+            return x.tolist()
+        return x
+
     cfg = {
         "args": {"model": "C", "dtype": "float64", "offset": "molecule", "seed": 0},
         "model_config": SMALL.__dict__,

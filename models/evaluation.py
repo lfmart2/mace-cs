@@ -44,7 +44,7 @@ def per_state_errors(atoms_list, e_pred, f_pred) -> Dict[str, Dict[str, float]]:
     """MAE of energy (meV per structure and meV/atom) and force components (meV/A), RMSE
     of forces, per state and for all states."""
     rows = defaultdict(lambda: defaultdict(list))
-    for at, e, f in zip(atoms_list, e_pred, f_pred):
+    for at, e, f in zip(atoms_list, e_pred, f_pred, strict=True):
         n = len(at)
         de = e - at.info["REF_energy"]
         df = (f - at.arrays["REF_forces"]).ravel()
