@@ -8,3 +8,11 @@ logs/
 results/raw/
 data/raw/
 *.log
+
+# training runs and outputs (regenerated; too large for git)
+runs/
+results/
+nohup.out
+# packaging metadata (pip install -e .)
+*.egg-info/
+build/
