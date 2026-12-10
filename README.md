@@ -266,7 +266,22 @@ docker images mace-cs                                # image sizes
 `Dockerfile.single` is a naive single-stage build (full `python:3.11` image, default PyPI
 torch, whole repository copied in), kept only as a size baseline.
 
-Image sizes: *pending measurement.*
+Measured image sizes (Docker 29.10, linux/amd64, December 10, 2026). *Compressed* is the
+content size reported by `docker image ls` (what is pulled or pushed); *unpacked* is the
+size of the container's root filesystem (`du -sbx /` inside the container).
+
+| Image | Build | Compressed | Unpacked |
+| --- | --- | --- | --- |
+| `mace-cs:runtime` | multi-stage, `python:3.11-slim`, CPU torch | 482 MB | 1.60 GB |
+| `mace-cs:test` | runtime + pytest + tblite + `tests/` | 494 MB | 1.63 GB |
+| `mace-cs:single` | naive single-stage (`Dockerfile.single`), `python:3.11`, PyPI torch (CUDA) | 6.8 GB | 10.44 GB |
+| `mace-cs:single-slim-cpu` | single-stage, `python:3.11-slim`, CPU torch (build args above) | 862 MB | 2.02 GB |
+
+The runtime image is 85% smaller unpacked (93% compressed) than the naive build. Most of that
+comes from the CPU-only torch wheel and the slim base; against a single-stage build that
+already uses both, the multi-stage build is still 21% smaller unpacked (44% compressed).
+All 70 tests pass inside `mace-cs:test` with networking disabled
+(`docker run --rm --network none mace-cs:test`).
 
 ## 9. Limitations
 
