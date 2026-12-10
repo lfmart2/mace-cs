@@ -12,9 +12,16 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from dataset.fragments import (HELDOUT_CORES, SUBSTITUENTS, TRAIN_CORES,  # noqa: E402
-                               enumerate_family, list_hash, passes_filters, select,
-                               split_by_molecule)
+from dataset.fragments import (  # noqa: E402
+    HELDOUT_CORES,
+    SUBSTITUENTS,
+    TRAIN_CORES,
+    enumerate_family,
+    list_hash,
+    passes_filters,
+    select,
+    split_by_molecule,
+)
 
 N_TRAIN_FAMILY = 180   # -> 144 train / 18 val / 18 test
 N_HELDOUT = 20         # new scaffold, never trained on

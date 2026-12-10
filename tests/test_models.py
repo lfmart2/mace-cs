@@ -22,9 +22,16 @@ from mace.modules.models import ScaleShiftMACE
 from mace.tools.utils import AtomicNumberTable
 
 from models.data import loader, to_graphs, training_statistics
-from models.factory import KINDS, BUILTIN_EMBEDDING_SPECS, ModelConfig, build_model, count_parameters
-from models.film import FiLM, FiLMScaleShiftMACE, state_features
+from models.factory import (
+    KINDS,
+    ModelConfig,
+    build_model,
+    count_parameters,
+)
+from models.film import FiLM, state_features
 from models.state import STATES, StateOffset, fit_offsets, state_index
+
+# isort: split
 from e3nn import o3  # noqa: E402
 
 torch.set_default_dtype(torch.float64)

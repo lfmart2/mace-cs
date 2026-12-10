@@ -25,6 +25,8 @@ import torch
 # mace before e3nn.o3 (see SETUP_LOG.md)
 from mace import modules
 from mace.modules.models import ScaleShiftMACE
+
+# isort: split
 from e3nn import o3  # noqa: E402
 
 from .film import FiLMScaleShiftMACE

@@ -8,10 +8,21 @@ from ase import units
 from ase.vibrations import Vibrations
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from dataset.sampling import (md_snapshots, normal_mode_sample, normal_modes,  # noqa: E402
-                              numerical_hessian, relax, sample_and_label)
-from dataset.xtb_pipeline import (STATES, conformer_to_atoms, embed_conformers,  # noqa: E402
-                                  make_calculator, smiles_to_mol)
+from dataset.sampling import (  # noqa: E402
+    md_snapshots,
+    normal_mode_sample,
+    normal_modes,
+    numerical_hessian,
+    relax,
+    sample_and_label,
+)
+from dataset.xtb_pipeline import (  # noqa: E402
+    STATES,
+    conformer_to_atoms,
+    embed_conformers,
+    make_calculator,
+    smiles_to_mol,
+)
 
 S = units._hbar * 1e10 / np.sqrt(units._e * units._amu)   # omega (ASE) -> hbar*omega (eV)
 

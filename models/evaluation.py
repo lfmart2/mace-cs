@@ -16,10 +16,9 @@ study starts from.
 from __future__ import annotations
 
 from collections import defaultdict
-from typing import Dict, List, Sequence
+from typing import Dict, Sequence
 
 import numpy as np
-import torch
 
 from .data import loader, to_graphs
 from .state import STATE_NAMES

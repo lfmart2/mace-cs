@@ -9,10 +9,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import mace  # noqa: F401  (before e3nn.o3)
 import numpy as np
 import torch
-
-import mace  # noqa: F401  (before e3nn.o3)
 
 from .factory import ModelConfig, build_model
 from .state import StateOffset

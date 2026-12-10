@@ -116,7 +116,7 @@ def check_spin_parity(atoms: Atoms, charge: int, multiplicity: int) -> None:
 
 def make_calculator(charge: int, multiplicity: int, settings: dict | None = None):
     """A tblite GFN2-xTB ASE calculator for one electronic state, with the project settings."""
-    from tblite.ase import TBLite   # imported here so the structure code works without tblite
+    from tblite.ase import TBLite  # imported here so the structure code works without tblite
 
     settings = {**XTB_SETTINGS, **(settings or {})}
     return TBLite(charge=charge, multiplicity=multiplicity, verbosity=0, **settings)

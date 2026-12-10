@@ -24,14 +24,21 @@ from __future__ import annotations
 
 import numpy as np
 from ase import Atoms, units
-from ase.md.langevin import Langevin
 from ase.constraints import FixCom
+from ase.md.langevin import Langevin
 from ase.md.velocitydistribution import Stationary, ZeroRotation, thermalize_momenta
 from ase.optimize import BFGS
 
-from .xtb_pipeline import (STATES, Outcome, XTBFailure, conformer_to_atoms,
-                           embed_conformers, label_structure, make_calculator,
-                           smiles_to_mol)
+from .xtb_pipeline import (
+    STATES,
+    Outcome,
+    XTBFailure,
+    conformer_to_atoms,
+    embed_conformers,
+    label_structure,
+    make_calculator,
+    smiles_to_mol,
+)
 
 RECIPE = {"n_mmff": 2, "n_nm": 2, "n_md": 3, "T_nm": 500.0, "T_md": 600.0,
           "md_steps": 300, "md_timestep_fs": 0.5, "relax_fmax": 0.05, "relax_steps": 400}

@@ -26,9 +26,15 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import mace  # noqa: F401,E402
+
 from models.data import read_split, z_table_from  # noqa: E402
-from models.evaluation import (derived_quantities, flatten, mean_std,  # noqa: E402
-                               per_state_errors, predict)
+from models.evaluation import (  # noqa: E402
+    derived_quantities,
+    flatten,
+    mean_std,
+    per_state_errors,
+    predict,
+)
 from models.factory import KINDS  # noqa: E402
 from models.io import load_run  # noqa: E402
 

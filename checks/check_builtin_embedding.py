@@ -14,7 +14,6 @@ What it checks on an untrained, randomly initialised model:
 import numpy as np
 import torch
 from ase import Atoms
-from scipy.spatial.transform import Rotation
 
 # Import mace BEFORE e3nn.o3. `import mace` sets TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
 # (mace/__init__.py line 5). e3nn 0.4.4 loads its packaged constants.pt with torch.load,
@@ -23,6 +22,9 @@ from scipy.spatial.transform import Rotation
 from mace import data as mace_data
 from mace import modules
 from mace.tools import torch_geometric, utils
+from scipy.spatial.transform import Rotation
+
+# isort: split
 from e3nn import o3  # noqa: E402  (must come after mace)
 
 torch.set_default_dtype(torch.float64)

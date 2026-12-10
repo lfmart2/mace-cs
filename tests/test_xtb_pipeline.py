@@ -10,10 +10,18 @@ import pytest
 from scipy.spatial.transform import Rotation
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from dataset.xtb_pipeline import (STATES, Outcome, check_spin_parity,  # noqa: E402
-                                  conformer_to_atoms, embed_conformers, label_structure,
-                                  run_smiles, smiles_to_mol, structure_hash,
-                                  xtb_single_point)
+from dataset.xtb_pipeline import (  # noqa: E402
+    STATES,
+    Outcome,
+    check_spin_parity,
+    conformer_to_atoms,
+    embed_conformers,
+    label_structure,
+    run_smiles,
+    smiles_to_mol,
+    structure_hash,
+    xtb_single_point,
+)
 
 
 @pytest.fixture(scope="module")

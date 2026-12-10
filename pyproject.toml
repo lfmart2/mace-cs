@@ -47,6 +47,19 @@ Repository = "https://github.com/lfmart2/mace-cs"
 # so the two importable packages are listed explicitly. scripts/ and tests/ are not packaged.
 packages = ["models", "dataset"]
 
+[tool.ruff]
+line-length = 100                      # matches the existing code's wrapping
+target-version = "py311"
+
+[tool.ruff.lint]
+# E/F: pycodestyle errors and pyflakes; I: import sorting; B: flake8-bugbear.
+select = ["E", "F", "I", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["models", "dataset"]
+# `mace` must be imported before `e3nn.o3` (docs/setup_log.md); files that rely on this
+# order mark the boundary with `# isort: split` so the sorter cannot move e3nn above mace.
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"                        # summary line for every skipped or failed test

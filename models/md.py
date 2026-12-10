@@ -22,21 +22,18 @@ a straight-line fit of E_tot(t), in meV/atom/ps) and the RMS fluctuation of E_to
 """
 from __future__ import annotations
 
-import math
 import time
 from typing import Dict, Optional
 
 import numpy as np
-import torch
 from ase import units
 from ase.calculators.calculator import Calculator, all_changes
 from ase.data import covalent_radii
-from ase.md.velocitydistribution import (MaxwellBoltzmannDistribution, Stationary,
-                                         ZeroRotation)
+from ase.md.velocitydistribution import MaxwellBoltzmannDistribution, Stationary, ZeroRotation
 from ase.md.verlet import VelocityVerlet
+from mace.tools import torch_geometric
 
 from .data import to_graphs
-from mace.tools import torch_geometric
 
 
 class StateModelCalculator(Calculator):

@@ -33,6 +33,8 @@ import torch
 from mace.modules.models import ScaleShiftMACE
 from mace.modules.utils import get_outputs, prepare_graph
 from mace.tools.scatter import scatter_sum
+
+# isort: split
 from e3nn import o3  # noqa: E402
 
 N_CHARGE_CLASSES = 3   # charge -1, 0, +1  -> index charge + 1

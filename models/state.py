@@ -23,7 +23,7 @@ plain MACE would do.
 """
 from __future__ import annotations
 
-from typing import Dict, Iterable, List, Sequence, Tuple
+from typing import Sequence, Tuple
 
 import numpy as np
 import torch

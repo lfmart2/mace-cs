@@ -9,7 +9,6 @@ from pathlib import Path
 import numpy as np
 import pytest
 import torch
-from ase import Atoms
 from ase.build import molecule
 from ase.calculators.emt import EMT
 from ase.cluster import Icosahedron
@@ -19,13 +18,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import mace  # noqa: F401,E402  (before e3nn.o3)
 from mace.tools.utils import AtomicNumberTable  # noqa: E402
 
-from models.data import training_statistics, to_graphs  # noqa: E402
-from models.evaluation import (derived_quantities, flatten, mean_std,  # noqa: E402
-                               per_state_errors, predict)
+from models.data import to_graphs, training_statistics  # noqa: E402
+from models.evaluation import (  # noqa: E402
+    derived_quantities,
+    flatten,
+    mean_std,
+    per_state_errors,
+    predict,
+)
 from models.factory import ModelConfig, build_model  # noqa: E402
 from models.io import load_run  # noqa: E402
-from models.md import (StateModelCalculator, bond_graph, check_event,  # noqa: E402
-                       drift_per_atom, run_nve)
+from models.md import (  # noqa: E402
+    StateModelCalculator,
+    bond_graph,
+    check_event,
+    drift_per_atom,
+    run_nve,
+)
 from models.state import STATES, StateOffset  # noqa: E402
 
 torch.set_default_dtype(torch.float64)

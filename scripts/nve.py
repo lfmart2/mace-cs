@@ -30,6 +30,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import mace  # noqa: F401,E402
+
 from models.data import read_split, z_table_from  # noqa: E402
 from models.io import load_run  # noqa: E402
 from models.md import StateModelCalculator, run_nve  # noqa: E402

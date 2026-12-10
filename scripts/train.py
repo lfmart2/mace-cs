@@ -23,8 +23,15 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import mace  # noqa: F401,E402  (before e3nn.o3)
-from models.data import (loader, make_offset, read_split, to_graphs,  # noqa: E402
-                         training_statistics, z_table_from)
+
+from models.data import (  # noqa: E402
+    loader,
+    make_offset,
+    read_split,
+    to_graphs,
+    training_statistics,
+    z_table_from,
+)
 from models.factory import KINDS, ModelConfig, build_model, count_parameters  # noqa: E402
 from models.training import Trainer, environment_record, evaluate, peak_rss_mb  # noqa: E402
 
