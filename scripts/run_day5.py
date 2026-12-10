@@ -13,6 +13,7 @@ gaps are only a sanity check of sign and size, not results.
 Ir(ppy)3 is expected to fail at the structure stage (MMFF94 has no iridium parameters, and
 the SMILES cannot express the dative Ir-N bonds); it is included to show the quarantine.
 """
+
 import argparse
 import csv
 import json
@@ -58,8 +59,9 @@ def main() -> None:
     # one row per molecule: energies per state, vertical IE and S-T gap at the MMFF geometry
     rows = {}
     for at in outcome.labelled:
-        r = rows.setdefault(at.info["mol_id"], {"mol_id": at.info["mol_id"],
-                                                "n_atoms": len(at), "xtb_wall_s": 0.0})
+        r = rows.setdefault(
+            at.info["mol_id"], {"mol_id": at.info["mol_id"], "n_atoms": len(at), "xtb_wall_s": 0.0}
+        )
         r[f"E_{at.info['state']}_eV"] = round(at.info["REF_energy"], 6)
         r["xtb_wall_s"] += at.info["xtb_wall_s"]
     for r in rows.values():
@@ -68,15 +70,25 @@ def main() -> None:
         if "E_triplet_eV" in r and "E_singlet_eV" in r:
             r["vertical_ST_gap_eV"] = round(r["E_triplet_eV"] - r["E_singlet_eV"], 4)
         r["xtb_wall_s"] = round(r["xtb_wall_s"], 3)
-    cols = ["mol_id", "n_atoms", "E_singlet_eV", "E_cation_eV", "E_triplet_eV",
-            "vertical_IE_eV", "vertical_ST_gap_eV", "xtb_wall_s"]
+    cols = [
+        "mol_id",
+        "n_atoms",
+        "E_singlet_eV",
+        "E_cation_eV",
+        "E_triplet_eV",
+        "vertical_IE_eV",
+        "vertical_ST_gap_eV",
+        "xtb_wall_s",
+    ]
     with open(out / "summary.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
         w.writerows(rows.values())
 
-    print(f"\nlabelled {len(outcome.labelled)}, quarantined {len(outcome.quarantined)}, "
-          f"total {total:.1f} s, OMP_NUM_THREADS={os.environ.get('OMP_NUM_THREADS', 'unset')}")
+    print(
+        f"\nlabelled {len(outcome.labelled)}, quarantined {len(outcome.quarantined)}, "
+        f"total {total:.1f} s, OMP_NUM_THREADS={os.environ.get('OMP_NUM_THREADS', 'unset')}"
+    )
     for r in rows.values():
         print(r)
     for q in outcome.quarantined:

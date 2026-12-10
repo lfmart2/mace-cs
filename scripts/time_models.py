@@ -9,6 +9,7 @@ Usage (WSL2, ~/mace-cs; about 10-20 minutes with the defaults):
     python scripts/time_models.py --threads 4 8 --max_L 0 1 --dtype float64 float32
 Output: a table on screen and runs/timing.json.
 """
+
 import argparse
 import json
 import sys
@@ -82,28 +83,51 @@ def main():
                     for kind in args.models:
                         torch.manual_seed(0)
                         offset, shift = make_offset(stats, kind, "molecule")
-                        model = build_model(kind, cfg, stats["z_list"], offset,
-                                            stats["avg_num_neighbors"], stats["force_rms"], shift)
+                        model = build_model(
+                            kind,
+                            cfg,
+                            stats["z_list"],
+                            offset,
+                            stats["avg_num_neighbors"],
+                            stats["force_rms"],
+                            shift,
+                        )
                         med, mean = time_steps(model, batches)
                         steps_epoch = int(np.ceil(len(train) / args.batch_size))
                         # validation pass ~ forward+forces only, roughly 1/3 of a train step
                         epoch_s = mean * steps_epoch + mean / 3 * n_val / args.batch_size
-                        row = {"model": kind, "max_L": L, "channels": channels, "dtype": dtype,
-                               "threads": threads, "params": count_parameters(model),
-                               "s_per_step_median": med, "s_per_step_mean": mean,
-                               "epoch_min": epoch_s / 60,
-                               f"hours_for_{args.epochs}_epochs": epoch_s * args.epochs / 3600}
+                        row = {
+                            "model": kind,
+                            "max_L": L,
+                            "channels": channels,
+                            "dtype": dtype,
+                            "threads": threads,
+                            "params": count_parameters(model),
+                            "s_per_step_median": med,
+                            "s_per_step_mean": mean,
+                            "epoch_min": epoch_s / 60,
+                            f"hours_for_{args.epochs}_epochs": epoch_s * args.epochs / 3600,
+                        }
                         rows.append(row)
-                        print(f"{kind:8s} L={L} ch={channels} {dtype} thr={threads:2d}  "
-                              f"params {row['params']:>8,}  {med:.3f} s/step  "
-                              f"epoch {row['epoch_min']:.1f} min  "
-                              f"{args.epochs} epochs {row[f'hours_for_{args.epochs}_epochs']:.1f} h",
-                              flush=True)
+                        print(
+                            f"{kind:8s} L={L} ch={channels} {dtype} thr={threads:2d}  "
+                            f"params {row['params']:>8,}  {med:.3f} s/step  "
+                            f"epoch {row['epoch_min']:.1f} min  "
+                            f"{args.epochs} epochs {row[f'hours_for_{args.epochs}_epochs']:.1f} h",
+                            flush=True,
+                        )
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_text(json.dumps({"rows": rows, "n_train": len(train),
-                                          "peak_rss_mb": peak_rss_mb(),
-                                          "environment": environment_record(args.threads[-1])},
-                                         indent=1))
+    Path(args.out).write_text(
+        json.dumps(
+            {
+                "rows": rows,
+                "n_train": len(train),
+                "peak_rss_mb": peak_rss_mb(),
+                "environment": environment_record(args.threads[-1]),
+            },
+            indent=1,
+        )
+    )
     print(f"peak memory {peak_rss_mb():.0f} MB; written {args.out}")
 
 

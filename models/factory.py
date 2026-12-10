@@ -14,6 +14,7 @@ Every model is wrapped in StateConditioned, which adds the fixed energy offset
 (models/state.py), identical for Built-in, B and C. MACE's own per-element E0 is set to zero inside the
 backbone so the offset is counted once.
 """
+
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
@@ -37,8 +38,13 @@ KINDS = ("A", "builtin", "B", "C")
 # Built-in embedding specification, same as setup/check_builtin_embedding.py.
 # Categorical index = value + offset: charge -1..+1 -> 0..2, multiplicity 1..3 -> 1..3.
 BUILTIN_EMBEDDING_SPECS = {
-    "total_charge": {"type": "categorical", "per": "graph", "num_classes": 3,
-                     "emb_dim": 16, "offset": 1},
+    "total_charge": {
+        "type": "categorical",
+        "per": "graph",
+        "num_classes": 3,
+        "emb_dim": 16,
+        "offset": 1,
+    },
     "total_spin": {"type": "categorical", "per": "graph", "num_classes": 4, "emb_dim": 16},
 }
 
@@ -47,8 +53,9 @@ BUILTIN_EMBEDDING_SPECS = {
 class ModelConfig:
     """Size and physics settings shared by all four models. Defaults follow mace-torch's
     command-line defaults except channels / max_L, which the timed first run decides."""
+
     channels: int = 64
-    max_L: int = 1                 # 0 -> 64x0e, 1 -> 64x0e + 64x1o
+    max_L: int = 1  # 0 -> 64x0e, 1 -> 64x0e + 64x1o
     num_interactions: int = 2
     r_max: float = 5.0
     num_bessel: int = 8
@@ -73,8 +80,14 @@ class StateConditioned(torch.nn.Module):
     The offset does not depend on positions, so forces come from the backbone alone.
     """
 
-    def __init__(self, kind: str, backbone: torch.nn.Module, offset: StateOffset,
-                 config: ModelConfig, z_list: List[int]):
+    def __init__(
+        self,
+        kind: str,
+        backbone: torch.nn.Module,
+        offset: StateOffset,
+        config: ModelConfig,
+        z_list: List[int],
+    ):
         super().__init__()
         self.kind = kind
         self.backbone = backbone
@@ -82,8 +95,13 @@ class StateConditioned(torch.nn.Module):
         self.config = config
         self.z_list = list(z_list)
 
-    def forward(self, data: Dict[str, torch.Tensor], training: bool = False,
-                compute_force: bool = True, **kwargs) -> Dict[str, Optional[torch.Tensor]]:
+    def forward(
+        self,
+        data: Dict[str, torch.Tensor],
+        training: bool = False,
+        compute_force: bool = True,
+        **kwargs,
+    ) -> Dict[str, Optional[torch.Tensor]]:
         num_graphs = data["ptr"].numel() - 1
         graph_state = state_index(data["total_charge"], data["total_spin"])
         node_state = graph_state[data["batch"]]
@@ -91,9 +109,11 @@ class StateConditioned(torch.nn.Module):
         e_off = self.offset(data["node_attrs"], node_state, graph_state, data["batch"], num_graphs)
 
         if self.kind == "B":
-            data = dict(data)   # do not modify the caller's batch
+            data = dict(data)  # do not modify the caller's batch
             onehot = torch.nn.functional.one_hot(node_state, N_STATES)
-            data["node_attrs"] = torch.cat([data["node_attrs"], onehot.to(data["node_attrs"].dtype)], -1)
+            data["node_attrs"] = torch.cat(
+                [data["node_attrs"], onehot.to(data["node_attrs"].dtype)], -1
+            )
 
         out = dict(self.backbone(data, training=training, compute_force=compute_force, **kwargs))
         out["energy"] = out["energy"] + e_off
@@ -101,8 +121,15 @@ class StateConditioned(torch.nn.Module):
         return out
 
 
-def build_model(kind: str, config: ModelConfig, z_list: List[int], offset: StateOffset,
-                avg_num_neighbors: float, scale: float, shift: float) -> StateConditioned:
+def build_model(
+    kind: str,
+    config: ModelConfig,
+    z_list: List[int],
+    offset: StateOffset,
+    avg_num_neighbors: float,
+    scale: float,
+    shift: float,
+) -> StateConditioned:
     """Build one of the four models around a fixed energy offset (models/state.py).
     Model A must get a state-blind offset; the others a state-aware one."""
     if kind not in KINDS:
@@ -110,26 +137,38 @@ def build_model(kind: str, config: ModelConfig, z_list: List[int], offset: State
     if offset.table.shape[1] != len(z_list):
         raise ValueError("offset table does not match the element list")
     if (kind == "A") == offset.state_aware:
-        raise ValueError(f"model {kind} needs a {'state-blind' if kind == 'A' else 'state-aware'} offset")
+        raise ValueError(
+            f"model {kind} needs a {'state-blind' if kind == 'A' else 'state-aware'} offset"
+        )
 
     n_attrs = len(z_list) + (N_STATES if kind == "B" else 0)
     interaction = modules.interaction_classes["RealAgnosticResidualInteractionBlock"]
     common = dict(
-        r_max=config.r_max, num_bessel=config.num_bessel,
-        num_polynomial_cutoff=config.num_polynomial_cutoff, max_ell=config.max_ell,
-        interaction_cls=interaction, interaction_cls_first=interaction,
-        num_interactions=config.num_interactions, num_elements=n_attrs,
-        hidden_irreps=config.hidden_irreps(), MLP_irreps=o3.Irreps(config.MLP_irreps),
-        atomic_energies=np.zeros(n_attrs), avg_num_neighbors=avg_num_neighbors,
-        atomic_numbers=list(z_list), correlation=config.correlation,
-        gate=torch.nn.functional.silu, radial_MLP=list(config.radial_MLP),
-        atomic_inter_scale=scale, atomic_inter_shift=shift,
+        r_max=config.r_max,
+        num_bessel=config.num_bessel,
+        num_polynomial_cutoff=config.num_polynomial_cutoff,
+        max_ell=config.max_ell,
+        interaction_cls=interaction,
+        interaction_cls_first=interaction,
+        num_interactions=config.num_interactions,
+        num_elements=n_attrs,
+        hidden_irreps=config.hidden_irreps(),
+        MLP_irreps=o3.Irreps(config.MLP_irreps),
+        atomic_energies=np.zeros(n_attrs),
+        avg_num_neighbors=avg_num_neighbors,
+        atomic_numbers=list(z_list),
+        correlation=config.correlation,
+        gate=torch.nn.functional.silu,
+        radial_MLP=list(config.radial_MLP),
+        atomic_inter_scale=scale,
+        atomic_inter_shift=shift,
     )
     if kind == "C":
         backbone = FiLMScaleShiftMACE(film_hidden=config.film_hidden, **common)
     elif kind == "builtin":
-        backbone = ScaleShiftMACE(embedding_specs=BUILTIN_EMBEDDING_SPECS,
-                                  use_embedding_readout=False, **common)
+        backbone = ScaleShiftMACE(
+            embedding_specs=BUILTIN_EMBEDDING_SPECS, use_embedding_readout=False, **common
+        )
     else:
         backbone = ScaleShiftMACE(**common)
     return StateConditioned(kind, backbone, offset, config, z_list)

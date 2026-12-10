@@ -6,6 +6,7 @@ Small models (8 channels) are used so the tests are fast; the checks do not depe
 Every model is tested in a non-trivial state: FiLM weights are randomised so that C is NOT
 at its identity initialisation (otherwise its equivariance tests would only test MACE).
 """
+
 import sys
 from pathlib import Path
 
@@ -37,8 +38,9 @@ from e3nn import o3  # noqa: E402
 torch.set_default_dtype(torch.float64)
 Z = [1, 6, 7, 8, 9, 16]
 Z_TABLE = AtomicNumberTable(Z)
-SMALL = ModelConfig(channels=8, max_L=1, max_ell=2, correlation=2, radial_MLP=[16, 16],
-                    film_hidden=8)
+SMALL = ModelConfig(
+    channels=8, max_L=1, max_ell=2, correlation=2, radial_MLP=[16, 16], film_hidden=8
+)
 
 
 # ---------------------------------------------------------------- helpers
@@ -52,7 +54,7 @@ def with_state(at: Atoms, state: int, energy=0.0) -> Atoms:
 
 def pyridine(state=0) -> Atoms:
     at = molecule("C5H5N")
-    at.rattle(0.05, seed=1)        # break symmetry so forces are not trivially zero
+    at.rattle(0.05, seed=1)  # break symmetry so forces are not trivially zero
     return with_state(at, state)
 
 
@@ -78,8 +80,9 @@ def offset_for(kind, seed=0):
 
 def make(kind, seed=0):
     torch.manual_seed(seed)
-    model = build_model(kind, SMALL, Z, offset_for(kind, seed), avg_num_neighbors=8.0,
-                        scale=1.0, shift=0.0)
+    model = build_model(
+        kind, SMALL, Z, offset_for(kind, seed), avg_num_neighbors=8.0, scale=1.0, shift=0.0
+    )
     if kind == "C":
         randomise_film(model)
     return model
@@ -96,7 +99,7 @@ def test_state_index_maps_and_rejects_unknown():
     m = torch.tensor([1.0, 2.0, 3.0])
     assert state_index(q, m).tolist() == [0, 1, 2]
     with pytest.raises(ValueError):
-        state_index(torch.tensor([-1.0]), torch.tensor([2.0]))   # anion: not in our set
+        state_index(torch.tensor([-1.0]), torch.tensor([2.0]))  # anion: not in our set
 
 
 def test_fit_offsets_recovers_known_tables():
@@ -125,7 +128,7 @@ def test_state_offset_picks_state_and_element():
     node_attrs = torch.tensor([[1.0, 0.0], [0.0, 1.0], [0.0, 1.0]])
     node_state = torch.tensor([0, 1, 2])
     graph_state = torch.tensor([0, 1, 2])
-    batch = torch.tensor([0, 1, 2])               # one atom per molecule
+    batch = torch.tensor([0, 1, 2])  # one atom per molecule
     per_state = StateOffset(np.array([[1.0, 10.0], [2.0, 20.0], [3.0, 30.0]]))
     assert per_state(node_attrs, node_state, graph_state, batch, 3).tolist() == [1.0, 20.0, 30.0]
     per_mol = StateOffset(np.array([[1.0, 10.0]]), (0.0, 5.0, 2.0))
@@ -189,7 +192,7 @@ def test_rotation_invariance_and_force_equivariance(kind):
     for state in range(3):
         at = pyridine(state)
         rot = at.copy()
-        rot.positions = at.positions @ R.T + np.array([0.3, -1.0, 2.0])   # rotate + translate
+        rot.positions = at.positions @ R.T + np.array([0.3, -1.0, 2.0])  # rotate + translate
         e, f = energy_forces(model, [at])
         e_r, f_r = energy_forces(model, [rot])
         np.testing.assert_allclose(e_r, e, atol=1e-9)
@@ -272,8 +275,10 @@ def test_offset_is_identical_across_state_aware_models():
     """Fairness decision 1: same fixed offset for builtin, B and C, not trained; and A
     cannot be given a state-aware offset by mistake."""
     table, const = np.arange(6, dtype=float)[None], (0.0, 12.0, 2.5)
-    models = [build_model(k, SMALL, Z, StateOffset(table, const), 8.0, 1.0, 0.0)
-              for k in ("builtin", "B", "C")]
+    models = [
+        build_model(k, SMALL, Z, StateOffset(table, const), 8.0, 1.0, 0.0)
+        for k in ("builtin", "B", "C")
+    ]
     for m in models:
         assert torch.equal(m.offset.table, torch.tensor(table))
         assert torch.equal(m.offset.state_constant, torch.tensor(const))
@@ -286,9 +291,13 @@ def test_offset_is_identical_across_state_aware_models():
 
 
 def test_training_statistics_on_synthetic_data():
-    true = np.array([[-13.0, -40.0, -55.0, -70.0, -90.0, -100.0],
-                     [-12.5, -39.6, -54.6, -69.6, -89.6, -99.6],
-                     [-12.9, -39.9, -54.9, -69.9, -89.9, -99.9]])
+    true = np.array(
+        [
+            [-13.0, -40.0, -55.0, -70.0, -90.0, -100.0],
+            [-12.5, -39.6, -54.6, -69.6, -89.6, -99.6],
+            [-12.9, -39.9, -54.9, -69.9, -89.9, -99.9],
+        ]
+    )
     atoms = []
     for name in ("C5H5N", "CH3CH2OH", "HCF3", "SH2", "C6H6", "CH3CH2NH2"):
         for s in range(3):

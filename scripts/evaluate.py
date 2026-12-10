@@ -14,6 +14,7 @@ Usage (WSL2, ~/mace-cs; safe to run while the queue trains, it uses 2 threads):
 Outputs: results/eval/<run>.json (one per run), results/summary.json, results/summary.md
 Runs already evaluated are reused unless --force.
 """
+
 import argparse
 import json
 import sys
@@ -46,19 +47,28 @@ def evaluate_run(run_dir: Path, data_dir: str, splits, cache, z_cache):
     model, cfg = load_run(run_dir)
     r_max = cfg["model_config"]["r_max"]
     res = json.loads((run_dir / "results.json").read_text())
-    out = {"run": run_dir.name, "model": cfg["args"]["model"], "seed": cfg["args"]["seed"],
-           "n_params": cfg["n_params"], "train_hours": res["train_hours"],
-           "epochs_done": res["epochs_done"], "peak_rss_mb": res["peak_rss_mb"],
-           "split_sha256": cfg["split_sha256"], "splits": {}}
+    out = {
+        "run": run_dir.name,
+        "model": cfg["args"]["model"],
+        "seed": cfg["args"]["seed"],
+        "n_params": cfg["n_params"],
+        "train_hours": res["train_hours"],
+        "epochs_done": res["epochs_done"],
+        "peak_rss_mb": res["peak_rss_mb"],
+        "split_sha256": cfg["split_sha256"],
+        "splits": {},
+    }
     for split in splits:
         if split not in cache:
             cache[split] = read_split(data_dir, split)
         atoms = cache[split]
         t0 = time.perf_counter()
         e, f = predict(model, atoms, z_cache, r_max)
-        out["splits"][split] = {"per_state": per_state_errors(atoms, e, f),
-                                "derived": derived_quantities(atoms, e),
-                                "eval_s": time.perf_counter() - t0}
+        out["splits"][split] = {
+            "per_state": per_state_errors(atoms, e, f),
+            "derived": derived_quantities(atoms, e),
+            "eval_s": time.perf_counter() - t0,
+        }
     return out
 
 
@@ -76,45 +86,71 @@ def summarise(evals, splits):
     for model, runs in by_model.items():
         flat = [flatten(r) for r in runs]
         keys = set.intersection(*(set(f) for f in flat))
-        summary[model] = {"seeds": sorted(r["seed"] for r in runs),
-                          **{k: mean_std([f[k] for f in flat]) for k in sorted(keys)
-                             if k != "seed"}}
+        summary[model] = {
+            "seeds": sorted(r["seed"] for r in runs),
+            **{k: mean_std([f[k] for f in flat]) for k in sorted(keys) if k != "seed"},
+        }
     models = [m for m in ORDER if m in summary]
 
-    lines = ["# Ablation summary", "",
-             "GFN2-xTB reference labels. Mean ± sample std over seeds (n shown). Errors are "
-             "model vs xTB; IE values are raw GFN2 (about 4.8 eV above experiment) and are "
-             "never compared with experiment here.", "",
-             "## Cost", "", "| Model | Seeds | Parameters | Training h | Peak memory MB |",
-             "|---|---|---|---|---|"]
+    lines = [
+        "# Ablation summary",
+        "",
+        "GFN2-xTB reference labels. Mean ± sample std over seeds (n shown). Errors are "
+        "model vs xTB; IE values are raw GFN2 (about 4.8 eV above experiment) and are "
+        "never compared with experiment here.",
+        "",
+        "## Cost",
+        "",
+        "| Model | Seeds | Parameters | Training h | Peak memory MB |",
+        "|---|---|---|---|---|",
+    ]
     for m in models:
         s = summary[m]
-        lines.append(f"| {LABEL[m]} | {len(s['seeds'])} | {int(s['n_params']['mean']):,} | "
-                     f"{fmt(s['train_hours'])} | {fmt(s['peak_rss_mb'], 0)} |")
+        lines.append(
+            f"| {LABEL[m]} | {len(s['seeds'])} | {int(s['n_params']['mean']):,} | "
+            f"{fmt(s['train_hours'])} | {fmt(s['peak_rss_mb'], 0)} |"
+        )
     for split in splits:
-        lines += ["", f"## {split}: energy MAE (meV/atom) / force MAE (meV/Å) per state", "",
-                  "| Model | singlet E | cation E | triplet E | singlet F | cation F | triplet F |",
-                  "|---|---|---|---|---|---|---|"]
+        lines += [
+            "",
+            f"## {split}: energy MAE (meV/atom) / force MAE (meV/Å) per state",
+            "",
+            "| Model | singlet E | cation E | triplet E | singlet F | cation F | triplet F |",
+            "|---|---|---|---|---|---|---|",
+        ]
         for m in models:
             s = summary[m]
             p = f"splits.{split}.per_state"
-            cells = [fmt(s[f"{p}.{st}.E_mae_meV_per_atom"], 2) for st in ("singlet", "cation", "triplet")]
+            cells = [
+                fmt(s[f"{p}.{st}.E_mae_meV_per_atom"], 2) for st in ("singlet", "cation", "triplet")
+            ]
             cells += [fmt(s[f"{p}.{st}.F_mae_meV_A"]) for st in ("singlet", "cation", "triplet")]
             lines.append(f"| {LABEL[m]} | " + " | ".join(cells) + " |")
-        lines += ["", f"## {split}: same-geometry gaps, MAE vs xTB (meV)", "",
-                  "| Model | vertical IE | S–T gap | geometries |", "|---|---|---|---|"]
+        lines += [
+            "",
+            f"## {split}: same-geometry gaps, MAE vs xTB (meV)",
+            "",
+            "| Model | vertical IE | S–T gap | geometries |",
+            "|---|---|---|---|",
+        ]
         for m in models:
             s = summary[m]
             p = f"splits.{split}.derived"
-            lines.append(f"| {LABEL[m]} | {fmt(s[f'{p}.IE.mae_meV'], 0)} | "
-                         f"{fmt(s[f'{p}.dEST.mae_meV'], 0)} | {int(s[f'{p}.n_geometries']['mean'])} |")
+            lines.append(
+                f"| {LABEL[m]} | {fmt(s[f'{p}.IE.mae_meV'], 0)} | "
+                f"{fmt(s[f'{p}.dEST.mae_meV'], 0)} | {int(s[f'{p}.n_geometries']['mean'])} |"
+            )
     return summary, "\n".join(lines) + "\n"
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("--runs", nargs="*", default=None,
-                    help="run directories (default: runs/{A,builtin,B,C}_L1_s*, pilot excluded)")
+    ap.add_argument(
+        "--runs",
+        nargs="*",
+        default=None,
+        help="run directories (default: runs/{A,builtin,B,C}_L1_s*, pilot excluded)",
+    )
     ap.add_argument("--data", default="data")
     ap.add_argument("--splits", nargs="+", default=["test", "heldout_scaffold"])
     ap.add_argument("--out", default="results")

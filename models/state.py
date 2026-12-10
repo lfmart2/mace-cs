@@ -21,6 +21,7 @@ default "molecule" form is a per-element E0 plus one constant per state and mole
 Model A (state-blind) gets a per-element E0 fitted on all states pooled, which is what
 plain MACE would do.
 """
+
 from __future__ import annotations
 
 from typing import Sequence, Tuple
@@ -114,7 +115,9 @@ class StateOffset(torch.nn.Module):
     node_attrs is the element one-hot [n_nodes, n_elements].
     """
 
-    def __init__(self, element_table: np.ndarray, state_constant: Sequence[float] = (0.0, 0.0, 0.0)):
+    def __init__(
+        self, element_table: np.ndarray, state_constant: Sequence[float] = (0.0, 0.0, 0.0)
+    ):
         super().__init__()
         table = np.atleast_2d(np.asarray(element_table, dtype=float))
         dtype = torch.get_default_dtype()
@@ -125,10 +128,16 @@ class StateOffset(torch.nn.Module):
     def state_aware(self) -> bool:
         return self.table.shape[0] > 1 or bool(self.state_constant.abs().sum() > 0)
 
-    def forward(self, node_attrs: torch.Tensor, node_state: torch.Tensor,
-                graph_state: torch.Tensor, batch: torch.Tensor, num_graphs: int) -> torch.Tensor:
+    def forward(
+        self,
+        node_attrs: torch.Tensor,
+        node_state: torch.Tensor,
+        graph_state: torch.Tensor,
+        batch: torch.Tensor,
+        num_graphs: int,
+    ) -> torch.Tensor:
         row = node_state if self.table.shape[0] > 1 else torch.zeros_like(node_state)
-        per_node = (node_attrs * self.table.to(node_attrs.dtype)[row]).sum(-1)   # E0[row, Z]
+        per_node = (node_attrs * self.table.to(node_attrs.dtype)[row]).sum(-1)  # E0[row, Z]
         per_graph = torch.zeros(num_graphs, dtype=node_attrs.dtype, device=node_attrs.device)
         per_graph = per_graph.index_add(0, batch, per_node)
         return per_graph + self.state_constant.to(node_attrs.dtype)[graph_state]

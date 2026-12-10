@@ -23,6 +23,7 @@ What is new compared with MACE's built-in embedding (Built-in): that one ADDS a 
 vector to the scalar node features once, before the first layer. FiLM acts at EVERY layer,
 on vector channels too, and MULTIPLIES as well as adds.
 """
+
 from __future__ import annotations
 
 from typing import Dict, List, Optional
@@ -37,8 +38,8 @@ from mace.tools.scatter import scatter_sum
 # isort: split
 from e3nn import o3  # noqa: E402
 
-N_CHARGE_CLASSES = 3   # charge -1, 0, +1  -> index charge + 1
-N_MULT_CLASSES = 4     # multiplicity 1..3 -> index = multiplicity (index 0 unused)
+N_CHARGE_CLASSES = 3  # charge -1, 0, +1  -> index charge + 1
+N_MULT_CLASSES = 4  # multiplicity 1..3 -> index = multiplicity (index 0 unused)
 STATE_FEATURE_DIM = N_CHARGE_CLASSES + N_MULT_CLASSES
 
 
@@ -53,8 +54,13 @@ def state_features(total_charge: torch.Tensor, total_spin: torch.Tensor) -> torc
     if bool(((q < 0) | (q >= N_CHARGE_CLASSES) | (m < 1) | (m >= N_MULT_CLASSES)).any()):
         raise ValueError("charge or multiplicity outside the FiLM encoding range")
     dtype = torch.get_default_dtype()
-    return torch.cat([torch.nn.functional.one_hot(q, N_CHARGE_CLASSES),
-                      torch.nn.functional.one_hot(m, N_MULT_CLASSES)], dim=-1).to(dtype)
+    return torch.cat(
+        [
+            torch.nn.functional.one_hot(q, N_CHARGE_CLASSES),
+            torch.nn.functional.one_hot(m, N_MULT_CLASSES),
+        ],
+        dim=-1,
+    ).to(dtype)
 
 
 class FiLM(torch.nn.Module):
@@ -67,7 +73,7 @@ class FiLM(torch.nn.Module):
     def __init__(self, irreps: o3.Irreps, in_dim: int = STATE_FEATURE_DIM, hidden: int = 16):
         super().__init__()
         self.irreps = o3.Irreps(irreps)
-        gamma_index: List[int] = []     # feature position -> which gamma it uses
+        gamma_index: List[int] = []  # feature position -> which gamma it uses
         beta_positions: List[int] = []  # feature positions of the scalar (0e) channels
         n_gamma, pos = 0, 0
         for mul, ir in self.irreps:
@@ -86,17 +92,17 @@ class FiLM(torch.nn.Module):
             torch.nn.SiLU(),
             torch.nn.Linear(hidden, self.n_gamma + self.n_beta),
         )
-        torch.nn.init.zeros_(self.net[-1].weight)   # identity at initialisation
+        torch.nn.init.zeros_(self.net[-1].weight)  # identity at initialisation
         torch.nn.init.zeros_(self.net[-1].bias)
 
     def forward(self, h: torch.Tensor, cond: torch.Tensor) -> torch.Tensor:
         """h: [n_nodes, irreps.dim]; cond: [n_nodes, in_dim] state features of each node."""
         out = self.net(cond)
-        gamma = 1.0 + out[:, : self.n_gamma]                 # [n_nodes, n_gamma]
-        beta = out[:, self.n_gamma:]                         # [n_nodes, n_beta]
-        h = h * gamma[:, self.gamma_index]                   # same gamma for x, y, z
+        gamma = 1.0 + out[:, : self.n_gamma]  # [n_nodes, n_gamma]
+        beta = out[:, self.n_gamma :]  # [n_nodes, n_beta]
+        h = h * gamma[:, self.gamma_index]  # same gamma for x, y, z
         shift = torch.zeros_like(h)
-        shift[:, self.beta_positions] = beta                 # scalars only
+        shift[:, self.beta_positions] = beta  # scalars only
         return h + shift
 
 
@@ -129,22 +135,27 @@ class FiLMScaleShiftMACE(ScaleShiftMACE):
         compute_hessian: bool = False,
         **kwargs,
     ) -> Dict[str, Optional[torch.Tensor]]:
-        ctx = prepare_graph(data, compute_virials=compute_virials,
-                            compute_stress=compute_stress,
-                            compute_displacement=compute_displacement)
+        ctx = prepare_graph(
+            data,
+            compute_virials=compute_virials,
+            compute_stress=compute_stress,
+            compute_displacement=compute_displacement,
+        )
         num_atoms_arange = ctx.num_atoms_arange.to(torch.int64)
         num_graphs = ctx.num_graphs
         node_heads = ctx.node_heads.to(torch.int64)
 
         # Per-element E0 (zero in this project: the offset lives in StateConditioned below)
         node_e0 = self.atomic_energies_fn(data["node_attrs"])[num_atoms_arange, node_heads]
-        e0 = scatter_sum(src=node_e0, index=data["batch"], dim=0,
-                         dim_size=num_graphs).to(ctx.vectors.dtype)
+        e0 = scatter_sum(src=node_e0, index=data["batch"], dim=0, dim_size=num_graphs).to(
+            ctx.vectors.dtype
+        )
 
         node_feats = self.node_embedding(data["node_attrs"])
         edge_attrs = self.spherical_harmonics(ctx.vectors)
         edge_feats, cutoff = self.radial_embedding(
-            ctx.lengths, data["node_attrs"], data["edge_index"], self.atomic_numbers)
+            ctx.lengths, data["node_attrs"], data["edge_index"], self.atomic_numbers
+        )
 
         # State of each node's molecule, as FiLM input: [n_graphs, 7] -> [n_nodes, 7]
         cond = state_features(data["total_charge"], data["total_spin"])
@@ -156,18 +167,25 @@ class FiLMScaleShiftMACE(ScaleShiftMACE):
             zip(self.interactions, self.products, self.films)
         ):
             node_feats, sc = interaction(
-                node_attrs=data["node_attrs"], node_feats=node_feats, edge_attrs=edge_attrs,
-                edge_feats=edge_feats, edge_index=data["edge_index"], cutoff=cutoff,
-                first_layer=(i == 0), lammps_class=None, lammps_natoms=(0, 0),
+                node_attrs=data["node_attrs"],
+                node_feats=node_feats,
+                edge_attrs=edge_attrs,
+                edge_feats=edge_feats,
+                edge_index=data["edge_index"],
+                cutoff=cutoff,
+                first_layer=(i == 0),
+                lammps_class=None,
+                lammps_natoms=(0, 0),
             )
             node_feats = product(node_feats=node_feats, sc=sc, node_attrs=data["node_attrs"])
-            node_feats = film(node_feats, cond)          # <-- the only change to MACE
+            node_feats = film(node_feats, cond)  # <-- the only change to MACE
             node_feats_list.append(node_feats)
 
         for i, readout in enumerate(self.readouts):
             feat_idx = -1 if len(self.readouts) == 1 else i
             node_es_list.append(
-                readout(node_feats_list[feat_idx], node_heads)[num_atoms_arange, node_heads])
+                readout(node_feats_list[feat_idx], node_heads)[num_atoms_arange, node_heads]
+            )
 
         node_inter_es = torch.sum(torch.stack(node_es_list, dim=0), dim=0)
         node_inter_es = self.scale_shift(node_inter_es, node_heads)
@@ -175,10 +193,17 @@ class FiLMScaleShiftMACE(ScaleShiftMACE):
         total_energy = e0 + inter_e
 
         forces, virials, stress, hessian, _, _ = get_outputs(
-            energy=inter_e, positions=ctx.positions, displacement=ctx.displacement,
-            vectors=ctx.vectors, cell=ctx.cell, pbc=ctx.pbc, training=training,
-            compute_force=compute_force, compute_virials=compute_virials,
-            compute_stress=compute_stress, compute_hessian=compute_hessian,
+            energy=inter_e,
+            positions=ctx.positions,
+            displacement=ctx.displacement,
+            vectors=ctx.vectors,
+            cell=ctx.cell,
+            pbc=ctx.pbc,
+            training=training,
+            compute_force=compute_force,
+            compute_virials=compute_virials,
+            compute_stress=compute_stress,
+            compute_hessian=compute_hessian,
             compute_edge_forces=False,
         )
         return {

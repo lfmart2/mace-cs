@@ -1,4 +1,5 @@
 """Tests for dataset/sampling.py.  Run:  pytest -q tests/test_sampling.py  (~1 min)"""
+
 import sys
 from pathlib import Path
 
@@ -24,7 +25,7 @@ from dataset.xtb_pipeline import (  # noqa: E402
     smiles_to_mol,
 )
 
-S = units._hbar * 1e10 / np.sqrt(units._e * units._amu)   # omega (ASE) -> hbar*omega (eV)
+S = units._hbar * 1e10 / np.sqrt(units._e * units._amu)  # omega (ASE) -> hbar*omega (eV)
 
 
 @pytest.fixture(scope="module")
@@ -45,8 +46,8 @@ def test_hessian_symmetric_and_matches_ase_vibrations(ch2o_min, tmp_path):
     hess = numerical_hessian(ch2o_min, 0, 1)
     assert np.allclose(hess, hess.T)
     omega, modes = normal_modes(ch2o_min, hess)
-    assert omega.shape == (6,) and modes.shape == (6, 4, 3)    # 3N - 6 = 6 for CH2O
-    assert np.all(omega > 0)                                    # true minimum
+    assert omega.shape == (6,) and modes.shape == (6, 4, 3)  # 3N - 6 = 6 for CH2O
+    assert np.all(omega > 0)  # true minimum
     ours = np.sort(S * omega)
     at = ch2o_min.copy()
     at.calc = make_calculator(0, 1)
@@ -59,19 +60,22 @@ def test_hessian_symmetric_and_matches_ase_vibrations(ch2o_min, tmp_path):
 def test_normal_mode_sampling_has_harmonic_energy():
     """On a known Hessian, the mean harmonic energy of samples is (n_vib/2) kT."""
     from ase.build import molecule
+
     at = molecule("CH4")
     rng = np.random.default_rng(0)
     A = rng.normal(size=(15, 15))
-    hess = A @ A.T                                    # random positive-definite "Hessian"
+    hess = A @ A.T  # random positive-definite "Hessian"
     # project out rigid motions so that normal_modes drops exactly them
     omega, modes = normal_modes(at, hess)
     T = 500.0
     m = np.sqrt(at.get_masses())[:, None]
     energies = []
     for _ in range(4000):
-        d = normal_mode_sample(at, omega, modes, T, rng, omega_floor_cm=0.0).positions \
+        d = (
+            normal_mode_sample(at, omega, modes, T, rng, omega_floor_cm=0.0).positions
             - at.positions
-        q = np.tensordot(modes, d * m, axes=([1, 2], [0, 1]))   # back to mode coordinates
+        )
+        q = np.tensordot(modes, d * m, axes=([1, 2], [0, 1]))  # back to mode coordinates
         energies.append(0.5 * np.sum(omega**2 * q**2))
     assert np.mean(energies) == pytest.approx(len(omega) / 2 * units.kB * T, rel=0.05)
 
@@ -92,7 +96,7 @@ def test_sample_and_label_counts_and_provenance():
     by_geom = {}
     for at in out.labelled:
         by_geom.setdefault(at.info["geom_id"], []).append(at)
-    for frames in by_geom.values():          # each geometry labelled in all three states
+    for frames in by_geom.values():  # each geometry labelled in all three states
         assert {f.info["state"] for f in frames} == set(STATES)
         assert all(np.allclose(f.positions, frames[0].positions) for f in frames)
     sources = {(a.info["source"], a.info["source_state"]) for a in out.labelled}

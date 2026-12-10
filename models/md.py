@@ -20,6 +20,7 @@ Protocol (one trajectory per molecule and state):
 Reported per trajectory: time to the first event (or the full 10 ps), energy drift (slope of
 a straight-line fit of E_tot(t), in meV/atom/ps) and the RMS fluctuation of E_tot.
 """
+
 from __future__ import annotations
 
 import time
@@ -56,8 +57,10 @@ class StateModelCalculator(Calculator):
         graph = to_graphs([at], self.z_table, self.r_max)[0]
         batch = next(iter(torch_geometric.dataloader.DataLoader([graph], batch_size=1)))
         out = self.model(batch.to_dict(), training=False, compute_force=True)
-        self.results = {"energy": float(out["energy"].detach()[0]),
-                        "forces": out["forces"].detach().double().numpy()}
+        self.results = {
+            "energy": float(out["energy"].detach()[0]),
+            "forces": out["forces"].detach().double().numpy(),
+        }
 
 
 def bond_graph(atoms, factor: float = 1.25) -> np.ndarray:
@@ -69,8 +72,14 @@ def bond_graph(atoms, factor: float = 1.25) -> np.ndarray:
     return adj
 
 
-def check_event(atoms, ref_bonds: np.ndarray, e_tot: float, e0: float,
-                min_dist: float = 0.6, max_de: float = 1.0) -> Optional[str]:
+def check_event(
+    atoms,
+    ref_bonds: np.ndarray,
+    e_tot: float,
+    e0: float,
+    min_dist: float = 0.6,
+    max_de: float = 1.0,
+) -> Optional[str]:
     """Name of the first unphysical event in this frame, or None."""
     if not np.isfinite(e_tot) or not np.all(np.isfinite(atoms.get_forces())):
         return "nan"
@@ -93,8 +102,16 @@ def drift_per_atom(t_ps: np.ndarray, e_tot: np.ndarray, n_atoms: int) -> float:
     return 1000 * float(slope) / n_atoms
 
 
-def run_nve(atoms, calc, *, temperature_K: float = 300.0, dt_fs: float = 0.5,
-            total_ps: float = 10.0, log_every: int = 20, seed: int = 0) -> Dict:
+def run_nve(
+    atoms,
+    calc,
+    *,
+    temperature_K: float = 300.0,
+    dt_fs: float = 0.5,
+    total_ps: float = 10.0,
+    log_every: int = 20,
+    seed: int = 0,
+) -> Dict:
     """One NVE trajectory; returns a summary and the energy time series."""
     atoms = atoms.copy()
     atoms.calc = calc
@@ -106,8 +123,12 @@ def run_nve(atoms, calc, *, temperature_K: float = 300.0, dt_fs: float = 0.5,
     dyn = VelocityVerlet(atoms, timestep=dt_fs * units.fs)
     n_steps = int(round(total_ps * 1000 / dt_fs))
     e0 = atoms.get_potential_energy() + atoms.get_kinetic_energy()
-    series = {"t_ps": [0.0], "e_pot": [atoms.get_potential_energy()],
-              "e_kin": [atoms.get_kinetic_energy()], "e_tot": [e0]}
+    series = {
+        "t_ps": [0.0],
+        "e_pot": [atoms.get_potential_energy()],
+        "e_kin": [atoms.get_kinetic_energy()],
+        "e_tot": [e0],
+    }
     event, t_event = None, None
     t0 = time.perf_counter()
     for step in range(log_every, n_steps + 1, log_every):
@@ -126,11 +147,15 @@ def run_nve(atoms, calc, *, temperature_K: float = 300.0, dt_fs: float = 0.5,
     t = np.array(series["t_ps"])
     e = np.array(series["e_tot"])
     stable = event is None
-    return {"n_atoms": len(atoms), "stable": stable, "event": event,
-            "time_to_event_ps": t_event if not stable else total_ps,
-            "simulated_ps": float(t[-1]),
-            "drift_meV_per_atom_ps": drift_per_atom(t, e, len(atoms)) if stable else float("nan"),
-            "e_tot_rms_meV_per_atom": 1000 * float(np.std(e)) / len(atoms),
-            "mean_temperature_K": float(np.mean(series["e_kin"]) / (1.5 * len(atoms) * units.kB)),
-            "wall_s": time.perf_counter() - t0,
-            "series": {k: [float(x) for x in v] for k, v in series.items()}}
+    return {
+        "n_atoms": len(atoms),
+        "stable": stable,
+        "event": event,
+        "time_to_event_ps": t_event if not stable else total_ps,
+        "simulated_ps": float(t[-1]),
+        "drift_meV_per_atom_ps": drift_per_atom(t, e, len(atoms)) if stable else float("nan"),
+        "e_tot_rms_meV_per_atom": 1000 * float(np.std(e)) / len(atoms),
+        "mean_temperature_K": float(np.mean(series["e_kin"]) / (1.5 * len(atoms) * units.kB)),
+        "wall_s": time.perf_counter() - t0,
+        "series": {k: [float(x) for x in v] for k, v in series.items()},
+    }

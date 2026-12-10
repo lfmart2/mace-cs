@@ -2,6 +2,7 @@
 
 Small molecules (formaldehyde, water) keep the xTB tests to a few seconds.
 """
+
 import sys
 from pathlib import Path
 
@@ -59,18 +60,18 @@ def test_embedding_is_reproducible():
 
 def test_bad_smiles_raises():
     with pytest.raises(ValueError):
-        smiles_to_mol("c1ccc")   # unclosed ring
+        smiles_to_mol("c1ccc")  # unclosed ring
 
 
 # ---- states --------------------------------------------------------------------------
 def test_spin_parity(formaldehyde):
     """CH2O has 16 electrons: singlet and triplet allowed; cation (15 e) must be a doublet."""
     for charge, mult in STATES.values():
-        check_spin_parity(formaldehyde, charge, mult)        # all three states valid
+        check_spin_parity(formaldehyde, charge, mult)  # all three states valid
     with pytest.raises(ValueError):
-        check_spin_parity(formaldehyde, 0, 2)                # 16 e cannot be a doublet
+        check_spin_parity(formaldehyde, 0, 2)  # 16 e cannot be a doublet
     with pytest.raises(ValueError):
-        check_spin_parity(formaldehyde, 1, 1)                # 15 e cannot be a singlet
+        check_spin_parity(formaldehyde, 1, 1)  # 15 e cannot be a singlet
 
 
 # ---- xTB labels ----------------------------------------------------------------------
@@ -105,19 +106,19 @@ def test_rotation(formaldehyde, state):
 def test_states_give_different_energies(formaldehyde):
     """Same geometry, three states, three energies; removing an electron costs energy."""
     e = {s: xtb_single_point(formaldehyde, *STATES[s])[0] for s in STATES}
-    assert e["cation"] - e["singlet"] > 3.0      # vertical IE is several eV
-    assert e["triplet"] - e["singlet"] > 0.5     # closed-shell ground state lies lowest
+    assert e["cation"] - e["singlet"] > 3.0  # vertical IE is several eV
+    assert e["triplet"] - e["singlet"] > 0.5  # closed-shell ground state lies lowest
 
 
 # ---- hashes --------------------------------------------------------------------------
 def test_hash_is_deterministic_and_sensitive(formaldehyde):
     h = structure_hash(formaldehyde, 0, 1)
     assert h == structure_hash(formaldehyde.copy(), 0, 1)
-    assert h != structure_hash(formaldehyde, 1, 2)                       # other state
-    assert h != structure_hash(formaldehyde, 0, 1, {"accuracy": 0.1})    # other settings
+    assert h != structure_hash(formaldehyde, 1, 2)  # other state
+    assert h != structure_hash(formaldehyde, 0, 1, {"accuracy": 0.1})  # other settings
     moved = formaldehyde.copy()
     moved.positions[0, 0] += 1e-3
-    assert h != structure_hash(moved, 0, 1)                              # other geometry
+    assert h != structure_hash(moved, 0, 1)  # other geometry
 
 
 # ---- labelling and quarantine --------------------------------------------------------
@@ -128,7 +129,7 @@ def test_label_record_has_mace_keys(formaldehyde):
     assert at.info["total_charge"] == 1 and at.info["total_spin"] == 2
     assert np.isfinite(at.info["REF_energy"])
     assert at.arrays["REF_forces"].shape == (len(at), 3)
-    assert at.calc is None and formaldehyde.calc is None   # nothing attached
+    assert at.calc is None and formaldehyde.calc is None  # nothing attached
 
 
 def test_scf_failure_is_quarantined_not_dropped(formaldehyde):

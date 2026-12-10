@@ -5,6 +5,7 @@ Writes data/molecules.json: every molecule with its id, SMILES, core, substituen
 plus the rejected candidates with reasons and a SHA-256 hash of each split's SMILES list.
 Run once; afterwards every model reads this file and the splits never change.
 """
+
 import argparse
 import json
 import sys
@@ -23,8 +24,8 @@ from dataset.fragments import (  # noqa: E402
     split_by_molecule,
 )
 
-N_TRAIN_FAMILY = 180   # -> 144 train / 18 val / 18 test
-N_HELDOUT = 20         # new scaffold, never trained on
+N_TRAIN_FAMILY = 180  # -> 144 train / 18 val / 18 test
+N_HELDOUT = 20  # new scaffold, never trained on
 SEED = 0
 
 

@@ -4,6 +4,7 @@ Everything needed is in config.json, written by scripts/train.py: the model kind
 the element list, the frozen energy offset and the ScaleShift constants. Nothing is
 re-fitted, so the rebuilt model is exactly the one that was trained.
 """
+
 from __future__ import annotations
 
 import json
@@ -29,11 +30,17 @@ def load_run(run_dir: str | Path, dtype: str | None = None, weights: str = "best
     mode = "blind" if args["model"] == "A" else args.get("offset", "molecule")
     off = stats["offsets"][mode]
     offset = StateOffset(np.array(off["element_table"]), off["state_constant"])
-    model = build_model(args["model"], ModelConfig(**cfg["model_config"]), stats["z_list"],
-                        offset, avg_num_neighbors=stats["avg_num_neighbors"],
-                        scale=stats["force_rms"], shift=stats["shift"][mode])
+    model = build_model(
+        args["model"],
+        ModelConfig(**cfg["model_config"]),
+        stats["z_list"],
+        offset,
+        avg_num_neighbors=stats["avg_num_neighbors"],
+        scale=stats["force_rms"],
+        shift=stats["shift"][mode],
+    )
     state = torch.load(run_dir / weights, map_location="cpu", weights_only=False)
-    if "model" in state and isinstance(state["model"], dict):     # last.pt layout
+    if "model" in state and isinstance(state["model"], dict):  # last.pt layout
         state = state["model"]
     model.load_state_dict(state)
     if dtype is not None and getattr(torch, dtype) != train_dtype:

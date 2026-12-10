@@ -5,6 +5,7 @@ Usage:  python record_env.py [--out env_record.json]
 Writes a JSON file and prints it. Commit the JSON next to each set of results
 so every number can be tied to the software and hardware that produced it.
 """
+
 import argparse
 import datetime as dt
 import importlib
@@ -17,10 +18,19 @@ from importlib import metadata
 # distribution name -> import name (used as a fallback when conda packages
 # do not register pip metadata)
 PACKAGES = {
-    "torch": "torch", "mace-torch": "mace", "e3nn": "e3nn", "ase": "ase",
-    "rdkit": "rdkit", "tblite": "tblite", "numpy": "numpy", "scipy": "scipy",
-    "pandas": "pandas", "h5py": "h5py", "matscipy": "matscipy",
-    "torch-ema": "torch_ema", "pytest": "pytest",
+    "torch": "torch",
+    "mace-torch": "mace",
+    "e3nn": "e3nn",
+    "ase": "ase",
+    "rdkit": "rdkit",
+    "tblite": "tblite",
+    "numpy": "numpy",
+    "scipy": "scipy",
+    "pandas": "pandas",
+    "h5py": "h5py",
+    "matscipy": "matscipy",
+    "torch-ema": "torch_ema",
+    "pytest": "pytest",
 }
 
 
@@ -32,7 +42,9 @@ def pkg_versions():
             out[dist] = metadata.version(dist)
         except metadata.PackageNotFoundError:
             try:
-                out[dist] = getattr(importlib.import_module(module), "__version__", "installed, version unknown")
+                out[dist] = getattr(
+                    importlib.import_module(module), "__version__", "installed, version unknown"
+                )
             except ImportError:
                 out[dist] = None
     return out
@@ -44,8 +56,9 @@ def cpu_info():
     try:
         with open("/proc/cpuinfo") as f:
             text = f.read()
-        models = [l.split(":", 1)[1].strip() for l in text.splitlines()
-                  if l.startswith("model name")]
+        models = [
+            l.split(":", 1)[1].strip() for l in text.splitlines() if l.startswith("model name")
+        ]
         if models:
             info["model"] = models[0]
         flags = next((l for l in text.splitlines() if l.startswith("flags")), "")
@@ -73,7 +86,7 @@ def torch_info():
     except ImportError:
         return None
     return {
-        "cuda_available": torch.cuda.is_available(),   # should be False here
+        "cuda_available": torch.cuda.is_available(),  # should be False here
         "num_threads": torch.get_num_threads(),
         "default_dtype": str(torch.get_default_dtype()),
         "mkldnn": torch.backends.mkldnn.is_available(),

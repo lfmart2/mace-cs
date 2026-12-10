@@ -18,6 +18,7 @@ Pipeline, one function per step:
 Labels are GFN2-xTB, not DFT. Units: energy in eV, forces in eV/A (ASE convention).
 Keys follow MACE: REF_energy, REF_forces, total_charge, total_spin (= multiplicity 2S+1).
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -33,9 +34,9 @@ from rdkit.Chem import AllChem
 
 # The three electronic states of the study: name -> (total charge, spin multiplicity 2S+1).
 STATES = {
-    "singlet": (0, 1),   # neutral ground state, closed shell
-    "cation": (1, 2),    # radical cation, one unpaired electron (doublet)
-    "triplet": (0, 3),   # neutral, two unpaired electrons
+    "singlet": (0, 1),  # neutral ground state, closed shell
+    "cation": (1, 2),  # radical cation, one unpaired electron (doublet)
+    "triplet": (0, 3),  # neutral, two unpaired electrons
 }
 
 # GFN2-xTB settings used for every label. They enter the hash, so changing any of them
@@ -43,7 +44,7 @@ STATES = {
 XTB_SETTINGS = {
     "method": "GFN2-xTB",
     "accuracy": 1.0,
-    "electronic_temperature": 300.0,   # K, Fermi smearing (tblite default)
+    "electronic_temperature": 300.0,  # K, Fermi smearing (tblite default)
     "max_iterations": 250,
 }
 
@@ -67,8 +68,9 @@ def smiles_to_mol(smiles: str) -> Chem.Mol:
     return Chem.AddHs(mol)
 
 
-def embed_conformers(mol: Chem.Mol, n_conformers: int = 1, seed: int = 42,
-                     mmff_max_iters: int = 2000) -> list[int]:
+def embed_conformers(
+    mol: Chem.Mol, n_conformers: int = 1, seed: int = 42, mmff_max_iters: int = 2000
+) -> list[int]:
     """Generate 3D conformers with ETKDG and relax each one with MMFF94.
 
     ETKDG (distance geometry + torsion preferences from crystal structures) gives a sensible
@@ -122,15 +124,16 @@ def make_calculator(charge: int, multiplicity: int, settings: dict | None = None
     return TBLite(charge=charge, multiplicity=multiplicity, verbosity=0, **settings)
 
 
-def xtb_single_point(atoms: Atoms, charge: int, multiplicity: int,
-                     settings: dict | None = None) -> tuple[float, np.ndarray]:
+def xtb_single_point(
+    atoms: Atoms, charge: int, multiplicity: int, settings: dict | None = None
+) -> tuple[float, np.ndarray]:
     """GFN2-xTB energy (eV) and forces (eV/A) for one structure in one electronic state.
 
     tblite raises an exception when the self-consistent field does not converge; that, and
     any non-finite number in the result, is turned into XTBFailure so the caller can
     quarantine the structure instead of losing it.
     """
-    work = atoms.copy()            # never attach a calculator to the caller's object
+    work = atoms.copy()  # never attach a calculator to the caller's object
     work.calc = make_calculator(charge, multiplicity, settings)
     try:
         energy = float(work.get_potential_energy())
@@ -142,8 +145,9 @@ def xtb_single_point(atoms: Atoms, charge: int, multiplicity: int,
     return energy, forces
 
 
-def structure_hash(atoms: Atoms, charge: int, multiplicity: int,
-                   settings: dict | None = None) -> str:
+def structure_hash(
+    atoms: Atoms, charge: int, multiplicity: int, settings: dict | None = None
+) -> str:
     """SHA-256 fingerprint of everything that determines a label.
 
     Inputs: element numbers, coordinates rounded to 1e-6 A, charge, multiplicity, xTB
@@ -166,13 +170,21 @@ def structure_hash(atoms: Atoms, charge: int, multiplicity: int,
 @dataclass
 class Outcome:
     """Result of labelling: `labelled` (ASE Atoms with labels) and `quarantined` (dicts)."""
+
     labelled: list[Atoms] = field(default_factory=list)
     quarantined: list[dict] = field(default_factory=list)
 
 
-def label_structure(atoms: Atoms, mol_id: str, smiles: str, state: str, conf_id: int,
-                    outcome: Outcome, settings: dict | None = None,
-                    extra: dict | None = None) -> None:
+def label_structure(
+    atoms: Atoms,
+    mol_id: str,
+    smiles: str,
+    state: str,
+    conf_id: int,
+    outcome: Outcome,
+    settings: dict | None = None,
+    extra: dict | None = None,
+) -> None:
     """Label one structure in one state and append it to `outcome`.
 
     Success -> a copy of `atoms` with REF_energy, REF_forces, total_charge, total_spin and
@@ -183,17 +195,31 @@ def label_structure(atoms: Atoms, mol_id: str, smiles: str, state: str, conf_id:
     """
     charge, mult = STATES[state]
     h = structure_hash(atoms, charge, mult, settings)
-    meta = {"mol_id": mol_id, "smiles": smiles, "state": state, "conf_id": conf_id,
-            "total_charge": charge, "total_spin": mult, "hash": h, **(extra or {})}
+    meta = {
+        "mol_id": mol_id,
+        "smiles": smiles,
+        "state": state,
+        "conf_id": conf_id,
+        "total_charge": charge,
+        "total_spin": mult,
+        "hash": h,
+        **(extra or {}),
+    }
     try:
         check_spin_parity(atoms, charge, mult)
         t0 = time.perf_counter()
         energy, forces = xtb_single_point(atoms, charge, mult, settings)
         wall = time.perf_counter() - t0
     except (XTBFailure, ValueError) as exc:
-        outcome.quarantined.append({**meta, "stage": "xtb", "reason": str(exc),
-                                    "symbols": atoms.get_chemical_symbols(),
-                                    "positions": atoms.get_positions().tolist()})
+        outcome.quarantined.append(
+            {
+                **meta,
+                "stage": "xtb",
+                "reason": str(exc),
+                "symbols": atoms.get_chemical_symbols(),
+                "positions": atoms.get_positions().tolist(),
+            }
+        )
         return
     out = atoms.copy()
     out.info.update(meta)
@@ -203,9 +229,15 @@ def label_structure(atoms: Atoms, mol_id: str, smiles: str, state: str, conf_id:
     outcome.labelled.append(out)
 
 
-def run_smiles(smiles: str, mol_id: str, n_conformers: int = 1, seed: int = 42,
-               states: tuple[str, ...] = tuple(STATES), settings: dict | None = None,
-               outcome: Outcome | None = None) -> Outcome:
+def run_smiles(
+    smiles: str,
+    mol_id: str,
+    n_conformers: int = 1,
+    seed: int = 42,
+    states: tuple[str, ...] = tuple(STATES),
+    settings: dict | None = None,
+    outcome: Outcome | None = None,
+) -> Outcome:
     """Whole chain for one molecule: SMILES -> conformers -> xTB labels in every state.
 
     A molecule that fails before xTB (bad SMILES, embedding, MMFF) is quarantined once
@@ -216,8 +248,9 @@ def run_smiles(smiles: str, mol_id: str, n_conformers: int = 1, seed: int = 42,
         mol = smiles_to_mol(smiles)
         conf_ids = embed_conformers(mol, n_conformers=n_conformers, seed=seed)
     except ValueError as exc:
-        outcome.quarantined.append({"mol_id": mol_id, "smiles": smiles,
-                                    "stage": "structure", "reason": str(exc)})
+        outcome.quarantined.append(
+            {"mol_id": mol_id, "smiles": smiles, "stage": "structure", "reason": str(exc)}
+        )
         return outcome
     for cid in conf_ids:
         atoms = conformer_to_atoms(mol, cid)

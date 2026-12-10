@@ -20,6 +20,7 @@ Functions:
     md_snapshots         Langevin MD in one state; returns evenly spaced frames
     sample_and_label     the whole recipe for one molecule, with quarantine
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -40,12 +41,20 @@ from .xtb_pipeline import (
     smiles_to_mol,
 )
 
-RECIPE = {"n_mmff": 2, "n_nm": 2, "n_md": 3, "T_nm": 500.0, "T_md": 600.0,
-          "md_steps": 300, "md_timestep_fs": 0.5, "relax_fmax": 0.05, "relax_steps": 400}
+RECIPE = {
+    "n_mmff": 2,
+    "n_nm": 2,
+    "n_md": 3,
+    "T_nm": 500.0,
+    "T_md": 600.0,
+    "md_steps": 300,
+    "md_timestep_fs": 0.5,
+    "relax_fmax": 0.05,
+    "relax_steps": 400,
+}
 
 
-def relax(atoms: Atoms, charge: int, mult: int, fmax: float = 0.05,
-          steps: int = 400) -> Atoms:
+def relax(atoms: Atoms, charge: int, mult: int, fmax: float = 0.05, steps: int = 400) -> Atoms:
     """Minimise the GFN2-xTB energy in one state with BFGS; return a new Atoms.
 
     Converged means the largest force component is below fmax (eV/A). Not converging
@@ -106,8 +115,14 @@ def normal_modes(atoms: Atoms, hessian: np.ndarray) -> tuple[np.ndarray, np.ndar
     return omega, modes
 
 
-def normal_mode_sample(atoms: Atoms, omega: np.ndarray, modes: np.ndarray, T: float,
-                       rng: np.random.Generator, omega_floor_cm: float = 100.0) -> Atoms:
+def normal_mode_sample(
+    atoms: Atoms,
+    omega: np.ndarray,
+    modes: np.ndarray,
+    T: float,
+    rng: np.random.Generator,
+    omega_floor_cm: float = 100.0,
+) -> Atoms:
     """Random displacement from the classical harmonic Boltzmann distribution at T.
 
     Each mode coordinate q_k (mass-weighted) is drawn from a Gaussian with variance
@@ -118,18 +133,26 @@ def normal_mode_sample(atoms: Atoms, omega: np.ndarray, modes: np.ndarray, T: fl
     kT = units.kB * T
     # ASE's convention (ase.vibrations): hbar*omega [eV] = S * omega, S as below
     S = units._hbar * 1e10 / np.sqrt(units._e * units._amu)
-    floor = omega_floor_cm * units.invcm / S              # cm^-1 -> ASE omega units
+    floor = omega_floor_cm * units.invcm / S  # cm^-1 -> ASE omega units
     w = np.maximum(np.abs(omega), floor)
     q = rng.normal(0.0, np.sqrt(kT) / w)
-    disp_mw = np.tensordot(q, modes, axes=1)              # (N, 3), mass-weighted
+    disp_mw = np.tensordot(q, modes, axes=1)  # (N, 3), mass-weighted
     disp = disp_mw / np.sqrt(atoms.get_masses())[:, None]
     out = atoms.copy()
     out.positions = atoms.positions + disp
     return out
 
 
-def md_snapshots(atoms: Atoms, charge: int, mult: int, T: float, n_steps: int,
-                 n_frames: int, timestep_fs: float, seed: int) -> list[Atoms]:
+def md_snapshots(
+    atoms: Atoms,
+    charge: int,
+    mult: int,
+    T: float,
+    n_steps: int,
+    n_frames: int,
+    timestep_fs: float,
+    seed: int,
+) -> list[Atoms]:
     """Langevin MD (NVT) in one state; return n_frames evenly spaced frames.
 
     Velocities start from a seeded Maxwell-Boltzmann distribution at T with no net
@@ -142,9 +165,15 @@ def md_snapshots(atoms: Atoms, charge: int, mult: int, T: float, n_steps: int,
     thermalize_momenta(work, temperature_K=T, rng=rng)
     Stationary(work)
     ZeroRotation(work)
-    work.set_constraint(FixCom())   # keeps the centre of mass fixed (ASE's recommended way)
-    dyn = Langevin(work, timestep_fs * units.fs, temperature_K=T, friction=0.01 / units.fs,
-                   fixcm=False, rng=rng)
+    work.set_constraint(FixCom())  # keeps the centre of mass fixed (ASE's recommended way)
+    dyn = Langevin(
+        work,
+        timestep_fs * units.fs,
+        temperature_K=T,
+        friction=0.01 / units.fs,
+        fixcm=False,
+        rng=rng,
+    )
     frames = []
     every = n_steps // n_frames
     try:
@@ -156,8 +185,13 @@ def md_snapshots(atoms: Atoms, charge: int, mult: int, T: float, n_steps: int,
     return frames
 
 
-def sample_and_label(smiles: str, mol_id: str, seed: int = 0, recipe: dict | None = None,
-                     outcome: Outcome | None = None) -> Outcome:
+def sample_and_label(
+    smiles: str,
+    mol_id: str,
+    seed: int = 0,
+    recipe: dict | None = None,
+    outcome: Outcome | None = None,
+) -> Outcome:
     """Full recipe for one molecule: sample ~20 geometries, label each in all 3 states.
 
     Any failed step (structure, relaxation, Hessian, MD, single point) goes to quarantine
@@ -170,8 +204,9 @@ def sample_and_label(smiles: str, mol_id: str, seed: int = 0, recipe: dict | Non
     rng = np.random.default_rng(seed)
 
     def quarantine(stage, reason, state=None):
-        outcome.quarantined.append({"mol_id": mol_id, "smiles": smiles, "stage": stage,
-                                    "state": state, "reason": reason})
+        outcome.quarantined.append(
+            {"mol_id": mol_id, "smiles": smiles, "stage": stage, "state": state, "reason": reason}
+        )
 
     try:
         mol = smiles_to_mol(smiles)
@@ -192,21 +227,36 @@ def sample_and_label(smiles: str, mol_id: str, seed: int = 0, recipe: dict | Non
         try:
             omega, modes = normal_modes(minimum, numerical_hessian(minimum, charge, mult))
             for _ in range(r["n_nm"]):
-                geoms.append((normal_mode_sample(minimum, omega, modes, r["T_nm"], rng),
-                              "nm", state))
+                geoms.append(
+                    (normal_mode_sample(minimum, omega, modes, r["T_nm"], rng), "nm", state)
+                )
         except XTBFailure as exc:
             quarantine("hessian", str(exc), state)
         try:
             md_seed = int(rng.integers(2**31))
-            for fr in md_snapshots(minimum, charge, mult, r["T_md"], r["md_steps"],
-                                   r["n_md"], r["md_timestep_fs"], md_seed):
+            for fr in md_snapshots(
+                minimum,
+                charge,
+                mult,
+                r["T_md"],
+                r["md_steps"],
+                r["n_md"],
+                r["md_timestep_fs"],
+                md_seed,
+            ):
                 geoms.append((fr, "md", state))
         except XTBFailure as exc:
             quarantine("md", str(exc), state)
 
     for gid, (atoms, source, source_state) in enumerate(geoms):
         for state in STATES:
-            label_structure(atoms, mol_id, smiles, state, gid, outcome,
-                            extra={"source": source, "source_state": source_state,
-                                   "geom_id": gid})
+            label_structure(
+                atoms,
+                mol_id,
+                smiles,
+                state,
+                gid,
+                outcome,
+                extra={"source": source, "source_state": source_state, "geom_id": gid},
+            )
     return outcome

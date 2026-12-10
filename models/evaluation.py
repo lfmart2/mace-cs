@@ -13,6 +13,7 @@ Model A cannot distinguish states, so it predicts IE = dEST = 0 at every geometr
 derived-quantity error is the full gap. That is reported as is: it is the failure the
 study starts from.
 """
+
 from __future__ import annotations
 
 from collections import defaultdict
@@ -35,7 +36,7 @@ def predict(model, atoms_list, z_table, r_max: float, batch_size: int = 50):
         f = out["forces"].detach().double().numpy()
         ptr = b["ptr"].numpy()
         energies.append(e)
-        forces += [f[ptr[i]:ptr[i + 1]] for i in range(len(e))]
+        forces += [f[ptr[i] : ptr[i + 1]] for i in range(len(e))]
     return np.concatenate(energies), forces
 
 
@@ -51,17 +52,19 @@ def per_state_errors(atoms_list, e_pred, f_pred) -> Dict[str, Dict[str, float]]:
             rows[key]["e"].append(abs(de))
             rows[key]["epa"].append(abs(de) / n)
             rows[key]["f_abs"].append(np.abs(df))
-            rows[key]["f_sq"].append(df ** 2)
+            rows[key]["f_sq"].append(df**2)
     out = {}
     for key in STATE_NAMES + ["all"]:
         if key not in rows:
             continue
         r = rows[key]
-        out[key] = {"n": len(r["e"]),
-                    "E_mae_meV": 1000 * float(np.mean(r["e"])),
-                    "E_mae_meV_per_atom": 1000 * float(np.mean(r["epa"])),
-                    "F_mae_meV_A": 1000 * float(np.mean(np.concatenate(r["f_abs"]))),
-                    "F_rmse_meV_A": 1000 * float(np.sqrt(np.mean(np.concatenate(r["f_sq"]))))}
+        out[key] = {
+            "n": len(r["e"]),
+            "E_mae_meV": 1000 * float(np.mean(r["e"])),
+            "E_mae_meV_per_atom": 1000 * float(np.mean(r["epa"])),
+            "F_mae_meV_A": 1000 * float(np.mean(np.concatenate(r["f_abs"]))),
+            "F_rmse_meV_A": 1000 * float(np.sqrt(np.mean(np.concatenate(r["f_sq"])))),
+        }
     return out
 
 
@@ -95,19 +98,24 @@ def derived_quantities(atoms_list, e_pred) -> Dict[str, Dict[str, float]]:
     for q in ("IE", "dEST"):
         r, p = np.array(ref[q]), np.array(pred[q])
         err = p - r
-        out[q] = {"mae_meV": 1000 * float(np.mean(np.abs(err))) if len(err) else float("nan"),
-                  "rmse_meV": 1000 * float(np.sqrt(np.mean(err ** 2))) if len(err) else float("nan"),
-                  "mean_signed_meV": 1000 * float(np.mean(err)) if len(err) else float("nan"),
-                  "ref_mean_eV": float(np.mean(r)) if len(r) else float("nan"),
-                  "ref_range_eV": [float(r.min()), float(r.max())] if len(r) else None}
+        out[q] = {
+            "mae_meV": 1000 * float(np.mean(np.abs(err))) if len(err) else float("nan"),
+            "rmse_meV": 1000 * float(np.sqrt(np.mean(err**2))) if len(err) else float("nan"),
+            "mean_signed_meV": 1000 * float(np.mean(err)) if len(err) else float("nan"),
+            "ref_mean_eV": float(np.mean(r)) if len(r) else float("nan"),
+            "ref_range_eV": [float(r.min()), float(r.max())] if len(r) else None,
+        }
     return out
 
 
 def mean_std(values: Sequence[float]) -> Dict[str, float]:
     """Mean and sample standard deviation over seeds (std = nan for a single seed)."""
     v = np.asarray(values, dtype=float)
-    return {"mean": float(v.mean()), "std": float(v.std(ddof=1)) if len(v) > 1 else float("nan"),
-            "n_seeds": int(len(v))}
+    return {
+        "mean": float(v.mean()),
+        "std": float(v.std(ddof=1)) if len(v) > 1 else float("nan"),
+        "n_seeds": int(len(v)),
+    }
 
 
 def flatten(d: Dict, prefix: str = "") -> Dict[str, float]:

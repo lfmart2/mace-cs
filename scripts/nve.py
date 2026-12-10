@@ -18,6 +18,7 @@ Usage (WSL2, ~/mace-cs):
 Resumable: finished trajectories are kept in results/nve/<run>/<mol>_<state>.json and skipped.
 Summary: results/nve/<run>/summary.json
 """
+
 import argparse
 import json
 import sys
@@ -55,8 +56,12 @@ def main():
     ap.add_argument("--n_heldout", type=int, default=10)
     ap.add_argument("--ps", type=float, default=10.0)
     ap.add_argument("--dt_fs", type=float, default=1.0)
-    ap.add_argument("--temperature", type=float, default=600.0,
-                    help="initial Maxwell-Boltzmann temperature; starting at a minimum, the mean T is about half")
+    ap.add_argument(
+        "--temperature",
+        type=float,
+        default=600.0,
+        help="initial Maxwell-Boltzmann temperature; starting at a minimum, the mean T is about half",
+    )
     ap.add_argument("--seed", type=int, default=0, help="selection and velocity seed")
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--out", default="results/nve")
@@ -78,8 +83,11 @@ def main():
         order = np.random.default_rng(args.seed).permutation(len(ids))
         pick = sorted(ids[k] for k in order[:n])
         chosen.update({m: (split, geoms[m]) for m in pick})
-    (out_dir / "selection.json").write_text(json.dumps(
-        {"molecules": {m: s for m, (s, _) in chosen.items()}, "args": vars(args)}, indent=1))
+    (out_dir / "selection.json").write_text(
+        json.dumps(
+            {"molecules": {m: s for m, (s, _) in chosen.items()}, "args": vars(args)}, indent=1
+        )
+    )
 
     rows = []
     for mol_id, (split, per_state) in chosen.items():
@@ -90,15 +98,23 @@ def main():
                 continue
             calc = StateModelCalculator(model, z_table, cfg["model_config"]["r_max"], q, mult)
             t0 = time.perf_counter()
-            res = run_nve(per_state[state], calc, temperature_K=args.temperature,
-                          dt_fs=args.dt_fs, total_ps=args.ps, seed=args.seed + i)
+            res = run_nve(
+                per_state[state],
+                calc,
+                temperature_K=args.temperature,
+                dt_fs=args.dt_fs,
+                total_ps=args.ps,
+                seed=args.seed + i,
+            )
             res.update(mol_id=mol_id, split=split, state=state, run=run_dir.name)
             path.write_text(json.dumps(res))
             rows.append(res)
-            print(f"{mol_id:22s} {state:8s} {'stable' if res['stable'] else res['event']:14s} "
-                  f"t={res['time_to_event_ps']:.2f} ps  drift {res['drift_meV_per_atom_ps']:.3f} "
-                  f"meV/atom/ps  T={res['mean_temperature_K']:.0f} K  {time.perf_counter() - t0:.0f} s",
-                  flush=True)
+            print(
+                f"{mol_id:22s} {state:8s} {'stable' if res['stable'] else res['event']:14s} "
+                f"t={res['time_to_event_ps']:.2f} ps  drift {res['drift_meV_per_atom_ps']:.3f} "
+                f"meV/atom/ps  T={res['mean_temperature_K']:.0f} K  {time.perf_counter() - t0:.0f} s",
+                flush=True,
+            )
 
     summary = {"run": run_dir.name, "ps": args.ps, "n_trajectories": len(rows), "by_state": {}}
     for state, _, _ in STATES:
@@ -108,10 +124,16 @@ def main():
                 continue
             drifts = [x["drift_meV_per_atom_ps"] for x in r if x["stable"]]
             summary["by_state"][f"{state}/{split}"] = {
-                "n": len(r), "n_stable": sum(x["stable"] for x in r),
-                "events": {e: sum(x["event"] == e for x in r) for e in {x["event"] for x in r} if e},
+                "n": len(r),
+                "n_stable": sum(x["stable"] for x in r),
+                "events": {
+                    e: sum(x["event"] == e for x in r) for e in {x["event"] for x in r} if e
+                },
                 "median_time_to_event_ps": float(np.median([x["time_to_event_ps"] for x in r])),
-                "median_abs_drift_meV_per_atom_ps": float(np.median(np.abs(drifts))) if drifts else None}
+                "median_abs_drift_meV_per_atom_ps": float(np.median(np.abs(drifts)))
+                if drifts
+                else None,
+            }
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary["by_state"], indent=1))
 

@@ -13,6 +13,7 @@ Stage 2 (--merge, also run automatically at the end of stage 1) writes
     data/quarantine.jsonl      every failure, with molecule, stage, state and reason
     data/manifest.json         counts, file SHA-256 hashes, versions, recipe, wall time
 """
+
 import argparse
 import hashlib
 import json
@@ -33,6 +34,7 @@ def label_one(args):
     from ase.io import write
 
     from dataset.sampling import sample_and_label
+
     t0 = time.perf_counter()
     out = sample_and_label(mol["smiles"], mol["mol_id"], seed=seed)
     for at in out.labelled:
@@ -42,7 +44,7 @@ def label_one(args):
     with open(label_dir / f"{mol['mol_id']}.quarantine.jsonl", "w") as fh:
         for q in out.quarantined:
             fh.write(json.dumps(q) + "\n")
-    tmp.rename(label_dir / f"{mol['mol_id']}.extxyz")   # written last: marks "done"
+    tmp.rename(label_dir / f"{mol['mol_id']}.extxyz")  # written last: marks "done"
     return mol["mol_id"], len(out.labelled), len(out.quarantined), time.perf_counter() - t0
 
 
@@ -55,6 +57,7 @@ def merge(data: Path, molecules: list[dict], wall_s: float | None) -> None:
 
     from dataset.sampling import RECIPE
     from dataset.xtb_pipeline import XTB_SETTINGS
+
     label_dir, split_dir = data / "labels", data / "splits"
     split_dir.mkdir(exist_ok=True)
     by_split, quarantined, missing = {}, [], []
@@ -70,9 +73,15 @@ def merge(data: Path, molecules: list[dict], wall_s: float | None) -> None:
         kept = []
         for at in frames:
             if at.info["hash"] in seen_hashes:
-                duplicates.append({"mol_id": mol["mol_id"], "geom_id": int(at.info["geom_id"]),
-                                   "state": at.info["state"], "source": at.info["source"],
-                                   "hash": at.info["hash"]})
+                duplicates.append(
+                    {
+                        "mol_id": mol["mol_id"],
+                        "geom_id": int(at.info["geom_id"]),
+                        "state": at.info["state"],
+                        "source": at.info["source"],
+                        "hash": at.info["hash"],
+                    }
+                )
             else:
                 seen_hashes.add(at.info["hash"])
                 kept.append(at)
@@ -80,33 +89,49 @@ def merge(data: Path, molecules: list[dict], wall_s: float | None) -> None:
         by_split.setdefault(mol["split"], []).extend(frames)
         q = label_dir / f"{mol['mol_id']}.quarantine.jsonl"
         quarantined += [json.loads(line) for line in q.read_text().splitlines() if line]
-    manifest = {"created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                "n_molecules": len(molecules), "missing_molecules": missing,
-                "n_quarantined": len(quarantined),
-                "n_duplicates_removed": len(duplicates), "duplicates_removed": duplicates,
-                "splits": {},
-                "molecules_json_sha256": sha256(data / "molecules.json"),
-                "xtb_settings": XTB_SETTINGS, "recipe": RECIPE,
-                "versions": {p: version(p) for p in ("tblite", "ase", "rdkit", "numpy")},
-                "machine": {"cpu": platform.processor() or platform.machine(),
-                            "logical_cpus": os.cpu_count()},
-                "stage1_wall_s": wall_s}
+    manifest = {
+        "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "n_molecules": len(molecules),
+        "missing_molecules": missing,
+        "n_quarantined": len(quarantined),
+        "n_duplicates_removed": len(duplicates),
+        "duplicates_removed": duplicates,
+        "splits": {},
+        "molecules_json_sha256": sha256(data / "molecules.json"),
+        "xtb_settings": XTB_SETTINGS,
+        "recipe": RECIPE,
+        "versions": {p: version(p) for p in ("tblite", "ase", "rdkit", "numpy")},
+        "machine": {
+            "cpu": platform.processor() or platform.machine(),
+            "logical_cpus": os.cpu_count(),
+        },
+        "stage1_wall_s": wall_s,
+    }
     for split, frames in by_split.items():
         path = split_dir / f"{split}.extxyz"
         write(path, frames, format="extxyz")
         states = {}
         for at in frames:
             states[at.info["state"]] = states.get(at.info["state"], 0) + 1
-        manifest["splits"][split] = {"n_structures": len(frames), "per_state": states,
-                                     "n_molecules": len({a.info["mol_id"] for a in frames}),
-                                     "sha256": sha256(path)}
+        manifest["splits"][split] = {
+            "n_structures": len(frames),
+            "per_state": states,
+            "n_molecules": len({a.info["mol_id"] for a in frames}),
+            "sha256": sha256(path),
+        }
     with open(data / "quarantine.jsonl", "w") as fh:
         for q in quarantined:
             fh.write(json.dumps(q) + "\n")
     (data / "manifest.json").write_text(json.dumps(manifest, indent=1))
-    print(json.dumps({k: manifest[k] for k in ("splits", "n_quarantined", "n_duplicates_removed",
-                                                 "missing_molecules")},
-                     indent=1))
+    print(
+        json.dumps(
+            {
+                k: manifest[k]
+                for k in ("splits", "n_quarantined", "n_duplicates_removed", "missing_molecules")
+            },
+            indent=1,
+        )
+    )
 
 
 def main() -> None:
@@ -122,23 +147,27 @@ def main() -> None:
     data = Path(args.data)
     molecules = json.loads((data / "molecules.json").read_text())["molecules"]
     if args.limit:
-        molecules = molecules[:args.limit]
+        molecules = molecules[: args.limit]
     wall = None
     if not args.merge:
-        os.environ["OMP_NUM_THREADS"] = str(args.threads)   # inherited by the workers
+        os.environ["OMP_NUM_THREADS"] = str(args.threads)  # inherited by the workers
         label_dir = data / "labels"
         label_dir.mkdir(parents=True, exist_ok=True)
         todo = [m for m in molecules if not (label_dir / f"{m['mol_id']}.extxyz").exists()]
-        print(f"{len(molecules) - len(todo)} done already, {len(todo)} to run, "
-              f"{args.workers} workers x {args.threads} threads")
+        print(
+            f"{len(molecules) - len(todo)} done already, {len(todo)} to run, "
+            f"{args.workers} workers x {args.threads} threads"
+        )
         t0 = time.perf_counter()
         jobs = [(m, label_dir, args.seed) for m in todo]
         with ProcessPoolExecutor(max_workers=args.workers) as pool:
             futures = [pool.submit(label_one, j) for j in jobs]
             for i, fut in enumerate(as_completed(futures), 1):
                 mol_id, n_ok, n_q, dt = fut.result()
-                print(f"[{i}/{len(todo)}] {mol_id}: {n_ok} labelled, {n_q} quarantined, "
-                      f"{dt:.0f} s", flush=True)
+                print(
+                    f"[{i}/{len(todo)}] {mol_id}: {n_ok} labelled, {n_q} quarantined, {dt:.0f} s",
+                    flush=True,
+                )
         wall = time.perf_counter() - t0
     merge(data, molecules, wall)
 

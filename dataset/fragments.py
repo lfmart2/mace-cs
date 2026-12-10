@@ -14,6 +14,7 @@ Functions:
     split_by_molecule   train/val/test split in which each molecule sits in exactly one set
     list_hash           SHA-256 of a sorted SMILES list, saved with the splits
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -22,23 +23,23 @@ import random
 from rdkit import Chem, RDLogger
 from rdkit.Chem import AllChem
 
-RDLogger.DisableLog("rdApp.warning")   # molzip warns about the [H] substituent; harmless
+RDLogger.DisableLog("rdApp.warning")  # molzip warns about the [H] substituent; harmless
 
 # Cores: attachment points are dummy atoms [*:1] and [*:2] at chemically common positions
 # (for carbazole: N-9 and C-3; for symmetric cores, two equivalent positions).
 TRAIN_CORES = {
-    "carbazole":        "[*:1]n1c2ccccc2c2cc([*:2])ccc21",
-    "dibenzofuran":     "[*:1]c1cccc2c1oc1ccc([*:2])cc12",
+    "carbazole": "[*:1]n1c2ccccc2c2cc([*:2])ccc21",
+    "dibenzofuran": "[*:1]c1cccc2c1oc1ccc([*:2])cc12",
     "dibenzothiophene": "[*:1]c1cccc2c1sc1ccc([*:2])cc12",
-    "triazine":         "[*:1]c1nc(-c2ccccc2)nc([*:2])n1",
-    "phenylpyridine":   "[*:1]c1ccc(-c2ccc([*:2])cn2)cc1",
-    "fluorene":         "[*:1]c1ccc2c(c1)C(C)(C)c1cc([*:2])ccc1-2",
-    "pyrimidine":       "[*:1]c1cc([*:2])nc(-c2ccccc2)n1",
-    "benzimidazole":    "[*:1]c1ccc2c(c1)nc([*:2])n2-c1ccccc1",
-    "diphenylamine":    "[*:1]c1ccc(N(C)c2ccc([*:2])cc2)cc1",
+    "triazine": "[*:1]c1nc(-c2ccccc2)nc([*:2])n1",
+    "phenylpyridine": "[*:1]c1ccc(-c2ccc([*:2])cn2)cc1",
+    "fluorene": "[*:1]c1ccc2c(c1)C(C)(C)c1cc([*:2])ccc1-2",
+    "pyrimidine": "[*:1]c1cc([*:2])nc(-c2ccccc2)n1",
+    "benzimidazole": "[*:1]c1ccc2c(c1)nc([*:2])n2-c1ccccc1",
+    "diphenylamine": "[*:1]c1ccc(N(C)c2ccc([*:2])cc2)cc1",
 }
 HELDOUT_CORES = {
-    "phenoxazine":      "[*:1]N1c2ccccc2Oc2cc([*:2])ccc21",
+    "phenoxazine": "[*:1]N1c2ccccc2Oc2cc([*:2])ccc21",
 }
 
 # Substituents: donors, acceptors and bulky groups typical of OLED materials.
@@ -73,12 +74,13 @@ def attach(core: str, sub1: str, sub2: str) -> str:
     """
     pieces = Chem.MolFromSmiles(f"{core}.{sub1}.{sub2.replace('[*:1]', '[*:2]')}")
     mol = Chem.molzip(pieces)
-    mol = Chem.RemoveHs(mol)     # the explicit [H] from the "H" substituent
+    mol = Chem.RemoveHs(mol)  # the explicit [H] from the "H" substituent
     return Chem.MolToSmiles(mol)
 
 
-def enumerate_family(cores: dict[str, str], subs: dict[str, str], all_pairs: bool = False
-                     ) -> list[dict]:
+def enumerate_family(
+    cores: dict[str, str], subs: dict[str, str], all_pairs: bool = False
+) -> list[dict]:
     """All variants with one substituent (other site H) or the same group on both sites.
 
     Ring-nitrogen sites (N_SITES) only take the carbon-bonded groups in N_SITE_SUBS.
@@ -95,9 +97,11 @@ def enumerate_family(cores: dict[str, str], subs: dict[str, str], all_pairs: boo
         if all_pairs:
             combos = [(s1, s2) for s1 in subs for s2 in subs]
         n_sites = N_SITES.get(cname, set())
-        combos = [(s1, s2) for s1, s2 in combos
-                  if (1 not in n_sites or s1 in N_SITE_SUBS)
-                  and (2 not in n_sites or s2 in N_SITE_SUBS)]
+        combos = [
+            (s1, s2)
+            for s1, s2 in combos
+            if (1 not in n_sites or s1 in N_SITE_SUBS) and (2 not in n_sites or s2 in N_SITE_SUBS)
+        ]
         for s1, s2 in combos:
             smi = attach(core, subs[s1], subs[s2])
             if smi not in seen:
@@ -137,8 +141,9 @@ def select(items: list[dict], n: int, seed: int) -> list[dict]:
     return sorted(chosen, key=lambda d: d["smiles"])
 
 
-def split_by_molecule(items: list[dict], fractions=(0.8, 0.1, 0.1), seed: int = 0
-                      ) -> dict[str, list[dict]]:
+def split_by_molecule(
+    items: list[dict], fractions=(0.8, 0.1, 0.1), seed: int = 0
+) -> dict[str, list[dict]]:
     """Shuffle molecules once with a fixed seed and cut into train / val / test.
 
     Splitting by molecule (not by structure) means every geometry of a molecule lands in
@@ -149,8 +154,11 @@ def split_by_molecule(items: list[dict], fractions=(0.8, 0.1, 0.1), seed: int = 
     random.Random(seed).shuffle(items)
     n_train = round(fractions[0] * len(items))
     n_val = round(fractions[1] * len(items))
-    return {"train": items[:n_train], "val": items[n_train:n_train + n_val],
-            "test": items[n_train + n_val:]}
+    return {
+        "train": items[:n_train],
+        "val": items[n_train : n_train + n_val],
+        "test": items[n_train + n_val :],
+    }
 
 
 def list_hash(smiles: list[str]) -> str:

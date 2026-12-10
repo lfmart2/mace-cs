@@ -4,6 +4,7 @@ every model shares (energy offsets, force scale, average number of neighbours).
 All statistics come from the TRAINING split only, so validation and test data never
 influence a model before evaluation.
 """
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -56,7 +57,8 @@ def to_graphs(atoms_list, z_table: AtomicNumberTable, r_max: float) -> list:
 def loader(graphs: list, batch_size: int, shuffle: bool, seed: int = 0):
     gen = torch.Generator().manual_seed(seed)
     return torch_geometric.dataloader.DataLoader(
-        graphs, batch_size=batch_size, shuffle=shuffle, drop_last=False, generator=gen)
+        graphs, batch_size=batch_size, shuffle=shuffle, drop_last=False, generator=gen
+    )
 
 
 def state_of(at) -> int:
@@ -87,10 +89,10 @@ def training_statistics(train_atoms, z_table: AtomicNumberTable, train_graphs) -
         neigh.append(torch.bincount(receivers, minlength=g.num_nodes))
     return {
         "z_list": zs,
-        "offsets": offsets,            # {mode: {element_table, state_constant}}
-        "shift": shifts,               # mean per-atom residual after the offset (ScaleShift)
+        "offsets": offsets,  # {mode: {element_table, state_constant}}
+        "shift": shifts,  # mean per-atom residual after the offset (ScaleShift)
         "offset_residual_mae_eV": residual_mae,
-        "force_rms": float(np.sqrt(np.mean(forces ** 2))),
+        "force_rms": float(np.sqrt(np.mean(forces**2))),
         "avg_num_neighbors": float(torch.cat(neigh).double().mean()),
         "n_train": len(train_atoms),
     }
