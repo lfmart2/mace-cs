@@ -249,6 +249,25 @@ last completed epoch.
 
 *Pending:* scripts to be added.
 
+### 8.6 Docker
+
+A multi-stage `Dockerfile` (CPU only) builds a wheel of `models` and `dataset` in a build
+stage, then installs only that wheel, CPU-only PyTorch and the runtime dependencies into a
+`python:3.11-slim` runtime stage. A `test` stage adds pytest and tblite and runs the full
+suite against the installed wheel (no source tree is copied).
+
+```bash
+docker build --target runtime -t mace-cs:runtime .   # lean image for running the code
+docker build --target test    -t mace-cs:test .      # runtime + pytest + tblite + tests/
+docker run --rm mace-cs:test                         # runs the full test suite
+docker images mace-cs                                # image sizes
+```
+
+`Dockerfile.single` is a naive single-stage build (full `python:3.11` image, default PyPI
+torch, whole repository copied in), kept only as a size baseline.
+
+Image sizes: *pending measurement.*
+
 ## 9. Limitations
 
 - **Labels are GFN2-xTB.** The models learn a semi-empirical method; their errors are errors

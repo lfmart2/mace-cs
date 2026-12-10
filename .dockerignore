@@ -1,0 +1,43 @@
+# Keep the build context small: only pyproject.toml, README.md, models/, dataset/ and
+# tests/ are needed by the Dockerfile.
+.git/
+.github/
+.gitignore
+.dockerignore
+Dockerfile*
+
+# data, results, checkpoints, logs
+data/
+results/
+runs/
+checkpoints/
+logs/
+*.model
+*.pt
+*.pth
+*.ckpt
+*.extxyz
+*.xyz
+*.h5
+*.hdf5
+*.log
+nohup.out
+
+# caches and build artefacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# environments and editor files
+.venv/
+venv*/
+env/
+.vscode/
+.idea/
+*.swp
+.DS_Store

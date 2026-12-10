@@ -1,0 +1,20 @@
+# Naive single-stage build, kept only as a size baseline for the multi-stage Dockerfile.
+# Not meant for use. Full python image, whole repository copied in, torch from PyPI
+# (the default CUDA build), build tools and test extras all in one image.
+#
+#   docker build -f Dockerfile.single -t mace-cs:single .
+#
+# The build args isolate where the saving comes from, e.g. slim base + CPU torch, still single-stage:
+#   docker build -f Dockerfile.single -t mace-cs:single-slim-cpu \
+#       --build-arg BASE=python:3.11-slim \
+#       --build-arg TORCH_INDEX=https://download.pytorch.org/whl/cpu .
+
+ARG BASE=python:3.11
+FROM ${BASE}
+ARG TORCH_INDEX=https://pypi.org/simple
+
+WORKDIR /app
+COPY . .
+RUN pip install "torch==2.15.0" --index-url ${TORCH_INDEX} \
+    && pip install -e ".[test,xtb]"
+CMD ["python", "-m", "pytest", "-q"]
