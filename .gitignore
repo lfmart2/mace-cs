@@ -16,3 +16,6 @@ nohup.out
 # packaging metadata (pip install -e .)
 *.egg-info/
 build/
+data/labels/
+data/splits/
+data/day5/

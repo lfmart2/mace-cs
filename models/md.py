@@ -6,9 +6,10 @@ and conserve energy for 10 ps in a given electronic state?
 Protocol (one trajectory per molecule and state):
   * start from the xTB minimum of that state (geometry with source = "min" and
     source_state = state), so every model starts from the same structure;
-  * Maxwell-Boltzmann velocities at 300 K from a fixed seed, centre-of-mass momentum and
-    total angular momentum removed;
-  * velocity Verlet, time step 0.5 fs, 10 ps (20,000 steps), model in float64;
+  * Maxwell-Boltzmann velocities at 600 K from a fixed seed (mean T about 300 K, because the
+    run starts at a minimum), centre-of-mass momentum and total angular momentum removed;
+  * velocity Verlet, time step 1 fs, 10 ps (10,000 steps), model in float64
+    (scripts/nve.py defaults; see DECISIONS_LOG rows 16-17);
   * every `log_every` steps record time, potential, kinetic and total energy;
   * stop at the first unphysical event:
       - "bond_change": the covalent-bond graph differs from the starting one (a bond is

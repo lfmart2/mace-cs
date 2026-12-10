@@ -1,0 +1,52 @@
+# Packaging for mace-cs: makes `models` and `dataset` importable after `pip install -e .`.
+#
+# The environment itself still comes from env/environment.yml (conda) plus two pip commands
+# (CPU-only torch, then mace-torch). Install this project INTO that environment with
+#     pip install -e . --no-deps
+# so pip never replaces conda's packages or pulls the CUDA build of torch.
+# The versions below record what the results were produced with; the exact solve is in
+# env/environment.lock.yml and env/pip.lock.txt.
+
+[build-system]
+requires = ["setuptools>=64"]          # 64+ supports editable installs (PEP 660)
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mace-cs"
+version = "0.1.0"
+description = "Ablation study of charge and spin conditioning in MACE (per-layer FiLM vs. plain MACE, per-node one-hot, and MACE's built-in embedding), trained on GFN2-xTB labels."
+readme = "README.md"
+requires-python = ">=3.11"             # mace-torch 0.3.17 requires Python >= 3.11
+authors = [{ name = "Luis Fernando Martínez Gómez" }]
+# license: TBD (to be chosen before the repository is finalised)
+dependencies = [
+    "torch==2.15.0",                   # installed as 2.15.0+cpu from the PyTorch CPU index
+    "mace-torch==0.3.17",              # built-in charge/spin embedding exists from 0.3.14
+    "e3nn==0.4.4",                     # the version mace-torch 0.3.17 pins
+    "ase>=3.30.0",                     # tested: 3.30.0 (conda-forge)
+    "rdkit>=2026.9.3",                 # tested: 2026.09.3 (conda-forge)
+    "numpy",
+    "scipy",
+    "pandas",
+    "matplotlib",
+    "h5py",
+    "psutil",
+]
+
+[project.optional-dependencies]
+# GFN2-xTB labels, needed only to rebuild the dataset. Prefer conda-forge
+# (`mamba install tblite-python`): the PyPI package compiles Fortran code from source.
+xtb = ["tblite==0.8.0"]
+test = ["pytest"]
+
+[project.urls]
+Repository = "https://github.com/lfmart2/mace-cs"
+
+[tool.setuptools]
+# The repository has several top-level folders (models, dataset, scripts, tests, ...),
+# so the two importable packages are listed explicitly. scripts/ and tests/ are not packaged.
+packages = ["models", "dataset"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"                        # summary line for every skipped or failed test
