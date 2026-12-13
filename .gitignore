@@ -19,3 +19,5 @@ build/
 data/labels/
 data/splits/
 data/day5/
+.ipynb_checkpoints/
+.ipynb_checkpoints/
