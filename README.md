@@ -2,10 +2,27 @@
 
 **An ablation study of how the electronic state should enter a MACE potential.**
 
-> **Status (November 30, 2026): work in progress.** The environment, dataset and models are
-> complete and tested; training is under way. No results are reported yet. Every table marked
-> *pending* below will be filled in from the finished runs, and the README will be revised
-> when the study ends (target: December 23, 2026).
+> **Status (December 13, 2026): computation complete.** Dataset, all twelve training runs,
+> the three-seed evaluation and the NVE stability tests are finished, and the results below
+> are final. The written report is being finalised (target: December 23, 2026).
+
+## Key results
+
+- **Conditioning on the state is essential.** Unmodified MACE (A) misses vertical ionisation
+  energies by 12.5 eV and singlet–triplet gaps by 2.8 eV; every state-aware model reaches
+  0.1–0.2 eV on test molecules.
+- **Per-layer FiLM (C, this work) is no better than MACE's built-in embedding.** The two are
+  indistinguishable on every metric (test vertical-IE error 204 ± 21 vs. 201 ± 13 meV). This is
+  a null result, reported as such.
+- **The simple per-node one-hot (B) has the lowest gap errors** (test IE 166 ± 13 meV, S–T
+  93 ± 8 meV), about three standard errors ahead of Built-in. With three seeds this is
+  suggestive, not conclusive, and B costs 1.6× the training time and 16% more parameters.
+- **Transfer to a new scaffold is the shared weakness:** gap errors grow 3–5× on held-out
+  phenoxazines for every state-aware model.
+- **All models run 10 ps NVE stably** (58–60 of 60 trajectories, negligible drift), including
+  the state-blind A, so this test confirms smooth surfaces but does not rank the models.
+
+All numbers are errors against GFN2-xTB at the small scale described in section 2.
 
 ---
 
@@ -34,7 +51,7 @@ identical conditions and comparing them on held-out molecules and on a held-out 
   built-in embedding, under one shared training procedure and one shared energy offset.
 
 A null or negative outcome (for example, "C is no better than Built-in") is a valid result
-of this study and will be reported as such.
+of this study, and it is the outcome for C (section 6).
 
 ## 2. Scope and scale
 
@@ -77,11 +94,13 @@ one-hot encoding of the multiplicity). After the product block of interaction la
 node feature channel $c$ of irreducible representation $\ell$ is modulated as
 
 $$
-h^{(t)}_{i,c\ell m} \;\longrightarrow\; \gamma^{(t)}_{c}(s)\, h^{(t)}_{i,c\ell m} \;+\; \delta_{\ell 0}\, \beta^{(t)}_{c}(s),
+h^{(t)}_{i,c\ell m} \;\longrightarrow\; \gamma^{(t)}_{c\ell}(s)\, h^{(t)}_{i,c\ell m} \;+\; \delta_{\ell 0}\, \beta^{(t)}_{c}(s),
 $$
 
 where $\gamma^{(t)}$ and $\beta^{(t)}$ are produced by a small multilayer perceptron of $s$
-alone. Three properties follow from this form and are tested:
+alone (7 → 16 → outputs, one per layer). In the first layer FiLM acts on scalar and vector
+features ($64\times0e + 64\times1o$); MACE's last layer carries scalars only, so there it acts
+on $64\times0e$. Three properties follow from this form and are tested:
 
 1. **Equivariance is preserved.** $\gamma$ is invariant and shared by all $2\ell + 1$
    components $m$ of a channel, so a rotated vector multiplied by $\gamma$ is still a correctly
@@ -150,21 +169,93 @@ element-dependent weight. Any advantage of B over C must be read with that in mi
   Exact duplicate structures are removed and listed in `data/manifest.json`, which also holds
   the SHA-256 hash of every split file.
 
-## 5. Evaluation plan
+## 5. Evaluation
 
-| Measurement | On | Status |
+| Measurement | On | Runs |
 | --- | --- | --- |
-| Energy and force MAE per state | test and held-out scaffold | *pending* |
-| Error in vertical ionisation energy and singlet–triplet gap, against GFN2-xTB | test and held-out scaffold | *pending* |
-| NVE stability (10 ps, 20 molecules per state): energy drift, time to first unphysical event | seed 0 of each model | *pending* |
-| Training time, parameter count, peak memory | all runs | *pending* |
+| Energy and force MAE per state | test and held-out scaffold | all 12 |
+| Error in vertical ionisation energy and singlet–triplet gap, against GFN2-xTB, at identical geometries | test (342 geometries) and held-out scaffold (380) | all 12 |
+| NVE stability: 10 ps, 1 fs, 600 K start, 20 molecules × 3 states; drift and first unphysical event | test and held-out scaffold | seed 0 of each model |
+| Training time, parameter count, peak memory, learning curves | — | all 12 |
 
-All errors are reported as mean and spread over three seeds.
+Results are mean ± sample standard deviation over three seeds. Every model was trained for
+40 epochs with MACE's two-stage schedule (Stage Two from epoch 31: learning rate 10⁻³,
+energy:force loss weights 100:10).
 
 ## 6. Results
 
-*Pending.* This section will contain the comparison tables and learning curves once all twelve
-training runs (four models × three seeds) have finished.
+Full tables: [`docs/results/summary.md`](docs/results/summary.md). Per-epoch validation
+errors: [`docs/results/learning_curves.csv`](docs/results/learning_curves.csv).
+
+### Gap errors against GFN2-xTB (meV)
+
+| Model | Test IE | Test S–T | Held-out IE | Held-out S–T |
+| --- | --- | --- | --- | --- |
+| A (no state) | 12,467 | 2,768 | 11,486 | 2,529 |
+| Built-in (MACE) | 201 ± 13 | 109 ± 3 | 776 ± 44 | 580 ± 60 |
+| **B (one-hot)** | **166 ± 13** | **93 ± 8** | **677 ± 43** | **463 ± 36** |
+| C (FiLM, this work) | 204 ± 21 | 112 ± 5 | 707 ± 29 | 548 ± 86 |
+
+![Gap errors of the state-aware models](docs/figures/gaps.png)
+
+Raw GFN2 vertical IEs are about 12 eV and S–T gaps about 2.7 eV, so the state-aware models
+reproduce them to about 1.5% and 4% on test molecules. Welch's *t* for C vs. Built-in is
+0.2 (test IE) and 0.9 (test S–T); for B vs. Built-in it is 2.8–3.3 across the four columns.
+
+### Per-state energies and forces (test set)
+
+| Model | E singlet | E cation | E triplet | F singlet | F cation | F triplet |
+| --- | --- | --- | --- | --- | --- | --- |
+| A (no state) | 176.2 ± 3.8 | 299.4 ± 3.8 | 70.9 ± 3.8 | 176.2 ± 1.9 | 137.9 ± 0.2 | 234.1 ± 0.4 |
+| Built-in | 2.14 ± 0.22 | 6.38 ± 0.52 | 4.20 ± 0.21 | 29.7 ± 0.4 | 51.6 ± 0.9 | 75.3 ± 0.5 |
+| B | 2.57 ± 0.22 | 5.79 ± 0.25 | 4.07 ± 0.25 | 28.2 ± 0.5 | 51.6 ± 1.2 | 73.4 ± 2.7 |
+| C | 2.15 ± 0.28 | 6.41 ± 0.58 | 4.24 ± 0.29 | 28.2 ± 0.8 | 53.0 ± 0.5 | 74.8 ± 2.1 |
+
+Energies in meV/atom, forces in meV/Å (per Cartesian component). Built-in, B and C overlap
+within one to two standard deviations. On the held-out scaffold, energy errors rise by
+1.3–6× and force errors by 2–6× for all three (see the full tables).
+
+### Cost
+
+| Model | Parameters | Training time per run (h) | Peak memory (MB) |
+| --- | --- | --- | --- |
+| A | 251,088 | 9.8 ± 0.6 | 3705 ± 29 |
+| Built-in | 253,248 | 9.7 ± 0.5 | 3722 ± 21 |
+| B | 297,744 | 15.3 ± 1.0 | 3622 ± 31 |
+| C | 256,784 | 9.6 ± 0.3 | 3711 ± 29 |
+
+FiLM adds 5,696 parameters (2.3%) to plain MACE and no measurable training time.
+
+### Learning curves
+
+![Validation errors per epoch](docs/figures/learning.png)
+
+The three state-aware models follow almost the same curve throughout. Stage Two halves the
+energy error within one epoch; at epoch 40 it is still falling by about 0.1 meV/atom per
+epoch, so **the models are not converged**. The comparison holds at the fixed 40-epoch budget
+shared by all models.
+
+### NVE stability (seed 0)
+
+| Model | Stable trajectories (of 60) | Median drift, meV/atom/ps (singlet / cation / triplet) |
+| --- | --- | --- |
+| A | 60 | 0.0028 / 0.0016 / 0.0043 |
+| Built-in | 60 | 0.0029 / 0.0018 / 0.0032 |
+| B | 58 | 0.0031 / 0.0016 / 0.0026 |
+| C | 60 | 0.0032 / 0.0020 / 0.0031 |
+
+Stability does not separate the models, and it is not accuracy: A is stable although its
+energies are badly wrong. B's two events are triplet bond changes in one seed and were not
+analysed further.
+
+### Interpretation
+
+State conditioning is necessary; *where* it enters matters less than expected at this scale.
+Injecting the state at every layer through FiLM gave no measurable gain over MACE's single
+input-level embedding, plausibly because with two interaction layers the input signal already
+reaches every later feature. B is the only model in which the state enters the
+element-dependent weights, so it can learn element-specific responses to ionisation or
+excitation; that is a hypothesis consistent with its lower gap errors, not a tested mechanism.
 
 ## 7. Repository layout
 
@@ -175,10 +266,15 @@ mace-cs/
 ├── dataset/        SMILES → geometries → GFN2-xTB labels (fragments, sampling, xtb_pipeline)
 ├── models/         state handling and offset, FiLM model C, model factory, data, training loop
 ├── scripts/        command-line entry points: dataset build and checks, training, timing, run queue
-├── tests/          unit tests for the pipeline and the models
+├── tests/          unit tests for the pipeline, the models and the evaluation (70 tests)
 ├── data/           molecules.json and manifest.json (splits and hashes); labelled structures are
 │                   regenerated, not committed
-└── docs/           setup log and notes on MACE's built-in charge/spin embedding
+├── docs/           code guide, walkthrough notebook, decisions log, setup log, notes on MACE's
+│   │               built-in charge/spin embedding
+│   ├── results/    summary tables and learning curves of the final runs
+│   └── figures/    figures used in this README
+├── .github/        CI: ruff check, ruff format --check, pytest
+└── Dockerfile      multi-stage CPU image (Dockerfile.single: naive size baseline)
 ```
 
 Model checkpoints, run logs and raw labels are excluded from version control (`.gitignore`)
@@ -195,6 +291,7 @@ mamba env create -f env/environment.yml
 conda activate mace-cs
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install mace-torch==0.3.17          # pins e3nn 0.4.4
+pip install -e . --no-deps              # makes `models` and `dataset` importable
 python scripts/record_env.py            # writes env/env_record.json
 ```
 
@@ -207,7 +304,7 @@ ASE 3.30.0, RDKit 2026.09.3, tblite 0.8.0. The exact solve is in the lock files 
 ### 8.2 Tests
 
 ```bash
-pytest -q tests/        # 61 tests: 28 for the data pipeline, 33 for the models
+pytest -q tests/        # 70 tests: data pipeline, models and evaluation
 ```
 
 The model tests check, for all four models, rotation and translation invariance of the
@@ -247,7 +344,16 @@ last completed epoch.
 
 ### 8.5 Evaluation and NVE tests
 
-*Pending:* scripts to be added.
+```bash
+python scripts/evaluate.py --threads 8          # all runs -> results/eval/*.json, results/summary.md
+# NVE stability, seed 0 of each model (about 19 min per stable 10 ps trajectory on 8 threads)
+for m in C A builtin B; do
+    python -u scripts/nve.py --run runs/${m}_L1_s0 --n_test 10 --n_heldout 10 --threads 8
+done
+```
+
+Both scripts skip work that is already done, so an interrupted run is resumed by repeating
+the same command.
 
 ### 8.6 Docker
 
@@ -296,11 +402,33 @@ All 70 tests pass inside `mace-cs:test` with networking disabled
   seeds, CPU training with a fixed budget of 40 epochs. Conclusions may not transfer to larger
   models, larger data or other chemistry.
 - **Training procedure.** B and C cannot be built from MACE's command-line trainer, so all four
-  models use one custom training loop that follows the CLI defaults, with two documented
-  changes (plateau patience 5 epochs, force weight 10).
-- **MD** consists of short NVE stability tests, not production simulations.
+  models use one custom training loop that follows the CLI defaults, with documented changes
+  (plateau patience 5 epochs, energy:force weights 1:10, Stage Two weights 100:10).
+- **Not converged.** Validation errors were still falling at epoch 40; conclusions hold for the
+  shared 40-epoch budget.
+- **Statistical power.** Three seeds per model; differences of about three standard errors
+  (B vs. Built-in) are suggestive only.
+- **Parameter imbalance.** B has 16–18% more parameters than the other models.
+- **MD** consists of short NVE stability tests on one seed per model, not production
+  simulations; they measure smoothness, not accuracy.
 
-## 10. Acknowledgements and tools
+Every deviation from the original plan (pilot run, Stage Two, power loss, dataset size, NVE
+protocol) is recorded with its date and reason in [`docs/DECISIONS_LOG.md`](docs/DECISIONS_LOG.md).
+
+## 10. Documentation
+
+- [`docs/code_guide.md`](docs/code_guide.md): every function in `dataset/`, `models/` and
+  `scripts/`: what it does, inputs and outputs with shapes and units, why it is written that
+  way, which test checks it, and how to debug it.
+- [`docs/walkthrough_C_film.ipynb`](docs/walkthrough_C_film.ipynb): model C step by step on
+  carbazole, from xTB labels to FiLM scales and shifts, symmetry checks and a short NVE run.
+- [`docs/DECISIONS_LOG.md`](docs/DECISIONS_LOG.md): every design decision and deviation, with
+  date, reason and evidence.
+- [`docs/setup_log.md`](docs/setup_log.md) and
+  [`docs/builtin_charge_spin_notes.md`](docs/builtin_charge_spin_notes.md): environment set-up
+  and where MACE's built-in embedding enters the model (with source line references).
+
+## 11. Acknowledgements and tools
 
 Built on [MACE](https://github.com/ACEsuit/mace) (mace-torch), e3nn, ASE, RDKit and tblite.
 The built-in charge and spin embedding used as a baseline is part of mace-torch.
@@ -309,10 +437,10 @@ Code in this repository was written with the help of an AI coding assistant (Cla
 Anthropic). Every function is covered by a test or an independent check, and I have reviewed
 each one and can explain what it does and why.
 
-## 11. Author
+## 12. Author
 
 Luis Fernando Martínez Gómez
 
 ## License
 
-*To be decided.*
+Released under the [MIT License](LICENSE).
