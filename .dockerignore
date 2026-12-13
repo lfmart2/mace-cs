@@ -1,4 +1,4 @@
-# Keep the build context small: only pyproject.toml, README.md, models/, dataset/ and
+# Keep the build context small: only pyproject.toml, README.md, LICENSE, models/, dataset/ and
 # tests/ are needed by the Dockerfile.
 .git/
 .github/

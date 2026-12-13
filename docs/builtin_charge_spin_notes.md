@@ -101,6 +101,10 @@ correct ones.
    `--use_embedding_readout True`; B and C get an equivalent per-element, per-state offset.
    A (plain MACE) has none (state-blind baseline). Purpose: the constant part of the inter-state gap is handled
    equally, so differences reflect how the state enters the layers (controls a confounder).
+   *Superseded later on 2026-11-30 (decisions log, row 3):* the shared offset became a fixed
+   per-element E0 plus one constant per state and molecule, identical for Built-in, B and C,
+   and Built-in runs **without** `--use_embedding_readout`. Model A gets per-element E0 fitted
+   on all states pooled.
 2. **Model B = state one-hot appended to `node_attrs`.** It is per-layer (additive, via
    learned weights), not a duplicate of Built-in. Ladder: A (none) → Built-in (once, input) →
    B (every layer, additive) → C (every layer, FiLM: h → γ(s)·h + β(s)). C may turn out no

@@ -23,7 +23,7 @@ WORKDIR /src
 RUN pip install --no-cache-dir build
 
 # Only what the wheel needs: metadata plus the two packages.
-COPY pyproject.toml README.md ./
+COPY pyproject.toml README.md LICENSE ./
 COPY models/ models/
 COPY dataset/ dataset/
 RUN python -m build --wheel --outdir /wheels

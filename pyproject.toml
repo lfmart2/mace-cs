@@ -8,7 +8,7 @@
 # env/environment.lock.yml and env/pip.lock.txt.
 
 [build-system]
-requires = ["setuptools>=64"]          # 64+ supports editable installs (PEP 660)
+requires = ["setuptools>=77"]          # 77+: SPDX `license` string (PEP 639); 64+ editable installs
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -18,7 +18,8 @@ description = "Ablation study of charge and spin conditioning in MACE (per-layer
 readme = "README.md"
 requires-python = ">=3.11"             # mace-torch 0.3.17 requires Python >= 3.11
 authors = [{ name = "Luis Fernando Martínez Gómez" }]
-# license: TBD (to be chosen before the repository is finalised)
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "torch==2.15.0",                   # installed as 2.15.0+cpu from the PyTorch CPU index
     "mace-torch==0.3.17",              # built-in charge/spin embedding exists from 0.3.14
