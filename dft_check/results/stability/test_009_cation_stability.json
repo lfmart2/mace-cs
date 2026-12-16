@@ -1,0 +1,15 @@
+{
+ "E_initial_Eh": -636.0199534670792,
+ "E_final_Eh": -636.0199534670792,
+ "lowering_meV": 0.0,
+ "stable_per_round": [
+  true
+ ],
+ "stable_at_end": true,
+ "converged": true,
+ "s2_final": 0.7961255930074884,
+ "mol_id": "test_009",
+ "state": "cation",
+ "E_singlet_Eh": -636.3318783687982,
+ "wall_s": 694.6
+}

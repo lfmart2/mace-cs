@@ -1,0 +1,464 @@
+{
+ "source_files": {
+  "data/splits/test.extxyz": "6677f03318887e7502c249de71240ade0c41e9ac3e8058269e7e6db7d0f028bd",
+  "data/splits/heldout_scaffold.extxyz": "8975cd0d4b7a35f9bf898cd43267581be6becb4cbf8e65484db9bc63e6bc1864"
+ },
+ "molecules": {
+  "test_000": {
+   "split": "test",
+   "smiles": "c1ccc(-c2ccc3sc4c(-c5ccccn5)cccc4c3c2)nc1",
+   "n_atoms": 39,
+   "xtb_energy_eV": {
+    "singlet": -1723.6097344399554,
+    "cation": -1711.8606057686509,
+    "triplet": -1720.6667022125966
+   },
+   "xtb_IE_eV": 11.749128671304561,
+   "xtb_ST_eV": 2.943032227358799
+  },
+  "test_001": {
+   "split": "test",
+   "smiles": "CC1(C)c2ccccc2-c2ccc(C#N)cc21",
+   "n_atoms": 30,
+   "xtb_energy_eV": {
+    "singlet": -1191.5810067249736,
+    "cation": -1178.6243524830716,
+    "triplet": -1188.441005084013
+   },
+   "xtb_IE_eV": 12.956654241902015,
+   "xtb_ST_eV": 3.140001640960463
+  },
+  "test_002": {
+   "split": "test",
+   "smiles": "c1ccc(-c2nc(-c3ccccn3)cc(-c3ccccn3)n2)cc1",
+   "n_atoms": 38,
+   "xtb_energy_eV": {
+    "singlet": -1677.278260758541,
+    "cation": -1665.4381834999745,
+    "triplet": -1675.1969022583069
+   },
+   "xtb_IE_eV": 11.840077258566453,
+   "xtb_ST_eV": 2.081358500234046
+  },
+  "test_003": {
+   "split": "test",
+   "smiles": "COc1ccnc(-c2ccccc2)n1",
+   "n_atoms": 24,
+   "xtb_energy_eV": {
+    "singlet": -1049.3544404903216,
+    "cation": -1036.5743692498438,
+    "triplet": -1046.2707108209258
+   },
+   "xtb_IE_eV": 12.78007124047781,
+   "xtb_ST_eV": 3.0837296693957796
+  },
+  "test_004": {
+   "split": "test",
+   "smiles": "CN(C)c1ccc2c(c1)C(C)(C)c1ccccc1-2",
+   "n_atoms": 37,
+   "xtb_energy_eV": {
+    "singlet": -1334.3012207576003,
+    "cation": -1322.8723870524195,
+    "triplet": -1331.1579726571808
+   },
+   "xtb_IE_eV": 11.42883370518075,
+   "xtb_ST_eV": 3.1432481004194415
+  },
+  "test_005": {
+   "split": "test",
+   "smiles": "N#Cc1ccc(-c2ccc(C#N)cn2)cc1",
+   "n_atoms": 23,
+   "xtb_energy_eV": {
+    "singlet": -1090.537215767526,
+    "cation": -1077.167297562113,
+    "triplet": -1087.8229566495413
+   },
+   "xtb_IE_eV": 13.369918205413114,
+   "xtb_ST_eV": 2.7142591179847386
+  },
+  "test_006": {
+   "split": "test",
+   "smiles": "CN(c1ccccc1)c1ccc(F)cc1",
+   "n_atoms": 27,
+   "xtb_energy_eV": {
+    "singlet": -1132.002800676991,
+    "cation": -1119.9742466262633,
+    "triplet": -1128.4932522765055
+   },
+   "xtb_IE_eV": 12.028554050727735,
+   "xtb_ST_eV": 3.509548400485528
+  },
+  "test_007": {
+   "split": "test",
+   "smiles": "c1ccc(-c2ccc(-c3ccccn3)cn2)cc1",
+   "n_atoms": 30,
+   "xtb_energy_eV": {
+    "singlet": -1257.07963663058,
+    "cation": -1244.9822182778219,
+    "triplet": -1254.552733335462
+   },
+   "xtb_IE_eV": 12.09741835275804,
+   "xtb_ST_eV": 2.5269032951177905
+  },
+  "test_008": {
+   "split": "test",
+   "smiles": "Cc1ccnc(-c2ccccc2)n1",
+   "n_atoms": 23,
+   "xtb_energy_eV": {
+    "singlet": -938.4916176862644,
+    "cation": -925.8841297325796,
+    "triplet": -935.5575824744386
+   },
+   "xtb_IE_eV": 12.607487953684767,
+   "xtb_ST_eV": 2.9340352118257442
+  },
+  "test_009": {
+   "split": "test",
+   "smiles": "Fc1cccc2c1oc1ccccc12",
+   "n_atoms": 21,
+   "xtb_energy_eV": {
+    "singlet": -1036.028343960756,
+    "cation": -1022.841312366591,
+    "triplet": -1032.4067339397948
+   },
+   "xtb_IE_eV": 13.187031594165092,
+   "xtb_ST_eV": 3.6216100209612705
+  },
+  "test_010": {
+   "split": "test",
+   "smiles": "Cc1ccc(-c2ccc(C)cn2)cc1",
+   "n_atoms": 27,
+   "xtb_energy_eV": {
+    "singlet": -1017.1873536255715,
+    "cation": -1004.8298732289721,
+    "triplet": -1013.8672289671774
+   },
+   "xtb_IE_eV": 12.357480396599385,
+   "xtb_ST_eV": 3.320124658394093
+  },
+  "test_011": {
+   "split": "test",
+   "smiles": "FC(F)(F)c1ccc2oc3ccccc3c2c1",
+   "n_atoms": 24,
+   "xtb_energy_eV": {
+    "singlet": -1352.4266596819898,
+    "cation": -1338.8626417984237,
+    "triplet": -1348.7798147343376
+   },
+   "xtb_IE_eV": 13.564017883566066,
+   "xtb_ST_eV": 3.6468449476521982
+  },
+  "test_012": {
+   "split": "test",
+   "smiles": "Fc1ccnc(-c2ccccc2)n1",
+   "n_atoms": 20,
+   "xtb_energy_eV": {
+    "singlet": -967.3459715796307,
+    "cation": -954.0751795528571,
+    "triplet": -964.2953801925833
+   },
+   "xtb_IE_eV": 13.27079202677362,
+   "xtb_ST_eV": 3.0505913870474615
+  },
+  "test_013": {
+   "split": "test",
+   "smiles": "N#Cc1ccc(-c2ccccc2)nc1",
+   "n_atoms": 22,
+   "xtb_energy_eV": {
+    "singlet": -967.5671321209741,
+    "cation": -954.4395855624718,
+    "triplet": -964.6964788062444
+   },
+   "xtb_IE_eV": 13.127546558502218,
+   "xtb_ST_eV": 2.8706533147296796
+  },
+  "test_014": {
+   "split": "test",
+   "smiles": "COc1ccc2oc3c(OC)cccc3c2c1",
+   "n_atoms": 29,
+   "xtb_energy_eV": {
+    "singlet": -1314.5644929031562,
+    "cation": -1302.4817455909722,
+    "triplet": -1311.2554382519395
+   },
+   "xtb_IE_eV": 12.082747312183983,
+   "xtb_ST_eV": 3.309054651216684
+  },
+  "test_015": {
+   "split": "test",
+   "smiles": "CC(C)(C)c1ccc2oc3ccccc3c2c1",
+   "n_atoms": 33,
+   "xtb_energy_eV": {
+    "singlet": -1265.7199485198294,
+    "cation": -1253.1404037384127,
+    "triplet": -1262.1077479140367
+   },
+   "xtb_IE_eV": 12.579544781416644,
+   "xtb_ST_eV": 3.612200605792623
+  },
+  "test_016": {
+   "split": "test",
+   "smiles": "FC(F)(F)c1cccc2c1sc1ccccc12",
+   "n_atoms": 24,
+   "xtb_energy_eV": {
+    "singlet": -1329.9438388867432,
+    "cation": -1316.915378065504,
+    "triplet": -1326.6013526959937
+   },
+   "xtb_IE_eV": 13.02846082123915,
+   "xtb_ST_eV": 3.3424861907494687
+  },
+  "test_017": {
+   "split": "test",
+   "smiles": "FC(F)(F)c1ccc(-c2ccccn2)cc1",
+   "n_atoms": 24,
+   "xtb_energy_eV": {
+    "singlet": -1275.9517968190778,
+    "cation": -1262.5927238480706,
+    "triplet": -1272.696751177142
+   },
+   "xtb_IE_eV": 13.359072971007208,
+   "xtb_ST_eV": 3.2550456419357943
+  },
+  "heldout_scaffold_000": {
+   "split": "heldout_scaffold",
+   "smiles": "CC(C)(C)N1c2ccccc2Oc2cc(C#N)ccc21",
+   "n_atoms": 36,
+   "xtb_energy_eV": {
+    "singlet": -1481.9189761173384,
+    "cation": -1469.9862569928246,
+    "triplet": -1479.0829552377875
+   },
+   "xtb_IE_eV": 11.932719124513824,
+   "xtb_ST_eV": 2.836020879550915
+  },
+  "heldout_scaffold_001": {
+   "split": "heldout_scaffold",
+   "smiles": "CC(C)(C)N1c2ccccc2Oc2cc(C(F)(F)F)ccc21",
+   "n_atoms": 38,
+   "xtb_energy_eV": {
+    "singlet": -1790.2608977068276,
+    "cation": -1778.1943352079327,
+    "triplet": -1787.1830649763876
+   },
+   "xtb_IE_eV": 12.066562498894882,
+   "xtb_ST_eV": 3.0778327304399227
+  },
+  "heldout_scaffold_002": {
+   "split": "heldout_scaffold",
+   "smiles": "CC(C)(C)c1ccc2c(c1)Oc1ccccc1N2c1ccccc1",
+   "n_atoms": 45,
+   "xtb_energy_eV": {
+    "singlet": -1764.2991659298295,
+    "cation": -1753.058794004719,
+    "triplet": -1761.3913317282816
+   },
+   "xtb_IE_eV": 11.240371925110594,
+   "xtb_ST_eV": 2.9078342015479848
+  },
+  "heldout_scaffold_003": {
+   "split": "heldout_scaffold",
+   "smiles": "CN(C)c1ccc2c(c1)Oc1ccccc1N2c1ccccc1",
+   "n_atoms": 41,
+   "xtb_energy_eV": {
+    "singlet": -1685.3699102283126,
+    "cation": -1674.6082976276896,
+    "triplet": -1682.5801221791749
+   },
+   "xtb_IE_eV": 10.761612600623039,
+   "xtb_ST_eV": 2.789788049137769
+  },
+  "heldout_scaffold_004": {
+   "split": "heldout_scaffold",
+   "smiles": "CN1c2ccccc2Oc2cc(-c3ccccn3)ccc21",
+   "n_atoms": 35,
+   "xtb_energy_eV": {
+    "singlet": -1513.1606217721144,
+    "cation": -1501.851238238555,
+    "triplet": -1510.579556037035
+   },
+   "xtb_IE_eV": 11.309383533559412,
+   "xtb_ST_eV": 2.5810657350793917
+  },
+  "heldout_scaffold_005": {
+   "split": "heldout_scaffold",
+   "smiles": "CN1c2ccccc2Oc2cc(C(C)(C)C)ccc21",
+   "n_atoms": 38,
+   "xtb_energy_eV": {
+    "singlet": -1445.3013592818224,
+    "cation": -1433.9570096215082,
+    "triplet": -1442.2798301694665
+   },
+   "xtb_IE_eV": 11.344349660314265,
+   "xtb_ST_eV": 3.0215291123558927
+  },
+  "heldout_scaffold_006": {
+   "split": "heldout_scaffold",
+   "smiles": "CN1c2ccccc2Oc2cc(C(F)(F)F)ccc21",
+   "n_atoms": 29,
+   "xtb_energy_eV": {
+    "singlet": -1532.0345304471375,
+    "cation": -1519.9337516358805,
+    "triplet": -1529.147541863036
+   },
+   "xtb_IE_eV": 12.100778811256987,
+   "xtb_ST_eV": 2.886988584101573
+  },
+  "heldout_scaffold_007": {
+   "split": "heldout_scaffold",
+   "smiles": "COc1ccc2c(c1)Oc1ccccc1N2",
+   "n_atoms": 27,
+   "xtb_energy_eV": {
+    "singlet": -1211.3012730526914,
+    "cation": -1199.821087679974,
+    "triplet": -1208.2669595424607
+   },
+   "xtb_IE_eV": 11.480185372717415,
+   "xtb_ST_eV": 3.0343135102307315
+  },
+  "heldout_scaffold_008": {
+   "split": "heldout_scaffold",
+   "smiles": "COc1ccc2c(c1)Oc1ccccc1N2C(C)(C)C",
+   "n_atoms": 39,
+   "xtb_energy_eV": {
+    "singlet": -1555.668170294124,
+    "cation": -1544.3379886967462,
+    "triplet": -1552.4927265590215
+   },
+   "xtb_IE_eV": 11.33018159737776,
+   "xtb_ST_eV": 3.1754437351023626
+  },
+  "heldout_scaffold_009": {
+   "split": "heldout_scaffold",
+   "smiles": "COc1ccc2c(c1)Oc1ccccc1N2c1ccccc1",
+   "n_atoms": 37,
+   "xtb_energy_eV": {
+    "singlet": -1616.4211515993625,
+    "cation": -1605.1835552914888,
+    "triplet": -1613.5083745705324
+   },
+   "xtb_IE_eV": 11.237596307873673,
+   "xtb_ST_eV": 2.912777028830078
+  },
+  "heldout_scaffold_010": {
+   "split": "heldout_scaffold",
+   "smiles": "COc1ccc2c(c1)Oc1ccccc1N2c1ccccn1",
+   "n_atoms": 36,
+   "xtb_energy_eV": {
+    "singlet": -1623.862859487307,
+    "cation": -1612.5769196225897,
+    "triplet": -1621.1061719705513
+   },
+   "xtb_IE_eV": 11.28593986471742,
+   "xtb_ST_eV": 2.7566875167558464
+  },
+  "heldout_scaffold_011": {
+   "split": "heldout_scaffold",
+   "smiles": "Cc1ccc2c(c1)Oc1ccccc1N2c1ccccc1",
+   "n_atoms": 36,
+   "xtb_energy_eV": {
+    "singlet": -1505.9155392682308,
+    "cation": -1494.6227183837914,
+    "triplet": -1502.9960349146033
+   },
+   "xtb_IE_eV": 11.29282088443938,
+   "xtb_ST_eV": 2.919504353627417
+  },
+  "heldout_scaffold_012": {
+   "split": "heldout_scaffold",
+   "smiles": "Cc1ccc2c(c1)Oc1ccccc1N2c1ccccn1",
+   "n_atoms": 35,
+   "xtb_energy_eV": {
+    "singlet": -1513.3460059908232,
+    "cation": -1501.9833575191658,
+    "triplet": -1510.5303872606216
+   },
+   "xtb_IE_eV": 11.362648471657394,
+   "xtb_ST_eV": 2.8156187302015496
+  },
+  "heldout_scaffold_013": {
+   "split": "heldout_scaffold",
+   "smiles": "FC(F)(F)c1ccc2c(c1)Oc1ccccc1N2",
+   "n_atoms": 26,
+   "xtb_energy_eV": {
+    "singlet": -1445.9111416023868,
+    "cation": -1433.6089629964074,
+    "triplet": -1442.9798057136225
+   },
+   "xtb_IE_eV": 12.302178605979407,
+   "xtb_ST_eV": 2.9313358887643517
+  },
+  "heldout_scaffold_014": {
+   "split": "heldout_scaffold",
+   "smiles": "FC(F)(F)c1ccc2c(c1)Oc1ccccc1N2c1ccccc1",
+   "n_atoms": 36,
+   "xtb_energy_eV": {
+    "singlet": -1851.0435749712005,
+    "cation": -1839.0646957309957,
+    "triplet": -1848.1878945383576
+   },
+   "xtb_IE_eV": 11.978879240204833,
+   "xtb_ST_eV": 2.8556804328429735
+  },
+  "heldout_scaffold_015": {
+   "split": "heldout_scaffold",
+   "smiles": "N#Cc1ccc2c(c1)Oc1ccccc1N2",
+   "n_atoms": 24,
+   "xtb_energy_eV": {
+    "singlet": -1137.5746134732299,
+    "cation": -1125.4482772257857,
+    "triplet": -1134.8700587025323
+   },
+   "xtb_IE_eV": 12.126336247444215,
+   "xtb_ST_eV": 2.7045547706975412
+  },
+  "heldout_scaffold_016": {
+   "split": "heldout_scaffold",
+   "smiles": "N#Cc1ccc2c(c1)Oc1ccccc1N2c1ccccc1",
+   "n_atoms": 34,
+   "xtb_energy_eV": {
+    "singlet": -1542.7058208630624,
+    "cation": -1530.8730513868347,
+    "triplet": -1540.0647969645102
+   },
+   "xtb_IE_eV": 11.832769476227668,
+   "xtb_ST_eV": 2.6410238985522483
+  },
+  "heldout_scaffold_017": {
+   "split": "heldout_scaffold",
+   "smiles": "N#Cc1ccc2c(c1)Oc1ccccc1N2c1ccccn1",
+   "n_atoms": 33,
+   "xtb_energy_eV": {
+    "singlet": -1550.102945235258,
+    "cation": -1538.237863280765,
+    "triplet": -1547.518873628842
+   },
+   "xtb_IE_eV": 11.865081954493007,
+   "xtb_ST_eV": 2.584071606416046
+  },
+  "heldout_scaffold_018": {
+   "split": "heldout_scaffold",
+   "smiles": "c1ccc(-c2ccc3c(c2)Oc2ccccc2N3)cc1",
+   "n_atoms": 33,
+   "xtb_energy_eV": {
+    "singlet": -1419.623211023619,
+    "cation": -1408.157394273491,
+    "triplet": -1416.7516458363782
+   },
+   "xtb_IE_eV": 11.465816750127942,
+   "xtb_ST_eV": 2.871565187240776
+  },
+  "heldout_scaffold_019": {
+   "split": "heldout_scaffold",
+   "smiles": "c1ccc2c(c1)Nc1ccccc1O2",
+   "n_atoms": 23,
+   "xtb_energy_eV": {
+    "singlet": -1014.5267628797794,
+    "cation": -1002.7995248946964,
+    "triplet": -1011.4820083404071
+   },
+   "xtb_IE_eV": 11.72723798508298,
+   "xtb_ST_eV": 3.0447545393723203
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "mol_id": "test_012",
+ "smiles": "Fc1ccnc(-c2ccccc2)n1",
+ "split": "test",
+ "geom_id": 2,
+ "xyz_file": "test_012.xyz",
+ "method": {
+  "xc": "wb97x-d3bj",
+  "basis": "def2-svp",
+  "dispersion": true,
+  "density_fit": true,
+  "auxbasis": "def2-universal-jkfit",
+  "reference": "UKS",
+  "device": "cpu"
+ },
+ "state": "triplet",
+ "charge": 0,
+ "multiplicity": 3,
+ "energy_Eh": -594.2767842329687,
+ "energy_eV": -16171.095112786981,
+ "dispersion_Eh": -0.04715272068673302,
+ "converged": true,
+ "guess": "singlet orbitals",
+ "diis_cycles": 25,
+ "second_order_fallback": false,
+ "s2": 2.0489432241246703,
+ "s2_exact": 2.0,
+ "spin_contamination": 0.04894322412467034,
+ "n_ao": 217,
+ "n_electrons": 90,
+ "wall_s": 43.5,
+ "environment": {
+  "pyscf": "2.13.0",
+  "numpy": "2.4.6",
+  "python": "3.12.11",
+  "host": "114837a93dda",
+  "cpu": "x86_64",
+  "threads": 4,
+  "gpu": null,
+  "pyscf_dispersion": true
+ },
+ "finished": "2026-12-14T21:35:38+0000"
+}

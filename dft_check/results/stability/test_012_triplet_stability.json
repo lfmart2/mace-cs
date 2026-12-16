@@ -1,0 +1,15 @@
+{
+ "E_initial_Eh": -594.2767842329694,
+ "E_final_Eh": -594.2767842329694,
+ "lowering_meV": 0.0,
+ "stable_per_round": [
+  true
+ ],
+ "stable_at_end": true,
+ "converged": true,
+ "s2_final": 2.0489432241247556,
+ "mol_id": "test_012",
+ "state": "triplet",
+ "E_singlet_Eh": -594.4186329257567,
+ "wall_s": 186.6
+}

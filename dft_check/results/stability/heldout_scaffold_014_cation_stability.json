@@ -1,0 +1,15 @@
+{
+ "E_initial_Eh": -1160.0687197898176,
+ "E_final_Eh": -1160.0687197898176,
+ "lowering_meV": 0.0,
+ "stable_per_round": [
+  true
+ ],
+ "stable_at_end": true,
+ "converged": true,
+ "s2_final": 0.7776565857858486,
+ "mol_id": "heldout_scaffold_014",
+ "state": "cation",
+ "E_singlet_Eh": -1160.3254491788173,
+ "wall_s": 2564.8
+}

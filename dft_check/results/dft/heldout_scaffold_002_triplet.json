@@ -1,0 +1,43 @@
+{
+ "mol_id": "heldout_scaffold_002",
+ "smiles": "CC(C)(C)c1ccc2c(c1)Oc1ccccc1N2c1ccccc1",
+ "split": "heldout_scaffold",
+ "geom_id": 2,
+ "xyz_file": "heldout_scaffold_002.xyz",
+ "method": {
+  "xc": "wb97x-d3bj",
+  "basis": "def2-svp",
+  "dispersion": true,
+  "density_fit": true,
+  "auxbasis": "def2-universal-jkfit",
+  "reference": "UKS",
+  "device": "cpu"
+ },
+ "state": "triplet",
+ "charge": 0,
+ "multiplicity": 3,
+ "energy_Eh": -980.6116344904251,
+ "energy_eV": -26683.801943428563,
+ "dispersion_Eh": -0.1145960264641841,
+ "converged": true,
+ "guess": "singlet orbitals",
+ "diis_cycles": 39,
+ "second_order_fallback": false,
+ "s2": 2.026611010236806,
+ "s2_exact": 2.0,
+ "spin_contamination": 0.02661101023680601,
+ "n_ao": 441,
+ "n_electrons": 168,
+ "wall_s": 491.0,
+ "environment": {
+  "pyscf": "2.13.0",
+  "numpy": "2.4.6",
+  "python": "3.12.11",
+  "host": "114837a93dda",
+  "cpu": "x86_64",
+  "threads": 4,
+  "gpu": null,
+  "pyscf_dispersion": true
+ },
+ "finished": "2026-12-14T22:31:38+0000"
+}

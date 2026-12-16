@@ -70,7 +70,8 @@ Every claim made from this repository holds only at the following scale:
 
 The models are therefore surrogates of GFN2-xTB, and their errors are measured against
 GFN2-xTB. Nothing here should be read as a statement about accuracy relative to DFT or to
-experiment.
+experiment. A separate spot check of the labels themselves against DFT (38 molecules) is in
+section 6 and [`dft_check/`](dft_check/).
 
 ## 3. The four models
 
@@ -248,6 +249,24 @@ Stability does not separate the models, and it is not accuracy: A is stable alth
 energies are badly wrong. B's two events are triplet bond changes in one seed and were not
 analysed further.
 
+### Label quality: GFN2-xTB against DFT (spot check)
+
+An addition outside the original plan: for the 18 test and 20 held-out molecules, at their
+GFN2-xTB singlet minima, single points at ωB97X-D3(BJ)/def2-SVP (PySCF; UKS open shells,
+stability-checked) give these xTB − DFT differences (mean shift; scatter after removing it):
+
+| set | vertical IE | S–T gap |
+| --- | --- | --- |
+| test (18) | +4.36 eV; 260 meV; r 0.85 | −0.70 eV; 244 meV; r 0.55 |
+| held-out (20) | +4.79 eV; 85 meV; r 0.96 | −0.61 eV; 93 meV; r 0.81 |
+
+On the test set, the scatter of xTB around DFT is larger than the models' gap errors against
+xTB, so at this scale the reference method, not the conditioning scheme, limits accuracy
+relative to DFT. On the phenoxazine scaffold xTB tracks DFT more closely, so the models'
+larger held-out errors reflect transfer to a new scaffold rather than worse labels. The
+models are still trained and evaluated against GFN2-xTB only. Details:
+[`dft_check/FINDINGS.md`](dft_check/FINDINGS.md).
+
 ### Interpretation
 
 State conditioning is necessary; *where* it enters matters less than expected at this scale.
@@ -267,6 +286,7 @@ mace-cs/
 ├── models/         state handling and offset, FiLM model C, model factory, data, training loop
 ├── scripts/        command-line entry points: dataset build and checks, training, timing, run queue
 ├── tests/          unit tests for the pipeline, the models and the evaluation (70 tests)
+├── dft_check/      spot check of the GFN2-xTB labels against DFT (PySCF scripts, results)
 ├── data/           molecules.json and manifest.json (splits and hashes); labelled structures are
 │                   regenerated, not committed
 ├── docs/           code guide, walkthrough notebook, decisions log, setup log, notes on MACE's
@@ -394,6 +414,10 @@ All 70 tests pass inside `mace-cs:test` with networking disabled
 - **Labels are GFN2-xTB.** The models learn a semi-empirical method; their errors are errors
   relative to GFN2-xTB, not to DFT or experiment.
 - **Triplet labels** come from GFN2-xTB without spin polarisation (the tblite default).
+- **Label error relative to DFT** (spot check, 38 molecules, ωB97X-D3(BJ)/def2-SVP, minima
+  only): xTB places the triplet 0.4–1.1 eV too low depending on the core family, and its
+  ionisation energies are 4.0–4.8 eV too high; a single constant correction cannot remove
+  either.
 - **Raw GFN2-xTB ΔSCF ionisation energies are about 4.8 eV too high**; the empirical shift
   applied by the `xtb` program is not used. This does not affect the comparison between
   models, which all see the same labels, but no ionisation energy here is compared with
