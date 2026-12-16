@@ -1,0 +1,583 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,tabularx,multirow,array}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\emergencystretch=2em
+\usepackage[hidelinks,colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+\sisetup{group-separator={,},group-minimum-digits=4}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small MACE charge--spin conditioning: ablation study}
+\rhead{\small Version 1.0, 16 December 2026}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\pending}[1]{\textcolor{BrickRed}{\textbf{[Pending:} #1\textbf{]}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Per-layer charge and spin conditioning of MACE}\\[4pt]
+{\large An ablation study on OLED-like organic fragments in three electronic states}\\[10pt]
+{\large Luis Fernando Mart\'inez G\'omez}\\[2pt]
+{\small Public repository: \url{https://github.com/lfmart2/mace-cs}}\\[2pt]
+{\small Version 1.0, 16 December 2026}
+\end{center}
+
+
+\begin{abstract}
+\noindent
+A machine-learned interatomic potential (MLIP) that receives only atomic positions cannot distinguish a molecule's neutral singlet ground state from its radical cation or its lowest triplet, even though these states have different potential-energy surfaces. MACE (mace-torch $\geq$ 0.3.14) already provides a built-in charge and spin embedding, added once to the input features. This study implements a different design, a feature-wise linear modulation (FiLM) of the node features at \emph{every} interaction layer (model~C), and compares it by ablation with unmodified MACE (A), a per-node one-hot state input (B) and MACE's built-in embedding, under one training procedure, one fixed energy offset, identical data splits and three random seeds. The models are small (64 channels, $L=1$, about \num{250000}--\num{300000} parameters), trained on a laptop CPU on 11{,}400 GFN2-xTB energies and forces of 200 OLED-like fragments, each geometry labelled as a neutral singlet, a radical cation and a triplet. Conditioning on the state is essential: the state-blind model misses vertical ionisation energies by 12.5~eV and singlet--triplet gaps by 2.8~eV, whereas all state-aware models reach 0.1--0.2~eV on test molecules. \textbf{The per-layer FiLM model is no better than MACE's built-in embedding} on any metric (test vertical-IE error $204\pm21$ vs.\ $201\pm13$~meV). The simple one-hot model B has the lowest gap errors (test IE $166\pm13$~meV, singlet--triplet $93\pm8$~meV), a difference of about three standard errors that is suggestive rather than conclusive with three seeds, and it costs 1.6 times the training time. Doubling the training budget to 80 epochs (one seed) improves Built-in and C equally and leaves this conclusion unchanged. All state-aware models degrade by a factor of 3--5 on a held-out phenoxazine scaffold. In 10~ps NVE stability tests (seed~0, 60 trajectories per model), plain MACE, Built-in and C are stable in every trajectory and B in 58 of 60, with negligible energy drift for all; stability does not separate the models. A DFT spot check of the reference labels ($\omega$B97X-D3(BJ)/def2-SVP, 38 molecules) shows that on the test families GFN2-xTB itself scatters by about 250~meV around DFT after a constant shift, more than the models' errors against xTB; label quality, not architecture, therefore bounds accuracy there. The models are trained on and evaluated against GFN2-xTB, not DFT or experiment.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%==========================================================
+\section{Purpose and motivation}
+\label{sec:purpose}
+
+\subsection{The problem: one geometry, several energies}
+An MLIP approximates the Born--Oppenheimer energy $E(\mathbf{R})$ of a set of nuclear positions $\mathbf{R}$ and obtains forces as its negative gradient. This presumes that $\mathbf{R}$ determines the energy. For a closed-shell molecule in its ground state that is true; for molecules whose charge and spin can change, it is not. The same nuclear geometry has one energy as a neutral singlet $S_0$, another as a radical cation $D_0^{+}$, and another as the lowest triplet $T_1$:
+\begin{equation}
+E = E(\mathbf{R}, Q, M), \qquad Q = \text{total charge}, \quad M = 2S+1 = \text{spin multiplicity}.
+\end{equation}
+A model that receives only $\mathbf{R}$ must predict a single number where there are three, and can at best learn a compromise surface. The gap between surfaces, which is the quantity of chemical interest, is then lost entirely.
+
+\subsection{Why these three states matter for OLED materials}
+In an organic light-emitting diode, the three states studied here are the working states of the device:
+\begin{itemize}
+\item \textbf{Radical cations} carry the current in hole-transport and host layers. Carbazole-, dibenzofuran- and triarylamine-based hosts and transport materials spend much of their operating life oxidised, and the vertical ionisation energy (IE) sets hole-injection barriers.
+\item \textbf{Triplets} are formed in a 3:1 ratio over singlets by charge recombination. Phosphorescent emitters harvest them through heavy-atom spin--orbit coupling~\cite{baldo1998}, and thermally activated delayed fluorescence (TADF) emitters through a small singlet--triplet gap~\cite{uoyama2012}. Host materials must have a triplet energy above that of the emitter.
+\item \textbf{Degradation} of OLED materials often proceeds from charged or excited states (bond cleavage in radical cations or triplets), so reactive simulations of device lifetime need surfaces for more than the ground state.
+\end{itemize}
+A practical MLIP for OLED chemistry therefore has to be a \emph{multistate} potential: one model that is told the charge and spin and returns the corresponding surface.
+
+\subsection{The question and the contribution}
+The question addressed here is narrow: \emph{where and how should total charge and spin multiplicity enter an equivariant MLIP such as MACE?} It is answered by ablation, with four models that differ only in how the state enters (Section~\ref{sec:conditioning}).
+
+\textbf{What is not new.} MACE (mace-torch 0.3.14 and later) already contains a charge and spin embedding, \texttt{GenericJointEmbedding}, which adds a learned invariant state vector to the scalar node features once, before the first interaction block. It is MACE's work and serves here as a baseline, labelled \emph{Built-in}. The location of this embedding in the source code was verified before the study began (Section~\ref{sec:verification}).
+
+\textbf{What is new (the author's contribution).} (i) Model~C, a modification of MACE that conditions every interaction layer on the state through an equivariance-preserving FiLM scale and shift; (ii) a controlled, head-to-head comparison of C against plain MACE, a per-node state input and the built-in embedding, under one training loop, one fixed energy offset and identical data; (iii) a provenance-tracked GFN2-xTB dataset in which every geometry is labelled in all three states.
+
+A null result, for instance ``C is no better than Built-in'', is a valid outcome of this design and is reported as such.
+
+%==========================================================
+\section{Scope and scale}
+\label{sec:scope}
+
+Every statement in this report holds only at the scale summarised in Table~\ref{tab:scope}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Scope of the study. These limits accompany every claim.}
+\label{tab:scope}
+\begin{tabularx}{\textwidth}{lY}
+\toprule
+Reference method & GFN2-xTB energies and forces (tblite 0.8.0). Semi-empirical tight binding, \textbf{not DFT}. \\
+Molecules & 200 OLED-like organic fragments (up to 25 heavy atoms; elements H, C, N, O, F, S) \\
+States & neutral singlet $(Q,M)=(0,1)$, radical cation $(+1,2)$, neutral triplet $(0,3)$ \\
+Structures & 11{,}400 labels: 3{,}800 geometries, each labelled in all three states \\
+Models & four small MACE variants: 64 channels, 2 interaction layers, $L=1$, float32 \\
+Seeds & 3 per model (12 training runs, 40 epochs each) \\
+Hardware & one laptop: Intel Core i5-1235U, 7.6~GiB RAM visible to WSL2 Ubuntu, CPU only \\
+Dynamics & short (10~ps) NVE stability tests of the trained models, not production MD \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Out of scope.} Training on DFT labels (a DFT spot check of the reference labels is included, Section~\ref{sec:dft}), comparison with experiment, excited states other than $T_1$, spin--orbit coupling and organometallic emitters, foundation-model fine-tuning, and production molecular dynamics. These are natural extensions (Section~\ref{sec:future}) but are not claimed.
+
+%==========================================================
+\section{Theory}
+\label{sec:theory}
+
+\subsection{Machine-learned interatomic potentials}
+Most MLIPs decompose the total energy into atomic contributions that depend on the local environment within a cutoff $r_{\text{cut}}$~\cite{behler2007,unke2021}:
+\begin{equation}
+E(\mathbf{R}) = \sum_{i=1}^{N} E_i\bigl(\{\mathbf{r}_{ij}\}_{j:\,r_{ij}<r_{\text{cut}}}\bigr),
+\qquad
+\mathbf{F}_i = -\frac{\partial E}{\partial \mathbf{r}_i}.
+\label{eq:locality}
+\end{equation}
+Taking forces as the exact gradient makes them conservative, so that energy is conserved in microcanonical molecular dynamics up to integration error. The energy must be invariant, and the forces equivariant, under rotations, translations, reflections and permutations of identical atoms.
+
+\subsection{Equivariant features}
+Equivariant networks carry features that transform under a rotation $g\in SO(3)$ like spherical tensors. A feature $h_{c\ell m}$ with channel $c$, degree $\ell$ and order $m=-\ell,\dots,\ell$ transforms as
+\begin{equation}
+h_{c\ell m} \;\xrightarrow{\;g\;}\; \sum_{m'} D^{\ell}_{mm'}(g)\, h_{c\ell m'},
+\label{eq:wigner}
+\end{equation}
+where $D^{\ell}(g)$ is the Wigner matrix of degree $\ell$. Scalars ($\ell=0$) are invariant; $\ell=1$ features rotate like vectors. Features are combined through Clebsch--Gordan tensor products, which preserve this transformation law~\cite{e3nn}. A consequence used below: any operation that multiplies all $2\ell+1$ components of one $(c,\ell)$ block by the \emph{same} invariant number commutes with $D^{\ell}(g)$ and is therefore equivariant.
+
+\subsection{MACE}
+MACE~\cite{batatia2022mace,batatia2022design} builds many-body equivariant messages efficiently from the atomic cluster expansion~\cite{drautz2019}. In layer $t$, atom $i$ first forms a one-particle basis by summing over its neighbours $j$:
+\begin{equation}
+A^{(t)}_{i,k\ell_3 m_3} = \sum_{\ell_1 m_1,\ell_2 m_2} C^{\ell_3 m_3}_{\ell_1 m_1,\ell_2 m_2}
+\sum_{j\in\mathcal{N}(i)} R^{(t)}_{k\ell_1\ell_2\ell_3}(r_{ij})\, Y^{m_1}_{\ell_1}(\hat{\mathbf{r}}_{ij})
+\sum_{\tilde k} W^{(t)}_{k\tilde k\ell_2}\, h^{(t)}_{j,\tilde k\ell_2 m_2},
+\label{eq:A}
+\end{equation}
+with a learnable radial function $R$ (a multilayer perceptron of Bessel functions of $r_{ij}$), spherical harmonics $Y$ and Clebsch--Gordan coefficients $C$. Higher body orders are obtained by taking products of $A$ up to correlation order $\nu$ and symmetrising them:
+\begin{equation}
+B^{(t)}_{i,\eta_\nu kLM} = \sum_{\bm{\ell}\bm{m}} \mathcal{C}^{LM}_{\eta_\nu,\bm{\ell}\bm{m}}
+\prod_{\xi=1}^{\nu} \sum_{\tilde k} w^{(t)}_{k\tilde k\ell_\xi} A^{(t)}_{i,\tilde k\ell_\xi m_\xi}.
+\label{eq:B}
+\end{equation}
+The message and the feature update are linear in $B$ and in the previous features, with weights that depend on the chemical element $z_i$ of the receiving atom:
+\begin{align}
+m^{(t)}_{i,kLM} &= \sum_{\nu}\sum_{\eta_\nu} W^{(t)}_{z_i\eta_\nu kL}\, B^{(t)}_{i,\eta_\nu kLM},
+\label{eq:message}\\
+h^{(t+1)}_{i,kLM} &= \sum_{\tilde k} W^{(t)}_{kL,\tilde k}\, m^{(t)}_{i,\tilde kLM} + \sum_{\tilde k} W^{(t)}_{z_i kL,\tilde k}\, h^{(t)}_{i,\tilde kLM}.
+\label{eq:update}
+\end{align}
+In mace-torch the element dependence is implemented by contracting the weights with the element one-hot vector \texttt{node\_attrs}, which matters for model~B. The site energy is read out from the invariant features of every layer, $E_i = E_0(z_i) + \sum_t \mathcal{R}^{(t)}(h^{(t)}_{i,\cdot 00})$, linearly for the first layer and with a small MLP for the last. All models here use two layers ($T=2$), correlation order $\nu=3$, $r_{\text{cut}}=5$~\AA, eight Bessel functions, spherical harmonics up to $\ell=3$ and hidden features $64\times0e+64\times1o$. As in standard MACE, the second (last) layer outputs scalars only ($64\times0e$), because only invariant features are read out.
+
+\subsection{Conditioning strategies compared}
+\label{sec:conditioning}
+Let $s=(Q,M)$ denote the electronic state of the whole molecule and $\mathbf{e}(s)=\operatorname{onehot}(Q+1)\oplus\operatorname{onehot}(M)\in\{0,1\}^7$ its encoding. The four models differ only in how $s$ enters (Figure~\ref{fig:ladder}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=gray!70,rounded corners=2pt,minimum width=1.55cm,minimum height=0.62cm,font=\scriptsize,fill=gray!5},
+  st/.style={draw=none,rounded corners=2pt,font=\scriptsize\bfseries,inner sep=2pt},
+  ar/.style={-{Stealth[length=1.6mm]},gray!70},
+  sa/.style={-{Stealth[length=1.6mm]},thick}]
+\foreach \col/\name/\x in {A/A: plain MACE/0, Bi/Built-in/3.7, B/B: one-hot/7.4, C/C: FiLM/11.1}{
+  \node[font=\small\bfseries] at (\x,2.75) {\name};
+  \node[box] (\col0) at (\x,2.05) {embedding};
+  \node[box] (\col1) at (\x,1.05) {layer 1};
+  \node[box] (\col2) at (\x,0.05) {layer 2};
+  \node[box] (\col3) at (\x,-0.95) {readout $\to E$};
+  \draw[ar] (\col0)--(\col1); \draw[ar] (\col1)--(\col2); \draw[ar] (\col2)--(\col3);
+}
+\node[font=\scriptsize,gray] at (1.25,1.05) {no state};
+\node[st,text=RoyalBlue] (sb) at (5.15,2.05) {$+\,\phi(s)$};
+\draw[sa,RoyalBlue] (sb)--(Bi0);
+\node[st,text=BurntOrange] (s1) at (8.95,1.05) {$W_{z,s}$};
+\node[st,text=BurntOrange] (s2) at (8.95,0.05) {$W_{z,s}$};
+\draw[sa,BurntOrange] (s1)--(B1); \draw[sa,BurntOrange] (s2)--(B2);
+\node[st,text=PineGreen] (f1) at (12.75,1.05) {$\gamma_1(s),\beta_1(s)$};
+\node[st,text=PineGreen] (f2) at (12.75,0.05) {$\gamma_2(s),\beta_2(s)$};
+\draw[sa,PineGreen] (f1)--(C1); \draw[sa,PineGreen] (f2)--(C2);
+\end{tikzpicture}
+\caption{The ablation ladder. A: no state. Built-in: an additive state vector on the scalar features, once, before message passing. B: the state one-hot is appended to the element attributes and therefore reaches the element-dependent weights of every layer. C: every layer's output is scaled and shifted by functions of the state (FiLM).}
+\label{fig:ladder}
+\end{figure}
+
+\paragraph{A: unmodified MACE.} The state is not an input. This is the lower bound.
+
+\paragraph{Built-in: MACE's \texttt{GenericJointEmbedding}.} Charge and multiplicity are embedded categorically ($16$ dimensions each), concatenated, mapped to the number of scalar channels and added to the initial scalar features of every atom:
+\begin{equation}
+h^{(0)}_{i,k00} \;=\; \bigl[W_{\text{emb}}\,\operatorname{onehot}(z_i)\bigr]_k \;+\; \bigl[\operatorname{SiLU}\!\bigl(W_{\text{joint}}\,(\mathbf{u}_Q \oplus \mathbf{u}_M)\bigr)\bigr]_k .
+\end{equation}
+Nothing re-injects the state in later layers; its influence must propagate through message passing.
+
+\paragraph{B: per-node one-hot.} The state encoding is concatenated with the element one-hot, $\texttt{node\_attrs}_i = \operatorname{onehot}(z_i)\oplus\mathbf{e}(s)$. Because the element-dependent weights in Eqs.~\eqref{eq:message}--\eqref{eq:update} are linear in \texttt{node\_attrs}, every such weight becomes $W_{z_i}+W_{s}$: an additive, state-dependent change of the weights in every layer. B is therefore a per-layer conditioning, and a stronger baseline than the built-in embedding. It also enlarges every element-dependent weight tensor, which makes B the largest model (Table~\ref{tab:cost}).
+
+\paragraph{C: per-layer FiLM (this work).} After the product block of each layer $t$, the node features are modulated by state-dependent scales and shifts~\cite{perez2018film}:
+\begin{equation}
+\boxed{\;h^{(t)}_{i,c\ell m} \;\longrightarrow\; \gamma^{(t)}_{c\ell}(s)\; h^{(t)}_{i,c\ell m} \;+\; \delta_{\ell 0}\,\beta^{(t)}_{c}(s)\;}
+\label{eq:film}
+\end{equation}
+\begin{equation}
+\bigl[\gamma^{(t)}-1,\;\beta^{(t)}\bigr] = W^{(t)}_2\,\operatorname{SiLU}\!\bigl(W^{(t)}_1\,\mathbf{e}(s) + \mathbf{b}^{(t)}_1\bigr) + \mathbf{b}^{(t)}_2,
+\qquad W_1^{(t)}\in\mathbb{R}^{16\times7}.
+\end{equation}
+Three properties follow from this form, and each is tested (Section~\ref{sec:verification}):
+\begin{enumerate}
+\item \textbf{Equivariance.} $\gamma^{(t)}_{c\ell}$ is invariant and shared by all $2\ell+1$ components of channel $(c,\ell)$, so it commutes with $D^{\ell}(g)$ in Eq.~\eqref{eq:wigner}: $\gamma\,D^{\ell}h = D^{\ell}(\gamma h)$. The shift $\beta$ is applied only to scalars, because a constant vector added to an $\ell=1$ feature would not rotate with the molecule.
+\item \textbf{Identity at initialisation.} $W_2^{(t)}$ and $\mathbf{b}_2^{(t)}$ start at zero, so $\gamma=1$, $\beta=0$ and C is exactly plain MACE at step zero. Any state dependence must be learned.
+\item \textbf{Conservative forces.} $\gamma$ and $\beta$ depend on $s$ only, not on positions, so $\mathbf{F}_i=-\partial E/\partial\mathbf{r}_i$ remains an exact gradient.
+\end{enumerate}
+Compared with the built-in embedding, C acts at every layer rather than once, modulates vector ($\ell=1$) channels as well as scalars in the first layer (the second layer carries scalars only, so there FiLM acts on $64\times0e$; the FiLM networks have 3{,}392 and 2{,}304 parameters respectively), and multiplies as well as adds. Compared with B, it acts on features rather than on weights, and it does not distinguish elements: every atom of a molecule receives the same $\gamma(s)$ and $\beta(s)$.
+
+\subsection{A shared, fixed energy offset}
+\label{sec:offset}
+The cation of a given geometry lies about 10--14~eV above the neutral singlet in raw GFN2-xTB, and the triplet about 2--4~eV above it. If each model absorbed this constant part of the gap in a different way, differences between models would reflect bookkeeping rather than architecture. All state-aware models (Built-in, B, C) therefore share one reference energy, fitted once by linear least squares on the training set and then frozen:
+\begin{equation}
+E_{\text{ref}}(\mathbf{R},s) = \sum_{i} E_0(z_i) + \delta(s), \qquad \delta(\text{singlet})=0,
+\qquad
+E_{\text{model}} = E_{\text{ref}} + E_{\text{MACE}}(\mathbf{R},s).
+\label{eq:offset}
+\end{equation}
+The state constant $\delta$ is one number per molecule, not per atom, because vertical IEs and singlet--triplet gaps are intensive: they do not grow with molecular size. On the full training set the fit gives $\delta_{\text{cation}}=12.40$~eV and $\delta_{\text{triplet}}=2.98$~eV, with a residual mean absolute error of 1.02~eV that the networks must learn. Model~A receives per-element $E_0$ fitted on all states pooled. For consistency, the built-in model runs \emph{without} MACE's optional embedding readout, which would otherwise give it a second, learnable state offset that B and C lack.
+
+\subsection{Reference method: GFN2-xTB}
+GFN2-xTB~\cite{bannwarth2019} is a semi-empirical, self-consistent tight-binding method with multipole electrostatics and D4 dispersion, about three orders of magnitude cheaper than hybrid DFT. It was chosen because it can label 11{,}400 structures on a laptop in about two hours and is reliable enough for geometries and relative energies of organic molecules. Two limitations bear on this study: open-shell triplets are computed without spin polarisation (the tblite default), and raw $\Delta$SCF ionisation energies are about 4.8~eV too high, because the empirical shift that the \texttt{xtb} program applies is not used. Neither affects the architectural comparison, since every model learns the same labels, but no IE in this report is compared with experiment. How far the labels themselves are from DFT is measured in Section~\ref{sec:dft}.
+
+%==========================================================
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Computing environment}
+WSL2 Ubuntu on Windows, Miniforge, Python 3.11, PyTorch 2.15.0 (CPU), mace-torch 0.3.17, e3nn 0.4.4, ASE 3.30.0, RDKit 2026.09.3 and tblite 0.8.0. Package versions, CPU and RAM are recorded with every run (\texttt{env\_record.json}). In all code \texttt{mace} is imported before \texttt{e3nn.o3}, which avoids a known loading issue between e3nn 0.4.4 and PyTorch $\geq$ 2.6.
+
+\subsection{Dataset}
+\paragraph{Molecules.} Nine OLED-relevant cores (carbazole, dibenzofuran, dibenzothiophene, 2,4-diphenyl-1,3,5-triazine, 2-phenylpyridine, 9,9-dimethylfluorene, 2-phenylpyrimidine, 1-phenylbenzimidazole, $N$-methyldiphenylamine) were combined with ten substituents on two sites and built from SMILES with RDKit; 180 were selected at random (seed 0). Twenty phenoxazines, a common TADF donor motif absent from the training family, form a \emph{held-out scaffold} set that tests transfer to a new ring system made of familiar elements.
+
+\paragraph{Geometries.} Per molecule: two MMFF94 conformers, and for each of the three states the GFN2-xTB minimum, two normal-mode displacements at 500~K and three snapshots of a short Langevin MD at 600~K. Geometries were thus sampled from all three state surfaces. \textbf{Every geometry was labelled in all three states}, so vertical IEs and singlet--triplet gaps are exact differences at identical coordinates. The two MMFF conformers turned out to be identical for every molecule, so the 600 duplicate labels were removed: the final set has 19 geometries per molecule and 11{,}400 labels, not the 12{,}000 originally planned.
+
+\paragraph{Splits and provenance.} Splits are by molecule, so no molecule appears in two splits (Table~\ref{tab:splits}). Each label records its SMILES, generation method, the surface it was sampled on, and a hash that includes the tblite version; split files are hashed. Failed xTB calculations are moved to a quarantine file with the reason; the final run had none. Automated checks passed: minimum interatomic distance 0.93~\AA, largest force component 12.7~eV/\AA, raw IE 10.1--14.4~eV, $T_1$--$S_0$ gap at $S_0$ minima 2.0--3.8~eV.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Data splits (by molecule). Hash prefixes identify the exact split files.}
+\label{tab:splits}
+\begin{tabular}{lrrl}
+\toprule
+Split & Molecules & Labels & SHA-256 prefix \\
+\midrule
+train & 144 & 8{,}208 & \texttt{0aeac5642422} \\
+validation & 18 & 1{,}026 & \texttt{70b60c45bec5} \\
+test & 18 & 1{,}026 & \texttt{672e3e6ed4ea} \\
+held-out scaffold (phenoxazines) & 20 & 1{,}140 & \texttt{ec22326c058b} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training}
+B and C cannot be built from MACE's command-line trainer, and training two models through the CLI and two through other code would make the procedure itself a difference between models. All four were therefore trained with one custom loop that mirrors the mace-torch defaults: Adam with AMSGrad, learning rate $10^{-2}$, \texttt{ReduceLROnPlateau} (factor 0.8, patience 5 epochs), exponential moving average 0.99, gradient clipping at 10, batch size 10, 40 epochs. The loss is MACE's weighted energy and force loss,
+\begin{equation}
+\mathcal{L} = w_E\,\frac{1}{B}\sum_{b=1}^{B}\left(\frac{E_b^{\text{pred}}-E_b^{\text{ref}}}{N_b}\right)^{2}
++ w_F\,\frac{1}{3\sum_b N_b}\sum_{b,i,\alpha}\bigl(F^{\text{pred}}_{b,i\alpha}-F^{\text{ref}}_{b,i\alpha}\bigr)^{2},
+\label{eq:loss}
+\end{equation}
+with $w_E:w_F = 1:10$ for the first 30 epochs. From epoch 31 (after 75\% of the budget, MACE's default) a second stage (``Stage Two'') lowers the learning rate to $10^{-3}$ and sets $w_E:w_F=100:10$, the same 10:1 ratio as MACE's 1000:100. The final model is the stage-two epoch with the lowest validation loss. Seeds control the initial weights and the batch order only; data, splits, offset and settings are identical across seeds and models. Runs used 8 threads (the fastest setting in a thread sweep) and were executed back to back by one queue script.
+
+\subsection{Verification}
+\label{sec:verification}
+No result counted until the code that produced it passed a test or an independent check. The repository contains 70 unit tests. For every model they check rotation and translation invariance of the energy, rotation equivariance of the forces, permutation invariance, agreement of forces with central finite differences of the energy, correct handling of batches that mix states, and that state-aware models distinguish the three states. For model C they additionally check that the FiLM layer is equivariant and that C reproduces MACE's own forward pass exactly at initialisation. The built-in embedding was checked independently before the study (\texttt{check\_builtin\_embedding.py}, 5/5 checks): the module exists only when configured, the state changes the energy, invariance holds per state, forces match finite differences, and every embedding parameter receives a gradient. The evaluation script reproduces the training script's test errors to $10^{-6}$~meV/atom.
+
+\subsection{Evaluation metrics}
+For each model and seed, on the test and held-out sets and per state: energy MAE per atom and force MAE per Cartesian component. For the derived quantities, at every geometry $\mathbf{R}$ that carries all three labels,
+\begin{equation}
+\mathrm{IE}(\mathbf{R}) = E(\mathbf{R},+1,2) - E(\mathbf{R},0,1), \qquad
+\Delta E_{\text{ST}}(\mathbf{R}) = E(\mathbf{R},0,3) - E(\mathbf{R},0,1),
+\end{equation}
+and the error is $|\mathrm{IE}_{\text{model}}-\mathrm{IE}_{\text{xTB}}|$ averaged over geometries (342 test, 380 held-out). These gap errors are the most demanding metric, because a per-state energy error of a few meV/atom accumulates to tens or hundreds of meV per molecule. Results are given as mean $\pm$ sample standard deviation over three seeds. Differences between two models are judged with Welch's $t$ statistic, $t = (\bar x_1-\bar x_2)/\sqrt{s_1^2/3+s_2^2/3}$; with $n=3$ per model, $|t|\approx3$ is suggestive, not conclusive.
+
+\subsection{DFT spot check of the reference labels}
+\label{sec:dftmethods}
+To measure the quality of the GFN2-xTB labels themselves, single points were computed at the GFN2-xTB singlet minimum of every test molecule (18) and every held-out-scaffold molecule (20), with no hand-picking: $\omega$B97X-D3(BJ)~\cite{najibi2018}/def2-SVP~\cite{weigend2005} with density fitting in PySCF 2.13~\cite{pyscf2020}, restricted Kohn--Sham for the singlet and unrestricted for the cation and triplet ($\Delta$SCF). Open-shell calculations started from the singlet orbitals; SCFs that did not converge within 50 DIIS cycles continued with a second-order (Newton) solver (four triplets). Every open-shell solution was then subjected to a wavefunction stability analysis and, where unstable, re-optimised along the instability until stable. Vertical IEs and S--T gaps were compared with xTB at the same geometry through the mean signed shift, the MAE after removing that shift, and Pearson and Spearman correlations. The dispersion correction depends only on the geometry and cancels in both vertical gaps. Calculations were run in PySCF on 4 CPU cores (4.4~h of SCF time, plus about 20~h for the stability analysis).
+
+\subsection{MD stability protocol}
+\label{sec:nveproto}
+For seed 0 of each model: start at each state's xTB minimum, draw Maxwell--Boltzmann velocities at 600~K (seeded) and remove centre-of-mass translation and rotation; integrate with velocity Verlet at 1~fs for 10~ps in float64. Because the trajectory starts at a minimum, kinetic energy is shared with the potential and the mean temperature is about 300~K. The reported mean temperature uses $3N$ degrees of freedom although the $6$ of overall translation and rotation are removed, so it reads low by a factor $(3N-6)/3N$, about 4--7\% for molecules of 30--50 atoms; the bias is the same for every model. A trajectory stops at the first unphysical event: a change in the bond graph (bonds defined at $1.25\times$ the sum of covalent radii), any contact below 0.6~\AA, a total-energy change above 1~eV, or a non-finite value. Reported per trajectory: time to event (or 10~ps), energy drift (slope of total energy, meV/atom/ps), and mean temperature. The planned set is 20 molecules per state (10 test, 10 held-out); a first pass uses 5 + 5 for all four models so that every model receives the same molecules even if the run is interrupted (Section~\ref{sec:deviations}).
+
+%==========================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Cost}
+\begin{table}[htbp]
+\centering\small
+\caption{Model size and cost (mean $\pm$ std over 3 seeds; training time excludes per-epoch validation).}
+\label{tab:cost}
+\begin{tabular}{lrrr}
+\toprule
+Model & Parameters & Training time (h) & Peak memory (MB) \\
+\midrule
+A (no state) & 251{,}088 & $9.8\pm0.6$ & $3705\pm29$ \\
+Built-in (MACE) & 253{,}248 & $9.7\pm0.5$ & $3722\pm21$ \\
+B (one-hot) & 297{,}744 & $15.3\pm1.0$ & $3622\pm31$ \\
+C (FiLM, this work) & 256{,}784 & $9.6\pm0.3$ & $3711\pm29$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+FiLM adds 5{,}696 parameters to plain MACE (2.3\%) and no measurable training time. B is 16\% larger than C and 1.6 times slower, because its three extra node attributes enlarge every element-dependent weight. Any advantage of B must be read with that in mind. The whole queue of twelve runs took six days of continuous computing (1--7 December).
+
+\subsection{Training curves}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig/learning.pdf}
+\caption{Validation errors (all states pooled) per epoch: mean over three seeds, shaded band from minimum to maximum. The vertical line marks the start of Stage Two (epoch 31). Energy on a logarithmic scale.}
+\label{fig:learning}
+\end{figure}
+Figure~\ref{fig:learning} shows the validation curves of all twelve runs. Four observations bear on the comparison. (i) The three state-aware models follow almost the same curve throughout, in both stages; nothing in training separates C from Built-in. (ii) In the first stage the validation energy error falls slowly to 12--13~meV/atom, and the plateau scheduler never reduced the learning rate of a state-aware model (it remained $10^{-2}$ until epoch 30). (iii) Stage Two halves the energy error within one epoch and brings it to $3.4\pm0.2$ (Built-in), $3.24\pm0.06$ (B) and $3.42\pm0.18$~meV/atom (C) at epoch 40. It is still falling by about 0.1~meV/atom per epoch, so \textbf{the models are not converged}: a longer budget lowers the test errors, as the 80-epoch check in Section~\ref{sec:conv} confirms. The budget was the same for every model, and that check finds the comparison unchanged at twice the budget. (iv) Force errors level off near 49--52~meV/\AA{} and rise by 1--2~meV/\AA{} when Stage Two shifts the weight to energies. Model A's energy error stays at about 173~meV/atom from the first epoch: without the state there is nothing more to learn.
+
+\subsection{Per-state energies and forces}
+\begin{table}[htbp]
+\centering\small
+\caption{Energy MAE (meV/atom) and force MAE (meV/\AA) per state, mean $\pm$ std over 3 seeds.}
+\label{tab:ef}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+& & \multicolumn{3}{c}{Energy (meV/atom)} & \multicolumn{3}{c}{Force (meV/\AA)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Set & Model & singlet & cation & triplet & singlet & cation & triplet \\
+\midrule
+\multirow{4}{*}{test}
+& A & $176.2\pm3.8$ & $299.4\pm3.8$ & $70.9\pm3.8$ & $176.2\pm1.9$ & $137.9\pm0.2$ & $234.1\pm0.4$ \\
+& Built-in & $2.14\pm0.22$ & $6.38\pm0.52$ & $4.20\pm0.21$ & $29.7\pm0.4$ & $51.6\pm0.9$ & $75.3\pm0.5$ \\
+& B & $2.57\pm0.22$ & $5.79\pm0.25$ & $4.07\pm0.25$ & $28.2\pm0.5$ & $51.6\pm1.2$ & $73.4\pm2.7$ \\
+& C & $2.15\pm0.28$ & $6.41\pm0.58$ & $4.24\pm0.29$ & $28.2\pm0.8$ & $53.0\pm0.5$ & $74.8\pm2.1$ \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{held-out\\scaffold}}
+& A & $175.5\pm7.1$ & $173.4\pm7.1$ & $99.0\pm7.1$ & $236.9\pm8.1$ & $117.8\pm4.1$ & $208.4\pm2.0$ \\
+& Built-in & $13.29\pm2.83$ & $10.07\pm1.53$ & $5.50\pm0.70$ & $177.2\pm4.6$ & $110.2\pm11.4$ & $208.3\pm5.1$ \\
+& B & $12.29\pm0.81$ & $8.28\pm0.51$ & $4.81\pm0.56$ & $166.9\pm20.4$ & $102.2\pm10.7$ & $214.6\pm18.5$ \\
+& C & $13.03\pm1.93$ & $8.40\pm2.24$ & $5.10\pm0.60$ & $172.2\pm4.0$ & $106.9\pm7.6$ & $217.1\pm11.5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig/energies.pdf}
+\caption{Per-state energy MAE of the three state-aware models (mean $\pm$ std over 3 seeds). Values are in Table~\ref{tab:ef}; model A (71--299 meV/atom) is off scale.}
+\label{fig:energies}
+\end{figure}
+
+The state-blind model A has energy errors 30--70 times and force errors 3--6 times larger than the state-aware models: given one geometry and three labels, it learns a compromise surface. Among Built-in, B and C the per-state errors overlap within one to two standard deviations (Figure~\ref{fig:energies}). On the held-out scaffold, energy errors per atom rise by a factor of 1.3--6 and force errors by a factor of 2--6 for all three models alike. The held-out singlet is the hardest case for every state-aware model.
+
+\subsection{Vertical ionisation energies and singlet--triplet gaps}
+\begin{table}[htbp]
+\centering\small
+\caption{Same-geometry gap errors against GFN2-xTB (MAE, meV; mean $\pm$ std over 3 seeds). Raw GFN2 IEs are about 12~eV and S--T gaps about 2.7~eV.}
+\label{tab:gaps}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Test (342 geometries)} & \multicolumn{2}{c}{Held-out scaffold (380)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & vertical IE & S--T gap & vertical IE & S--T gap \\
+\midrule
+A (no state) & 12{,}467 & 2{,}768 & 11{,}486 & 2{,}529 \\
+Built-in (MACE) & $201\pm13$ & $109\pm3$ & $776\pm44$ & $580\pm60$ \\
+B (one-hot) & $\mathbf{166\pm13}$ & $\mathbf{93\pm8}$ & $\mathbf{677\pm43}$ & $\mathbf{463\pm36}$ \\
+C (FiLM, this work) & $204\pm21$ & $112\pm5$ & $707\pm29$ & $548\pm86$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig/gaps.pdf}
+\caption{Gap errors of the state-aware models (Table~\ref{tab:gaps}). Error bars: sample standard deviation over three seeds.}
+\label{fig:gaps}
+\end{figure}
+
+Model A predicts the same energy in every state, so its gap error equals the full gap. The state-aware models reproduce the test IEs to about 1.5\% and the S--T gaps to about 4\% of their magnitude. On the held-out scaffold the gap errors are 3--5 times larger for all three.
+
+\textbf{Statistical reading.} C versus Built-in: $t = 0.2$ (test IE) and $t = 0.9$ (test S--T); the two are indistinguishable. B versus Built-in: $t = 3.3$ (test IE), $3.2$ (test S--T), $2.8$ (held-out IE) and $2.9$ (held-out S--T), with two to four Welch degrees of freedom, i.e.\ nominal two-sided $p$ between about 0.03 and 0.07, without correction for multiple comparisons. B ranks first in all four gap columns, which is consistent with a real but modest effect; three seeds cannot establish it firmly.
+
+\subsection{Accuracy versus cost}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{fig/cost.pdf}
+\caption{Test vertical-IE error against training time per run (mean $\pm$ std over 3 seeds). B buys its lower gap error with 1.6 times the training time and 16\% more parameters.}
+\label{fig:cost}
+\end{figure}
+
+\subsection{Pilot run and the effect of Stage Two}
+A timed pilot of model C (seed 0, 40 epochs, without Stage Two) preceded the ablation. Its learning rate never decayed, validation error was still falling at epoch 40, and its energies were too coarse to resolve gaps: test IE error 375~meV and S--T 205~meV. Adding Stage Two at no extra cost lowered C's seed-0 test energy errors three- to five-fold (singlet / cation / triplet 11.2 / 20.9 / 15.4 $\to$ 2.45 / 6.87 / 4.39~meV/atom) and its gap errors to 227 and 116~meV, while forces were unchanged (26--71 vs.\ 28--73~meV/\AA). The pilot is kept for the record and excluded from all comparisons.
+
+\subsection{MD stability}
+\label{sec:nve}
+Table~\ref{tab:nve} summarises the 240 trajectories: seed~0 of each model, 20 molecules (10 test, 10 held-out) $\times$ 3 states, 10~ps each, run at the full planned protocol.
+
+\begin{table}[htbp]
+\centering\small
+\caption{NVE stability tests (seed 0; 10 ps, 1 fs, 600 K initial velocities, float64). Drift is the median over stable trajectories of the slope of the total energy.}
+\label{tab:nve}
+\begin{tabular}{lcccc}
+\toprule
+& Stable trajectories & \multicolumn{3}{c}{Median drift (meV/atom/ps)} \\
+\cmidrule(lr){3-5}
+Model & (of 60) & singlet & cation & triplet \\
+\midrule
+A (no state) & 60 & 0.0028 & 0.0016 & 0.0043 \\
+Built-in (MACE) & 60 & 0.0029 & 0.0018 & 0.0032 \\
+B (one-hot) & 58 & 0.0031 & 0.0016 & 0.0026 \\
+C (FiLM, this work) & 60 & 0.0032 & 0.0020 & 0.0031 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every model is stable in at least 58 of 60 trajectories, and the median drift is below 0.005~meV/atom/ps, i.e.\ below 0.05~meV/atom over 10~ps, five orders of magnitude below the 1~eV event threshold. Model B had two events, both on the triplet surface and both bond-graph changes; one occurred in held-out molecule 010 after 0.12~ps. Whether these bond changes are physical (a weak bond in the xTB triplet) or an artefact of the model was not checked, and with one seed and two events they are not evidence that B is less stable than the others.
+
+Two readings follow. First, \textbf{this stability test does not separate the models}. Second, \textbf{stability is not accuracy}: model A, whose energies are wrong by 70--300~meV/atom, is stable in all 60 trajectories. A short NVE test checks that the learned surface is smooth and its forces are conservative; it does not check that the surface is the right one.
+
+\subsection{Convergence check (80 epochs)}
+\label{sec:conv}
+Because validation errors were still falling at epoch 40 (Figure~\ref{fig:learning}), Built-in and C (seed~0) were retrained for 80 epochs, with Stage Two over epochs 61--80 and every other setting unchanged. Epochs 1--30 reproduce the 40-epoch runs to within 0.003~meV/atom, so the two schedules differ only afterwards. Each run took about 18.5~h.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Convergence check, seed 0: 40-epoch runs (main ablation) against 80-epoch runs. Gap MAEs against GFN2-xTB in meV; energies in meV/atom (S / C / T = singlet / cation / triplet). One seed per model.}
+\label{tab:conv}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Built-in} & \multicolumn{2}{c}{C (FiLM)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Metric & 40 ep & 80 ep & 40 ep & 80 ep \\
+\midrule
+Test vertical IE & 188 & 149 & 227 & 189 \\
+Test S--T gap & 111 & 86 & 116 & 95 \\
+Test energy, S / C / T & 1.90 / 5.79 / 4.08 & 1.65 / 4.52 / 3.21 & 2.45 / 6.87 / 4.39 & 2.19 / 5.62 / 3.42 \\
+Held-out vertical IE & 798 & 722 & 683 & 688 \\
+Held-out S--T gap & 572 & 591 & 624 & 606 \\
+Validation force (meV/\AA) & 49.0 & 44.3 & 49.3 & 44.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three results follow (Table~\ref{tab:conv}). (i) Doubling the budget improves both models by about the same amount: test gap errors fall by 17--23\%, test energies by 13--22\% and validation forces by about 10\%. (ii) The seed-0 difference between Built-in and C is unchanged (test IE 39 $\to$ 40~meV, S--T 5 $\to$ 9~meV). At 40 epochs a seed-0 difference of the same size coexisted with three-seed means only 3~meV apart, so differences of this size are within seed noise: \textbf{the null result for C also holds at 80 epochs}, for one seed. (iii) Held-out gap errors do not improve (IE 798 $\to$ 722 and 683 $\to$ 688~meV; S--T 572 $\to$ 591 and 624 $\to$ 606~meV), and held-out singlet energies get slightly worse for both models: the out-of-distribution error is a transfer limit, not under-training. The models are still not fully converged at 80 epochs (validation energy falling by 0.04--0.05~meV/atom per epoch over epochs 71--80), so absolute errors are budget-specific, but the comparison does not appear to depend on the budget.
+
+\subsection{How good are the reference labels? A DFT spot check}
+\label{sec:dft}
+\begin{table}[htbp]
+\centering\small
+\caption{GFN2-xTB minus DFT ($\omega$B97X-D3(BJ)/def2-SVP) at the xTB singlet minima, using the stable open-shell DFT solutions. ``Scatter'' is the MAE after removing the mean shift.}
+\label{tab:dft}
+\begin{tabular}{llrrrrr}
+\toprule
+Set & Quantity & $n$ & Mean shift (eV) & Scatter (meV) & Pearson $r$ & Spearman $\rho$ \\
+\midrule
+test & vertical IE & 18 & $+4.36$ & 260 & 0.85 & 0.88 \\
+test & S--T gap & 18 & $-0.70$ & 244 & 0.55 & 0.72 \\
+held-out (phenoxazine) & vertical IE & 20 & $+4.79$ & 85 & 0.96 & 0.94 \\
+held-out (phenoxazine) & S--T gap & 20 & $-0.61$ & 93 & 0.81 & 0.66 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All 114 SCF calculations converged. All 38 cations were stable, but \textbf{14 of the 38 UKS triplets had converged to a higher, unstable solution}; following the instability lowered them by 8--285~meV, and Table~\ref{tab:dft} uses the stable energies. One triplet (test\_000) has $\langle S^2\rangle = 2.105$ and is flagged but kept; excluding it barely changes the statistics. Four observations follow.
+\begin{enumerate}
+\item \textbf{Vertical IE.} Raw GFN2-xTB $\Delta$SCF IEs lie 4.4--4.8~eV above DFT, as expected without xTB's empirical shift, but the ordering is largely preserved ($r=0.85$ on test, 0.96 on held-out).
+\item \textbf{Singlet--triplet gap.} xTB places the triplet 0.4--1.1~eV too low relative to DFT, depending on the core family, with N-heteroaryl cores the worst; the largest outlier, 2,4-di(2-pyridyl)-6-phenylpyrimidine, is off by 1.75~eV. On the test set the xTB S--T gap correlates only moderately with DFT ($r=0.55$). This is consistent with the absence of spin polarisation in the xTB triplets, but the cause was not isolated.
+\item \textbf{On the test families the labels, not the architecture, bound accuracy.} After removing the shift, xTB scatters by 260~meV (IE) and 244~meV (S--T) around DFT, more than the models' errors against xTB (166--204 and 93--112~meV) and far more than the tens of meV that separate Built-in, B and C. The ranking of conditioning schemes is therefore meaningful only against the xTB reference. (The model errors cover 342 test geometries, including distorted ones; the xTB--DFT comparison covers 18 minima.)
+\item \textbf{The held-out degradation is not a label problem.} On the phenoxazines xTB tracks DFT more closely (85 and 93~meV), so the models' three- to five-fold larger held-out gap errors come from transfer to a new scaffold, not from poorer labels.
+\end{enumerate}
+Because the offsets depend on the chemistry (IE $+4.0$ to $+4.8$~eV, S--T $-0.4$ to $-1.1$~eV across core families), no single constant correction turns these labels into DFT values. This check measures the reference labels, not the models, which remain trained on and compared against GFN2-xTB.
+
+%==========================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{State conditioning is necessary.} The difference between A and the other models is the clearest result: without the state, the gap is lost entirely and even per-state energies are 30--70 times worse. Any of the three conditioning schemes removes this failure.
+
+\paragraph{Per-layer FiLM did not beat the built-in embedding.} The working hypothesis was that injecting the state at every layer, and modulating the first layer's vector features multiplicatively, would let the model represent state-dependent changes in bonding more easily than a single additive embedding at the input. At this scale it did not: C and Built-in agree within noise on every metric, including the held-out scaffold. A plausible reading is that with two interaction layers, a state signal injected into the scalar channels at the input already reaches every later feature through the tensor products, so repeating it adds no information. Deeper models, more states or larger data could change this, but that is untested. Widening the FiLM network would not be a meaningful parameter-matched control: $\gamma$ and $\beta$ depend only on three discrete states, so the present 16-unit network can already produce any three outputs.
+
+\paragraph{Why B might be better.} B is the only model in which the state enters the \emph{element-dependent} weights (Eqs.~\eqref{eq:message}--\eqref{eq:update}), so it can learn that ionisation changes a nitrogen environment differently from a carbon one. Built-in and C apply one state signal to every atom regardless of element. This is consistent with B's lower gap errors but is a hypothesis, not a tested mechanism. A FiLM variant whose $\gamma,\beta$ depend on $(z_i,s)$ would test it directly at a fraction of B's cost.
+
+\paragraph{Transfer to a new scaffold is the shared weakness.} Gap errors grow three- to five-fold and force errors two- to six-fold on phenoxazines for every state-aware model, and the ranking does not change. With nine training scaffolds this is expected. The DFT check shows that xTB is, if anything, more reliable on the phenoxazines than on the test families, and doubling the training budget does not reduce it (Section~\ref{sec:conv}), so the degradation reflects the dataset's chemical coverage, not the labels, under-training or the conditioning scheme. Active learning on new scaffolds would be the remedy.
+
+\paragraph{Stability says little here.} All four models run 10~ps NVE without drift, including the state-blind A. At this scale and temperature the test confirms that every model is usable in dynamics, but it cannot rank them; longer runs, higher temperatures or comparison of trajectory observables with xTB MD would be needed for that.
+
+\paragraph{The reference sets the ceiling.} On the test families the scatter of GFN2-xTB around DFT (about 250~meV) exceeds the models' gap errors against xTB, and the differences between Built-in, B and C are an order of magnitude smaller still. For a materials-screening use, better labels would therefore matter more than any of the conditioning schemes compared here; the architectural conclusions hold against the xTB reference.
+
+\paragraph{Forces.} Force errors (28--75~meV/\AA{} on test) are similar for Built-in, B and C, larger for the triplet and cation than for the singlet, and did not improve with Stage Two, which emphasises energies. They are adequate for stability tests but would need a larger model or more data for quantitative dynamics.
+
+%==========================================================
+\section{Limitations}
+\label{sec:limitations}
+\begin{itemize}
+\item \textbf{GFN2-xTB labels.} The models are surrogates of a semi-empirical method. Their errors are relative to GFN2-xTB, not to DFT or experiment, and no statement about DFT-level accuracy is made.
+\item \textbf{Triplets without spin polarisation} (tblite default); \textbf{raw $\Delta$SCF IEs about 4.8~eV too high}. Neither affects the comparison between models.
+\item \textbf{Small scale.} 11{,}400 structures from 200 related molecules, small models, a fixed 40-epoch budget and three seeds. Conclusions may not transfer to larger models, larger data or other chemistry.
+\item \textbf{Not converged.} Validation energy errors were still falling at epoch 40 (Figure~\ref{fig:learning}) and, more slowly, at epoch 80. Absolute errors are budget-specific; an 80-epoch check on one seed (Section~\ref{sec:conv}) improved Built-in and C equally and did not change the comparison.
+\item \textbf{Statistical power.} With $n=3$ seeds per model, differences of about three standard errors (B vs.\ Built-in) are suggestive only.
+\item \textbf{Custom training loop.} Needed for B and C; it follows the mace-torch defaults with documented changes (patience 5, force weight 10, Stage Two weights 100:10).
+\item \textbf{Parameter imbalance.} B has 16--18\% more parameters than the others.
+\item \textbf{Element-specific details.} On GPU, mace-torch's cuEquivariance path takes \texttt{argmax} of \texttt{node\_attrs} and would silently ignore B's state columns. Irrelevant on CPU, but B as implemented here is not portable to that path.
+\item \textbf{Label quality.} Against $\omega$B97X-D3(BJ)/def2-SVP, xTB gaps carry family-dependent offsets (IE $+4.0$ to $+4.8$~eV, S--T $-0.4$ to $-1.1$~eV) and 85--260~meV scatter. The DFT check itself is limited: 38 molecules, one functional, a small basis without diffuse functions (DFT IEs probably 0.1--0.3~eV low), $\Delta$SCF triplets, and minima only.
+\item \textbf{MD} consists of short NVE stability tests on one seed per model, not production simulations. Stability measures smoothness, not accuracy (model A is stable), and B's two triplet bond-change events were not analysed.
+\end{itemize}
+
+%==========================================================
+\section{Relevance to OLED materials research}
+\label{sec:relevance}
+\begin{itemize}
+\item \textbf{Multistate potentials.} Device-relevant chemistry happens on charged and triplet surfaces. This study builds and tests one model that serves three such surfaces, and measures what matters for materials screening (vertical IEs and singlet--triplet gaps at identical geometries) rather than energies alone.
+\item \textbf{Architecture modification with controls.} Model C is a working, tested modification of MACE's forward pass that preserves equivariance and conservative forces. Its evaluation against the existing built-in feature, under a shared offset and one training procedure, shows how to decide whether an architectural change earns its place, including when the answer is no.
+\item \textbf{Validation beyond energy and force errors.} Gap errors, transfer to an unseen scaffold, and MD stability expose weaknesses (held-out forces, the held-out singlet) that test-set MAEs hide.
+\item \textbf{Reproducible infrastructure.} Provenance hashes, a quarantine for failed calculations, fixed splits, version records, 70 unit tests and a public repository.
+\end{itemize}
+
+\subsection{Natural next steps}
+\label{sec:future}
+(1) Replace GFN2-xTB with DFT labels, or learn the xTB-to-DFT correction ($\Delta$-learning), which the family-dependent offsets in Section~\ref{sec:dft} make necessary; or fine-tune a foundation MACE model with charge and spin conditioning; (2) test an element-aware FiLM, $\gamma(z_i,s)$, to probe the mechanism behind B; (3) active learning on new scaffolds to address transfer; (4) add organometallic emitters and further excited states; (5) more seeds to settle the B versus Built-in question.
+
+%==========================================================
+\section*{Acknowledgements and use of AI tools}
+Built on MACE (mace-torch), e3nn, ASE, RDKit and tblite. The built-in charge and spin embedding used as a baseline is part of mace-torch. Code was written with the help of an AI coding assistant (Claude, by Anthropic); every function is covered by a test or an independent check, and the author has reviewed each one.
+
+\begin{thebibliography}{99}\small
+\bibitem{batatia2022mace} I.~Batatia, D.~P.~Kov\'acs, G.~N.~C.~Simm, C.~Ortner, G.~Cs\'anyi. MACE: Higher order equivariant message passing neural networks for fast and accurate force fields. \emph{NeurIPS} 35 (2022).
+\bibitem{batatia2022design} I.~Batatia, S.~Batzner, D.~P.~Kov\'acs, A.~Musaelian, G.~N.~C.~Simm, R.~Drautz, C.~Ortner, B.~Kozinsky, G.~Cs\'anyi. The design space of E(3)-equivariant atom-centered interatomic potentials. arXiv:2205.06643 (2022).
+\bibitem{drautz2019} R.~Drautz. Atomic cluster expansion for accurate and transferable interatomic potentials. \emph{Phys.\ Rev.\ B} 99, 014104 (2019).
+\bibitem{perez2018film} E.~Perez, F.~Strub, H.~de Vries, V.~Dumoulin, A.~Courville. FiLM: Visual reasoning with a general conditioning layer. \emph{AAAI} (2018).
+\bibitem{e3nn} M.~Geiger, T.~Smidt. e3nn: Euclidean neural networks. arXiv:2207.09453 (2022).
+\bibitem{behler2007} J.~Behler, M.~Parrinello. Generalized neural-network representation of high-dimensional potential-energy surfaces. \emph{Phys.\ Rev.\ Lett.} 98, 146401 (2007).
+\bibitem{unke2021} O.~T.~Unke et al. Machine learning force fields. \emph{Chem.\ Rev.} 121, 10142 (2021).
+\bibitem{bannwarth2019} C.~Bannwarth, S.~Ehlert, S.~Grimme. GFN2-xTB: an accurate and broadly parametrized self-consistent tight-binding quantum chemical method. \emph{J.\ Chem.\ Theory Comput.} 15, 1652 (2019).
+\bibitem{baldo1998} M.~A.~Baldo et al. Highly efficient phosphorescent emission from organic electroluminescent devices. \emph{Nature} 395, 151 (1998).
+\bibitem{uoyama2012} H.~Uoyama, K.~Goushi, K.~Shizu, H.~Nomura, C.~Adachi. Highly efficient organic light-emitting diodes from delayed fluorescence. \emph{Nature} 492, 234 (2012).
+\bibitem{najibi2018} A.~Najibi, L.~Goerigk. The nonlocal kernel in van der Waals density functionals as an additive correction: an extensive analysis with special emphasis on the B97M-V and $\omega$B97M-V approaches. \emph{J.\ Chem.\ Theory Comput.} 14, 5725 (2018).
+\bibitem{weigend2005} F.~Weigend, R.~Ahlrichs. Balanced basis sets of split valence, triple zeta valence and quadruple zeta valence quality for H to Rn. \emph{Phys.\ Chem.\ Chem.\ Phys.} 7, 3297 (2005).
+\bibitem{pyscf2020} Q.~Sun et al. Recent developments in the PySCF program package. \emph{J.\ Chem.\ Phys.} 153, 024109 (2020).
+\bibitem{ase} A.~H.~Larsen et al. The atomic simulation environment. \emph{J.\ Phys.: Condens.\ Matter} 29, 273002 (2017).
+\end{thebibliography}
+
+\appendix
+\section{Deviations from the plan and other changes}
+\label{sec:deviations}
+The plan of record (Project Brief, 30 November 2026) was followed except where listed below. Every decision is also logged, with date and evidence, in the repository's decisions log.
+
+{\small
+\begin{tabularx}{\textwidth}{@{}p{1.55cm}Y Y@{}}
+\toprule
+Date & Change & Reason / effect \\
+\midrule
+30 Nov & Offset changed from per-element, per-state $E_0$ to per-element $E_0$ + one constant per state and molecule (Eq.~\ref{eq:offset}); Built-in without embedding readout. & Gaps are intensive. On a 12-molecule test the per-state table missed cation energies by 12.4~eV vs.\ 3.5~eV. Confirmed by the author. \\
+30 Nov & One custom training loop instead of \texttt{mace\_run\_train}; patience 5, $w_E:w_F=1:10$ (CLI 1:100). & B and C cannot be built from the CLI; one procedure for all models. \\
+30 Nov & Dataset: 11{,}400 labels instead of about 12{,}000. & The two MMFF conformers were identical for every molecule; 600 duplicates removed and listed in the manifest. \\
+30 Nov & Size fixed at 64 channels, $L=1$, float32, 40 epochs, 8 threads; ``one run per night'' replaced by running all 12 runs back to back. & Timing sweep on the laptop; $L=1$ keeps vector features in the first layer, where FiLM differs most from an additive embedding. \\
+30 Nov & B turned out 17\% larger than C (the Brief anticipated the opposite); no width-matched control added. & Reported with every comparison. \\
+1 Dec & Pilot run of C (no Stage Two) interrupted at epoch 27 by a power loss (charger failure) and resumed from checkpoint; checkpoints made atomic and logs unbuffered. & Operational; no effect on results. The pilot is excluded from the comparison. \\
+1 Dec & \textbf{Stage Two added} for all models (after epoch 30, lr $10^{-3}$, $w_E:w_F=100:10$); all 12 runs trained with it. & The pilot's learning rate never decayed and its energies were too coarse for gaps. Same epochs, no extra cost. Decided by the author. \\
+1 Dec & Pilot observation: held-out-scaffold force errors 3--4$\times$ the test errors (168 / 95 / 205~meV/\AA). & Persisted in all final models (Table~\ref{tab:ef}); reported as a limitation. \\
+1 Dec & NVE protocol: 1~fs step and 600~K initial velocities (mean $\approx$300~K) instead of 0.5~fs / 300~K; 10~test + 10~held-out molecules per state. & Calendar; the stability test should probe about 300~K. The Brief did not specify the split of the 20 molecules. \\
+9 Dec & NVE interrupted twice by overnight shutdowns; restarted as a first pass of 5 + 5 molecules per state for all models, chained with the extension to 10 + 10. & Ensures every model gets the same molecules if interrupted. The extension finished on 13 December, so the full planned protocol (20 molecules per state) was used and the fallback was not needed. \\
+11 Dec & Two clarifications found while writing the code guide (no code or result changed): FiLM modulates vector channels in layer 1 only; NVE mean temperature uses $3N$ instead of $3N-6$ degrees of freedom. & Methods text corrected; temperatures read 4--7\% low, equally for all models. \\
+14 Dec & \textbf{Convergence check added} (approved by the author): Built-in and C, seed 0, 80 epochs, Stage Two over epochs 61--80; otherwise identical. & Learning curves showed validation energies still falling at epoch 40. Result (16 Dec): both improve equally; comparison unchanged; held-out errors do not improve. Reported separately; A and B not rerun. \\
+14--15 Dec & \textbf{DFT spot check of the labels added} (outside the original plan; approved by the author): 18 test molecules, then extended to the 20 held-out molecules; run on a remote 4-core server rather than the laptop. Stability analysis of all 76 open-shell solutions found 14 unstable triplets, which were re-optimised. & The labels were unverified. Measures the reference only; models not retrained. \\
+\bottomrule
+\end{tabularx}
+}
+
+
+\section{Reproducing the study}
+\small
+\begin{verbatim}
+mamba env create -f env/environment.yml && conda activate mace-cs
+pip install -e . --no-deps
+pytest -q tests/                                   # 70 tests
+python scripts/build_molecule_list.py --out data
+python scripts/build_dataset.py --data data --workers 3 --threads 3
+python scripts/check_dataset.py --data data
+nohup bash scripts/run_queue.sh > runs/queue.log 2>&1 &   # 12 runs, ~6 days
+python scripts/evaluate.py --threads 8             # -> results/summary.md
+python -u scripts/nve.py --run runs/C_L1_s0 --n_test 10 --n_heldout 10 --threads 8
+\end{verbatim}
+
+\end{document}

@@ -2,9 +2,9 @@
 
 **An ablation study of how the electronic state should enter a MACE potential.**
 
-> **Status (December 13, 2026): computation complete.** Dataset, all twelve training runs,
-> the three-seed evaluation and the NVE stability tests are finished, and the results below
-> are final. The written report is being finalised (target: December 23, 2026).
+> **Status (December 16, 2026): complete.** The full report (theory, methods, results, every
+> deviation from the plan) is [`docs/report/report.pdf`](docs/report/report.pdf), with its
+> LaTeX source in the same folder.
 
 ## Key results
 
@@ -19,6 +19,9 @@
   suggestive, not conclusive, and B costs 1.6× the training time and 16% more parameters.
 - **Transfer to a new scaffold is the shared weakness:** gap errors grow 3–5× on held-out
   phenoxazines for every state-aware model.
+- **Longer training does not change this.** An 80-epoch check (Built-in and C, seed 0)
+  improves both models by about 20% and leaves their difference within seed noise; held-out
+  errors do not improve, so they are a transfer limit, not under-training.
 - **All models run 10 ps NVE stably** (58–60 of 60 trajectories, negligible drift), including
   the state-blind A, so this test confirms smooth surfaces but does not rank the models.
 
@@ -236,6 +239,22 @@ energy error within one epoch; at epoch 40 it is still falling by about 0.1 meV/
 epoch, so **the models are not converged**. The comparison holds at the fixed 40-epoch budget
 shared by all models.
 
+### Convergence check (80 epochs, seed 0)
+
+Built-in and C were retrained for 80 epochs (Stage Two over epochs 61–80, all else unchanged).
+
+| Metric (meV) | Built-in 40 ep | Built-in 80 ep | C 40 ep | C 80 ep |
+| --- | --- | --- | --- | --- |
+| Test vertical IE | 188 | 149 | 227 | 189 |
+| Test S–T gap | 111 | 86 | 116 | 95 |
+| Held-out vertical IE | 798 | 722 | 683 | 688 |
+| Held-out S–T gap | 572 | 591 | 624 | 606 |
+
+Both models improve by the same amount on test molecules, and the seed-0 Built-in − C
+difference is unchanged (IE 39 → 40 meV), the same size as seed noise at 40 epochs. The null
+result for C therefore holds at 80 epochs (one seed). Held-out gap errors do not improve.
+Validation energy was still falling slightly at epoch 80.
+
 ### NVE stability (seed 0)
 
 | Model | Stable trajectories (of 60) | Median drift, meV/atom/ps (singlet / cation / triplet) |
@@ -428,8 +447,9 @@ All 70 tests pass inside `mace-cs:test` with networking disabled
 - **Training procedure.** B and C cannot be built from MACE's command-line trainer, so all four
   models use one custom training loop that follows the CLI defaults, with documented changes
   (plateau patience 5 epochs, energy:force weights 1:10, Stage Two weights 100:10).
-- **Not converged.** Validation errors were still falling at epoch 40; conclusions hold for the
-  shared 40-epoch budget.
+- **Not converged.** Validation errors were still falling at epoch 40, and slowly at epoch 80.
+  Absolute errors are budget-specific; the 80-epoch check (one seed) did not change the
+  comparison.
 - **Statistical power.** Three seeds per model; differences of about three standard errors
   (B vs. Built-in) are suggestive only.
 - **Parameter imbalance.** B has 16–18% more parameters than the other models.
