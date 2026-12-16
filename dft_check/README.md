@@ -13,7 +13,7 @@ or any model result.**
   the final numbers use the stable solutions.
 - **Compared:** the vertical ionisation energy and the singlet–triplet gap, GFN2-xTB against DFT,
   at identical geometries.
-- **Compute:** ChemCompute JupyterHub, 4 CPU cores (access through Emory University).
+- **Compute:** ChemCompute JupyterHub, 4 CPU cores.
 
 Main numbers (xTB − DFT; mean shift, then the scatter after removing that shift):
 

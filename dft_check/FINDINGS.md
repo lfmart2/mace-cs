@@ -1,7 +1,6 @@
 # DFT spot check of the GFN2-xTB labels: findings (2026-12-14, stability-corrected 2026-12-15)
 
-DECISIONS_LOG rows 29 and 29a. Run by Fernando on ChemCompute JupyterHub (Emory access,
-permission of Prof. F. Evangelista), PySCF 2.13.0, 4 CPU cores, `OPENBLAS_NUM_THREADS=1`,
+DECISIONS_LOG rows 29 and 29a. Run by Fernando on ChemCompute JupyterHub, PySCF 2.13.0, 4 CPU cores, `OPENBLAS_NUM_THREADS=1`,
 4.4 h of SCF time in total. Raw results: `results/` (dft/: 114 JSONs; stability/: 76 JSONs; comparison/: final tables; logs).
 
 **Method.** ωB97X-D3(BJ)/def2-SVP, density fitting, RKS singlet, UKS cation and triplet (ΔSCF),

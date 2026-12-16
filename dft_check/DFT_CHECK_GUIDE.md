@@ -25,8 +25,7 @@ not disturb the 80-epoch run. Everything else runs on ChemCompute.
 
 ## 0. Check the terms (5 minutes, before any job)
 
-**Done 2026-12-14:** Fernando confirmed that the use is covered: access goes through Emory
-resources, with permission from Francesco Evangelista. The text below is kept as a record.
+**Done 2026-12-14:** Fernando confirmed that the use is covered. The text below is kept as a record.
 
 ChemCompute publishes no terms page outside the login. Its public pages describe it as free
 software "for undergraduate teaching and research" and say registration lets them "track usage
