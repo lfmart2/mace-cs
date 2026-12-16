@@ -1,0 +1,53 @@
+{
+ "mol_id": "test_000",
+ "split": "test",
+ "smiles": "c1ccc(-c2ccc3sc4c(-c5ccccn5)cccc4c3c2)nc1",
+ "n_atoms": 39,
+ "xyz_file": "test_000.xyz",
+ "xyz_sha256": "4fe335c0631e73b5c6215868914f05d8db20b68b491d37440e4d229052f77c27",
+ "backend": "uma",
+ "model": {
+  "default_model": "uma-s-1p2p1",
+  "description": "UMA small, task omol, inference settings 'batch'",
+  "licence": "FAIR Chemistry License v1",
+  "training_data": "OMol25 (omol task), wB97M-V/def2-TZVPD",
+  "model": "uma-s-1p2p1"
+ },
+ "states": {
+  "singlet": {
+   "charge": 0,
+   "multiplicity": 1
+  },
+  "cation": {
+   "charge": 1,
+   "multiplicity": 2
+  },
+  "triplet": {
+   "charge": 0,
+   "multiplicity": 3
+  }
+ },
+ "energy_eV": {
+  "singlet": -36857.83578517911,
+  "cation": -36850.20884976164,
+  "triplet": -36853.95683196947
+ },
+ "IE_eV": 7.626935417465575,
+ "ST_eV": 3.8789532096343464,
+ "wall_s": {
+  "singlet": 0.681,
+  "cation": 0.726,
+  "triplet": 0.82
+ },
+ "environment": {
+  "python": "3.12.16",
+  "numpy": "2.4.6",
+  "cpu": "x86_64",
+  "host": "HPFernando",
+  "threads": 8,
+  "torch": "2.13.0",
+  "fairchem.core": "2.26.0",
+  "e3nn": "0.6.0"
+ },
+ "finished": "2026-12-16T17:16:07-0600"
+}

@@ -1,0 +1,53 @@
+{
+ "mol_id": "test_007",
+ "split": "test",
+ "smiles": "c1ccc(-c2ccc(-c3ccccn3)cn2)cc1",
+ "n_atoms": 30,
+ "xyz_file": "test_007.xyz",
+ "xyz_sha256": "9389fe45825dbf30a96e6c54b259bac53c02041f45ccb6c101d51be936a2bb91",
+ "backend": "mace-omol",
+ "model": {
+  "default_model": "extra_large",
+  "description": "MACE-OMOL-0 extra-large (1024 channels)",
+  "licence": "Academic Software License (ASL), academic non-commercial use",
+  "training_data": "OMol25, wB97M-V/def2-TZVPD",
+  "model": "extra_large"
+ },
+ "states": {
+  "singlet": {
+   "charge": 0,
+   "multiplicity": 1
+  },
+  "cation": {
+   "charge": 1,
+   "multiplicity": 2
+  },
+  "triplet": {
+   "charge": 0,
+   "multiplicity": 3
+  }
+ },
+ "energy_eV": {
+  "singlet": -19767.218495617293,
+  "cation": -19759.207669327785,
+  "triplet": -19763.945146908358
+ },
+ "IE_eV": 8.010826289508259,
+ "ST_eV": 3.273348708935373,
+ "wall_s": {
+  "singlet": 0.977,
+  "cation": 0.942,
+  "triplet": 0.806
+ },
+ "environment": {
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "cpu": "x86_64",
+  "host": "HPFernando",
+  "threads": 8,
+  "torch": "2.15.0+cpu",
+  "mace": "0.3.17",
+  "e3nn": "0.4.4"
+ },
+ "finished": "2026-12-16T16:03:37-0600"
+}

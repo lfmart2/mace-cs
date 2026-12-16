@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,tabularx,multirow,array}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\emergencystretch=2em
+\usepackage[hidelinks,colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+\sisetup{group-separator={,},group-minimum-digits=4}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Foundation MLIPs on OLED-like fragments: vertical gaps against DFT}
+\rhead{\small Version 0.1, 16 December 2026}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Charge- and spin-aware foundation potentials\\[2pt] on OLED-like fragments}\\[6pt]
+{\large Vertical ionisation energies and singlet--triplet gaps of UMA and MACE-OMOL-0\\ against a DFT reference}\\[10pt]
+{\large Luis Fernando Mart\'inez G\'omez}\\[2pt]
+{\small A follow-up to the MACE charge--spin ablation study~\cite{ablation}}\\[2pt]
+{\small Public repository: \url{https://github.com/lfmart2/mace-cs} (folder \texttt{foundation\_check/})}\\[2pt]
+{\small Version 0.1, 16 December 2026}
+\end{center}
+
+\begin{abstract}
+\noindent
+The models of the preceding ablation study~\cite{ablation} were trained on GFN2-xTB labels, and a DFT spot check showed that these labels, not the conditioning architecture, limit absolute accuracy for the vertical ionisation energy (IE) and the singlet--triplet (S--T) gap. This short study asks how two published foundation potentials that take the total charge and spin multiplicity as input perform on exactly the same molecules and the same reference. MACE-OMOL-0~\cite{levine2025omol,maceomol} and UMA small~\cite{wood2025uma}, both trained on the OMol25 dataset ($\omega$B97M-V/def2-TZVPD), were used as published, without fine-tuning, for single points of 38 OLED-like fragments (18 test molecules and 20 held-out phenoxazines) in three states at their GFN2-xTB singlet minima. The reference is $\omega$B97X-D3(BJ)/def2-SVP with stability-checked open-shell solutions. \textbf{UMA agrees closely and uniformly with the reference}: mean absolute errors of 59~meV for the vertical IE and 49~meV for the S--T gap, a systematic IE offset of $-59$~meV with only 29~meV of scatter about it, and Pearson correlations of 1.000 and 0.971. \textbf{MACE-OMOL-0 is accurate for most molecules but fails badly on a few}: IEs of four dibenzofuran and dibenzothiophene derivatives are 0.7--4.3~eV too low and two S--T gaps are 1.4--2.3~eV too low, giving overall mean absolute errors of 281 and 262~meV; on the phenoxazines its S--T gaps are about 0.2~eV too low and only weakly correlated with the reference. Both models lie far closer to DFT than raw GFN2-xTB (IE offset $+4.6$~eV). The OMol25 level of theory differs from the reference, possible overlap between OMol25 and these fragments was not checked, and the set has 38 molecules at one geometry each; the comparison measures agreement with one DFT method, not with experiment.
+\end{abstract}
+
+%==========================================================
+\section{Purpose}
+\label{sec:purpose}
+
+In the ablation study~\cite{ablation}, four variants of MACE~\cite{batatia2022mace} were trained on \num{11400} GFN2-xTB~\cite{bannwarth2019} energies and forces of OLED-like fragments in three electronic states: the neutral singlet $S_0$, the radical cation $D_0^{+}$ and the lowest triplet $T_1$. A DFT spot check of the labels then showed that GFN2-xTB places vertical IEs 4.4--4.8~eV above $\omega$B97X-D3(BJ)/def2-SVP and S--T gaps 0.6--0.7~eV below it, and that, after removing these offsets, xTB still scatters about DFT by more than the models' errors against xTB on the test families. The architecture comparison is therefore meaningful only relative to xTB.
+
+Foundation MLIPs trained on very large DFT datasets offer a different route: instead of training on cheap labels, one uses a model that has already seen DFT-level data for many molecules, charges and spin states. Two such models accept the total charge and spin multiplicity as explicit inputs, which is precisely the conditioning studied in the ablation. This study asks one question: \emph{on the 38 molecules of the DFT spot check, how close do these models come to the DFT vertical gaps, compared with the GFN2-xTB labels?}
+
+It is an addition outside the original plan (decisions log row~32), reported separately from the ablation, and it does not change any model or result of the ablation.
+
+%==========================================================
+\section{Scope}
+\label{sec:scope}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Scope of the comparison.}
+\label{tab:scope}
+\begin{tabularx}{\textwidth}{lY}
+\toprule
+Molecules & 38: all 18 test molecules and all 20 held-out-scaffold (phenoxazine) molecules of the ablation, no hand-picking \\
+Geometry & one per molecule, the GFN2-xTB singlet minimum, shared by all states and all methods \\
+States & neutral singlet ($Q=0$, $M=1$), radical cation ($Q=+1$, $M=2$), triplet ($Q=0$, $M=3$) \\
+Quantities & vertical IE and S--T gap from single-point energies; no forces, no adiabatic gaps, no MD \\
+Models & MACE-OMOL-0 extra-large; UMA small \texttt{uma-s-1p2p1}, task \texttt{omol}; used as published \\
+Reference & $\omega$B97X-D3(BJ)/def2-SVP, stability-corrected open-shell solutions (ablation report, \S5.9) \\
+Comparison & GFN2-xTB at the same geometries \\
+Hardware & laptop CPU (Intel i5-1235U, 8 threads, WSL2); about 3~min for all 114 single points per model \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%==========================================================
+\section{Theory and models}
+\label{sec:theory}
+
+\subsection{Vertical gaps from state-conditioned potentials}
+A state-conditioned potential returns an energy $E(\mathbf{R}, Q, M)$ for nuclear positions $\mathbf{R}$, total charge $Q$ and spin multiplicity $M = 2S+1$. At a fixed geometry $\mathbf{R}_0$, here the GFN2-xTB singlet minimum, the two vertical quantities are energy differences between states:
+\begin{align}
+\mathrm{IE}_\mathrm{v} &= E(\mathbf{R}_0, +1, 2) - E(\mathbf{R}_0, 0, 1), \\
+\Delta E_\mathrm{ST} &= E(\mathbf{R}_0, 0, 3) - E(\mathbf{R}_0, 0, 1).
+\end{align}
+Both are differences at one geometry, so any per-element reference energy cancels and only the model's state dependence remains. They test exactly the capability that the ablation studied: whether the model separates the states correctly.
+
+\subsection{The two models}
+\textbf{MACE-OMOL-0} (extra-large, 1024 channels) is a MACE model trained on OMol25~\cite{levine2025omol,maceomol}. It uses MACE's built-in charge and spin embedding, the same mechanism as the ``Built-in'' model of the ablation, at a far larger scale of model and data. It was loaded with \texttt{mace.calculators.mace\_omol} (mace-torch 0.3.17) in double precision.
+
+\textbf{UMA} (Universal Models for Atoms) is a family of equivariant models trained jointly on several datasets with task-specific heads and a mixture of linear experts~\cite{wood2025uma}. The \texttt{omol} task takes charge and spin as inputs. The small model \texttt{uma-s-1p2p1} was run through fairchem-core 2.26.0 in single precision with the ``batch'' inference settings: no compilation and no merging of the experts, because the default settings compile the model, which needs a C++ compiler that the laptop lacked, and because the charge and spin change at every call here.
+
+Both models were trained on OMol25, whose labels are $\omega$B97M-V~\cite{mardirossian2016}/def2-TZVPD~\cite{rappoport2010}. The reference here is $\omega$B97X-D3(BJ)~\cite{najibi2018}/def2-SVP~\cite{weigend2005}: a different range-separated hybrid and a smaller basis without diffuse functions. Part of every difference reported below is therefore the level of theory, not model error.
+
+%==========================================================
+\section{Methods}
+\label{sec:methods}
+
+\textbf{Protocol.} For each molecule, three single points were computed with the same ASE~\cite{ase} calculator object, setting \texttt{atoms.info["charge"]} and \texttt{atoms.info["spin"]} (the multiplicity, as in OMol25) before each call. ASE calculators decide whether to recompute by comparing positions, atomic numbers and cell, but not \texttt{atoms.info}; the calculator is therefore reset before every state, and a unit test confirms that three states at one geometry yield three distinct energies.
+
+\textbf{Reference.} The DFT energies are those of the ablation's spot check, loaded with the same code that produced its tables: PySCF~\cite{pyscf2020}, density fitting, restricted Kohn--Sham for the singlet and unrestricted for the open shells, with every open-shell solution checked for wavefunction stability (14 of 38 triplets were lowered by 8--285~meV and the lowered energies are used). One triplet (test\_000) has $\langle S^2\rangle=2.105$; it is kept and flagged.
+
+\textbf{Statistics.} For each predictor, error $=$ predicted $-$ DFT. Reported are the mean signed error (MSE), mean, median and maximum absolute errors, the root-mean-square error, the MAE after removing the mean signed error (``scatter''), and Pearson and Spearman correlations, for the test set, the held-out set and all 38 molecules.
+
+\textbf{Verification.} Twelve unit tests cover the state definitions, the cache reset, the gap arithmetic, file reading, and the statistics on synthetic data with a known offset; two integration tests run each real model on one molecule and check that the gaps are physically sensible and invariant to atom permutation and rotation. All pass in both environments. MACE-OMOL-0 was run both on the laptop and independently in a cloud container; the energies are identical.
+
+%==========================================================
+\section{Results}
+\label{sec:results}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Errors against the DFT reference (meV), predicted $-$ DFT. ``Scatter'' is the MAE after removing the mean signed error (MSE). For GFN2-xTB the MSE is the large constant offset discussed in the ablation report.}
+\label{tab:main}
+\begin{tabular}{lllrrrrrr}
+\toprule
+Predictor & Quantity & Set & MSE & MAE & Max & Scatter & Pearson $r$ & Spearman $\rho$ \\
+\midrule
+\multirow{6}{*}{UMA} & \multirow{3}{*}{vertical IE} & test & $-87$ & 87 & 120 & 20 & 0.999 & 0.996 \\
+ & & held-out & $-34$ & 34 & 55 & 9 & 1.000 & 0.998 \\
+ & & all & $-59$ & 59 & 120 & 29 & 1.000 & 0.999 \\
+\cmidrule{2-9}
+ & \multirow{3}{*}{S--T gap} & test & $-32$ & 37 & 112 & 25 & 0.989 & 0.963 \\
+ & & held-out & $-43$ & 61 & 272 & 63 & 0.913 & 0.812 \\
+ & & all & $-38$ & 49 & 272 & 44 & 0.971 & 0.942 \\
+\midrule
+\multirow{6}{*}{MACE-OMOL-0} & \multirow{3}{*}{vertical IE} & test & $-506$ & 525 & 4339 & 695 & 0.414 & 0.703 \\
+ & & held-out & $+59$ & 61 & 163 & 34 & 0.991 & 0.971 \\
+ & & all & $-209$ & 281 & 4339 & 395 & 0.625 & 0.779 \\
+\cmidrule{2-9}
+ & \multirow{3}{*}{S--T gap} & test & $-194$ & 283 & 2323 & 368 & 0.283 & 0.719 \\
+ & & held-out & $-198$ & 244 & 609 & 198 & 0.362 & 0.332 \\
+ & & all & $-196$ & 262 & 2323 & 279 & 0.422 & 0.615 \\
+\midrule
+\multirow{2}{*}{GFN2-xTB} & vertical IE & all & $+4588$ & 4588 & 5063 & 254 & 0.933 & 0.942 \\
+ & S--T gap & all & $-654$ & 654 & 1744 & 170 & 0.660 & 0.745 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig/parity.pdf}
+\caption{Predicted against DFT vertical gaps for the 38 molecules. GFN2-xTB is shown after subtracting its mean offset in each panel ($+4.59$~eV for the IE, $-0.65$~eV for the S--T gap); the foundation models are shown as predicted. Dashed line: perfect agreement.}
+\label{fig:parity}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig/errors.pdf}
+\caption{Signed error of each molecule (T: test, H: held-out phenoxazine). Errors beyond $\pm1$~eV are drawn at the axis limit and labelled with their value.}
+\label{fig:errors}
+\end{figure}
+
+Table~\ref{tab:main} and Figures~\ref{fig:parity}--\ref{fig:errors} summarise the comparison. Four observations follow.
+
+\begin{enumerate}
+\item \textbf{UMA tracks the reference closely and uniformly.} Every UMA IE lies below the reference, by 18--120~meV; after removing that offset the scatter is 29~meV, and the ordering of the molecules is almost perfectly preserved ($r = 1.000$, $\rho = 0.999$). The S--T gaps behave similarly (MAE 49~meV, scatter 44~meV). The two largest S--T errors, $-272$ and $-239$~meV, are both N-(2-pyridyl)phenoxazines (heldout\_scaffold\_010 and \_012). An offset of this size and sign is of the order expected between two range-separated hybrids with different basis sets, so at this level UMA and the reference cannot be cleanly distinguished.
+
+\item \textbf{MACE-OMOL-0 is accurate for most molecules but has severe outliers.} On the held-out phenoxazines its IEs are close to DFT (MAE 61~meV, $r = 0.99$), but its S--T gaps there are about 0.2~eV too low and only weakly correlated with the reference ($r = 0.36$). On the test set the median IE error is only 81~meV, yet four oxygen- or sulfur-bridged biaryls receive IEs that are far too low: 4-fluorodibenzofuran (test\_009) by 4.34~eV, a trifluoromethyl dibenzothiophene (test\_016) by 2.33~eV, a trifluoromethyl dibenzofuran (test\_011) by 0.86~eV and a dimethoxydibenzofuran (test\_014) by 0.74~eV. Two S--T gaps are also far too low: test\_000 by 2.32~eV and 2,4-di(2-pyridyl)-6-phenylpyrimidine (test\_002), which is also the worst xTB case, by 1.38~eV. These errors are systematic, not numerical noise: for the three largest IE outliers, random displacements of 0.01~\AA\ changed the predicted IE by at most 0.11~eV.
+
+\item \textbf{Both foundation models are far closer to DFT than the GFN2-xTB labels in absolute terms}, since xTB is offset by $+4.6$~eV in the IE. Against xTB's \emph{shift-corrected} scatter (254 and 170~meV), UMA's scatter is smaller by a factor of about nine (IE) and four (S--T), whereas MACE-OMOL-0 is worse on the test set because of its outliers.
+
+\item \textbf{Cost is negligible at this scale.} All 114 single points took 113~s with MACE-OMOL-0 and 79~s with UMA on the laptop, against 4.4~h of SCF time (plus about 20~h of stability analysis) for the DFT reference on four cores.
+\end{enumerate}
+
+%==========================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{For the ablation.} The ablation models reproduce GFN2-xTB gaps to 0.1--0.2~eV on test molecules, but GFN2-xTB itself sits 4.6~eV (IE) and 0.65~eV (S--T) from the DFT reference. A published model trained on a large DFT-level dataset, applied without any of the ablation's data, comes within about 0.1~eV of the reference. This supports the conclusion of the DFT spot check: on these molecules the quality of the reference labels, not the conditioning architecture, determines absolute accuracy. It does not alter the ablation's architectural conclusions, which concern errors relative to xTB under identical training conditions.
+
+\textbf{Same mechanism, different outcome.} MACE-OMOL-0 conditions on charge and spin through the same built-in embedding as the ablation's ``Built-in'' model. The contrast between UMA and MACE-OMOL-0 on the same training data cannot be attributed to the conditioning mechanism alone, since the architectures, sizes and training procedures differ in many respects; this study does not isolate the cause of MACE-OMOL-0's outliers.
+
+\textbf{Practical reading.} For screening vertical IEs and S--T gaps of OLED-like fragments, UMA would have served as a far better source of labels, or a far better baseline, than GFN2-xTB, at a small fraction of the DFT cost. MACE-OMOL-0's failures are a reminder that a foundation model can be excellent on average and badly wrong on individual chemotypes, so a small DFT check on representative molecules remains worthwhile before relying on any of them.
+
+%==========================================================
+\section{Limitations}
+\label{sec:limitations}
+\begin{itemize}
+\item \textbf{Level of theory.} OMol25 is $\omega$B97M-V/def2-TZVPD; the reference is $\omega$B97X-D3(BJ)/def2-SVP. Method differences and model errors cannot be separated with these data, and agreement with one DFT method is not accuracy against experiment.
+\item \textbf{Possible training overlap.} OMol25 is very large and covers small organic and OLED-like molecules; these fragments or close analogues may be part of it. The overlap was not checked, so this is not a clean test of transfer.
+\item \textbf{Scale.} 38 molecules, one geometry each, vertical gaps only: no forces, adiabatic gaps, excited singlets or dynamics. The ranking of the two models holds for this set.
+\item \textbf{Settings.} UMA ran in single precision with the ``batch'' inference settings, MACE-OMOL-0 in double precision; other checkpoints or settings were not tested.
+\item \textbf{Reference uncertainty.} One reference triplet (test\_000) shows notable spin contamination ($\langle S^2\rangle = 2.105$); it is also MACE-OMOL-0's largest S--T outlier.
+\end{itemize}
+
+%==========================================================
+\section{Licences and reproducibility}
+\label{sec:repro}
+MACE-OMOL-0 is distributed under the Academic Software License (academic non-commercial use). UMA is distributed under the FAIR Chemistry License v1, which requires its use to be acknowledged; this study used UMA~\cite{wood2025uma} and OMol25~\cite{levine2025omol}. The code (\texttt{predict\_gaps.py}, \texttt{compare\_foundation.py}, tests), the per-molecule predictions and the comparison tables are in \texttt{foundation\_check/} of the repository, with step-by-step instructions in \texttt{UMA\_SETUP\_GUIDE.md}. MACE-OMOL-0 ran in the ablation environment (PyTorch 2.15.0, mace-torch 0.3.17, e3nn 0.4.4); UMA needs a separate environment (PyTorch 2.13.0, fairchem-core 2.26.0, e3nn 0.6.0). The tables are regenerated from the stored results with
+
+{\small
+\begin{verbatim}
+python foundation_check/compare_foundation.py \
+    --reference dft_check/results/xtb_reference.json \
+    --dft-results dft_check/results/dft --stability dft_check/results/stability \
+    --pred MACE-OMOL-0=foundation_check/results/mace-omol \
+    --pred UMA=foundation_check/results/uma --out /tmp/cmp
+\end{verbatim}
+}
+
+%==========================================================
+\begin{thebibliography}{99}\small
+\bibitem{ablation} L.~F.~Mart\'inez G\'omez. Per-layer charge and spin conditioning of MACE: an ablation study on OLED-like organic fragments in three electronic states. Version 1.0 (2026). \url{https://github.com/lfmart2/mace-cs}.
+\bibitem{batatia2022mace} I.~Batatia, D.~P.~Kov\'acs, G.~N.~C.~Simm, C.~Ortner, G.~Cs\'anyi. MACE: Higher order equivariant message passing neural networks for fast and accurate force fields. \emph{NeurIPS} 35 (2022).
+\bibitem{levine2025omol} D.~S.~Levine et al. The Open Molecules 2025 (OMol25) dataset, evaluations, and models. arXiv:2505.08762 (2025).
+\bibitem{maceomol} ACEsuit. MACE foundation models: MACE-OMOL-0. \url{https://github.com/ACEsuit/mace-foundations}.
+\bibitem{wood2025uma} B.~M.~Wood et al. UMA: A family of universal models for atoms. arXiv:2506.23971 (2025).
+\bibitem{bannwarth2019} C.~Bannwarth, S.~Ehlert, S.~Grimme. GFN2-xTB: an accurate and broadly parametrized self-consistent tight-binding quantum chemical method. \emph{J.\ Chem.\ Theory Comput.} 15, 1652 (2019).
+\bibitem{mardirossian2016} N.~Mardirossian, M.~Head-Gordon. $\omega$B97M-V: A combinatorially optimized, range-separated hybrid, meta-GGA density functional with VV10 nonlocal correlation. \emph{J.\ Chem.\ Phys.} 144, 214110 (2016).
+\bibitem{rappoport2010} D.~Rappoport, F.~Furche. Property-optimized Gaussian basis sets for molecular response calculations. \emph{J.\ Chem.\ Phys.} 133, 134105 (2010).
+\bibitem{najibi2018} A.~Najibi, L.~Goerigk. The nonlocal kernel in van der Waals density functionals as an additive correction: an extensive analysis with special emphasis on the B97M-V and $\omega$B97M-V approaches. \emph{J.\ Chem.\ Theory Comput.} 14, 5725 (2018).
+\bibitem{weigend2005} F.~Weigend, R.~Ahlrichs. Balanced basis sets of split valence, triple zeta valence and quadruple zeta valence quality for H to Rn. \emph{Phys.\ Chem.\ Chem.\ Phys.} 7, 3297 (2005).
+\bibitem{pyscf2020} Q.~Sun et al. Recent developments in the PySCF program package. \emph{J.\ Chem.\ Phys.} 153, 024109 (2020).
+\bibitem{ase} A.~H.~Larsen et al. The atomic simulation environment. \emph{J.\ Phys.: Condens.\ Matter} 29, 273002 (2017).
+\end{thebibliography}
+
+\end{document}
