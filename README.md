@@ -2,9 +2,10 @@
 
 **An ablation study of how the electronic state should enter a MACE potential.**
 
-> **Status (December 16, 2026): complete.** The full report (theory, methods, results, every
+> **Status (December 17, 2026): complete.** The full report (theory, methods, results, every
 > deviation from the plan) is [`docs/report/report.pdf`](docs/report/report.pdf), with its
-> LaTeX source in the same folder.
+> LaTeX source in the same folder. A separate short report compares two published foundation
+> models on the same molecules: [`foundation_check/report/report.pdf`](foundation_check/report/report.pdf).
 
 ## Key results
 
@@ -24,8 +25,14 @@
   errors do not improve, so they are a transfer limit, not under-training.
 - **All models run 10 ps NVE stably** (58–60 of 60 trajectories, negligible drift), including
   the state-blind A, so this test confirms smooth surfaces but does not rank the models.
+- **The labels, not the architecture, set the accuracy ceiling.** A DFT spot check
+  (ωB97X-D3(BJ)/def2-SVP, 38 molecules) finds GFN2-xTB's scatter around DFT, about 250 meV on
+  the test families, larger than the models' errors against xTB.
+- **Follow-up: published foundation models on the same 38 molecules.** UMA (small, used as
+  published) agrees with the DFT reference to 59 meV (IE) and 49 meV (S–T gap); MACE-OMOL-0
+  reaches 281 and 262 meV, driven by a few failures of up to 4.3 eV (section 6).
 
-All numbers are errors against GFN2-xTB at the small scale described in section 2.
+All ablation numbers are errors against GFN2-xTB at the small scale described in section 2.
 
 ---
 
@@ -74,7 +81,8 @@ Every claim made from this repository holds only at the following scale:
 The models are therefore surrogates of GFN2-xTB, and their errors are measured against
 GFN2-xTB. Nothing here should be read as a statement about accuracy relative to DFT or to
 experiment. A separate spot check of the labels themselves against DFT (38 molecules) is in
-section 6 and [`dft_check/`](dft_check/).
+section 6 and [`dft_check/`](dft_check/); a comparison of two published foundation models with
+that DFT reference is in section 6 and [`foundation_check/`](foundation_check/).
 
 ## 3. The four models
 
@@ -253,7 +261,8 @@ Built-in and C were retrained for 80 epochs (Stage Two over epochs 61–80, all 
 Both models improve by the same amount on test molecules, and the seed-0 Built-in − C
 difference is unchanged (IE 39 → 40 meV), the same size as seed noise at 40 epochs. The null
 result for C therefore holds at 80 epochs (one seed). Held-out gap errors do not improve.
-Validation energy was still falling slightly at epoch 80.
+Validation energy was still falling slightly at epoch 80. Details and training logs:
+[`docs/results/convergence80/`](docs/results/convergence80/FINDINGS.md).
 
 ### NVE stability (seed 0)
 
@@ -283,8 +292,32 @@ On the test set, the scatter of xTB around DFT is larger than the models' gap er
 xTB, so at this scale the reference method, not the conditioning scheme, limits accuracy
 relative to DFT. On the phenoxazine scaffold xTB tracks DFT more closely, so the models'
 larger held-out errors reflect transfer to a new scaffold rather than worse labels. The
-models are still trained and evaluated against GFN2-xTB only. Details:
-[`dft_check/FINDINGS.md`](dft_check/FINDINGS.md).
+models are still trained and evaluated against GFN2-xTB only. Details, figure and files:
+[`dft_check/`](dft_check/).
+
+### Follow-up: foundation models against the same DFT reference
+
+A second addition, written up as a separate report
+([`foundation_check/report/report.pdf`](foundation_check/report/report.pdf)). Two published
+potentials that take charge and spin as input, both trained on OMol25
+(ωB97M-V/def2-TZVPD), were used as published, without fine-tuning, for single points of the same
+38 molecules in the same three states and geometries:
+
+| Predictor (errors vs. DFT, meV) | IE MAE | IE scatter | S–T MAE | S–T scatter |
+| --- | --- | --- | --- | --- |
+| UMA small (`uma-s-1p2p1`, task `omol`) | 59 | 29 | 49 | 44 |
+| MACE-OMOL-0 extra-large | 281 | 395 | 262 | 279 |
+| GFN2-xTB (the ablation's labels) | 4,588 | 254 | 654 | 170 |
+
+*Scatter* is the error left after removing the mean offset. UMA agrees with the reference closely
+and uniformly. MACE-OMOL-0, which uses the same built-in embedding as the ablation's Built-in
+model, is accurate on most molecules but misses the IE of four dibenzofuran and
+dibenzothiophene derivatives by 0.7–4.3 eV and two S–T gaps by 1.4–2.3 eV. Both are far closer
+to DFT than raw xTB in absolute terms. Caveats: OMol25's functional and basis differ from the
+reference, overlap between OMol25 and these fragments was not checked, and the set is 38
+molecules at one geometry each. Licences: MACE-OMOL-0 is academic non-commercial (ASL); UMA is
+under the FAIR Chemistry License v1. Tables, figures and files:
+[`foundation_check/`](foundation_check/).
 
 ### Interpretation
 
@@ -304,13 +337,17 @@ mace-cs/
 ├── dataset/        SMILES → geometries → GFN2-xTB labels (fragments, sampling, xtb_pipeline)
 ├── models/         state handling and offset, FiLM model C, model factory, data, training loop
 ├── scripts/        command-line entry points: dataset build and checks, training, timing, run queue
-├── tests/          unit tests for the pipeline, the models and the evaluation (70 tests)
-├── dft_check/      spot check of the GFN2-xTB labels against DFT (PySCF scripts, results)
+├── tests/          unit tests for the pipeline, the models and the evaluation (70 tests, run in CI)
+├── dft_check/      spot check of the GFN2-xTB labels against DFT (PySCF scripts, results, 12 tests)
+├── foundation_check/  UMA and MACE-OMOL-0 on the DFT-check molecules (scripts, results, 13 tests,
+│                   separate report in report/)
 ├── data/           molecules.json and manifest.json (splits and hashes); labelled structures are
 │                   regenerated, not committed
-├── docs/           code guide, walkthrough notebook, decisions log, setup log, notes on MACE's
+├── docs/           code guide, walkthrough notebooks, decisions log, setup log, notes on MACE's
 │   │               built-in charge/spin embedding
-│   ├── results/    summary tables and learning curves of the final runs
+│   ├── report/     final ablation report (PDF, LaTeX source, figures)
+│   ├── results/    summary tables and learning curves of the final runs; convergence80/ for
+│   │               the 80-epoch check
 │   └── figures/    figures used in this README
 ├── .github/        CI: ruff check, ruff format --check, pytest
 └── Dockerfile      multi-stage CPU image (Dockerfile.single: naive size baseline)
@@ -343,7 +380,9 @@ ASE 3.30.0, RDKit 2026.09.3, tblite 0.8.0. The exact solve is in the lock files 
 ### 8.2 Tests
 
 ```bash
-pytest -q tests/        # 70 tests: data pipeline, models and evaluation
+pytest -q tests/        # 70 tests: data pipeline, models and evaluation (the CI run)
+pytest -q dft_check/    # 12 tests: needs pip install pyscf pyscf-dispersion
+pytest -q foundation_check/   # 11 unit tests + 2 integration tests that skip unless the model is installed
 ```
 
 The model tests check, for all four models, rotation and translation invariance of the
@@ -394,7 +433,15 @@ done
 Both scripts skip work that is already done, so an interrupted run is resumed by repeating
 the same command.
 
-### 8.6 Docker
+### 8.6 DFT check and foundation-model comparison
+
+The DFT single points ran with PySCF on a remote 4-core machine; every raw result is stored, so
+the tables can be rebuilt without rerunning DFT. Commands are in
+[`dft_check/README.md`](dft_check/README.md) and
+[`foundation_check/README.md`](foundation_check/README.md); UMA needs its own environment
+([`foundation_check/UMA_SETUP_GUIDE.md`](foundation_check/UMA_SETUP_GUIDE.md)).
+
+### 8.7 Docker
 
 A multi-stage `Dockerfile` (CPU only) builds a wheel of `models` and `dataset` in a build
 stage, then installs only that wheel, CPU-only PyTorch and the runtime dependencies into a
@@ -457,15 +504,21 @@ All 70 tests pass inside `mace-cs:test` with networking disabled
   simulations; they measure smoothness, not accuracy.
 
 Every deviation from the original plan (pilot run, Stage Two, power loss, dataset size, NVE
-protocol) is recorded with its date and reason in [`docs/DECISIONS_LOG.md`](docs/DECISIONS_LOG.md).
+protocol, convergence check, DFT check, foundation-model comparison) is recorded with its date and reason in [`docs/DECISIONS_LOG.md`](docs/DECISIONS_LOG.md).
 
 ## 10. Documentation
 
-- [`docs/code_guide.md`](docs/code_guide.md): every function in `dataset/`, `models/` and
-  `scripts/`: what it does, inputs and outputs with shapes and units, why it is written that
+- [`docs/report/report.pdf`](docs/report/report.pdf): the full ablation report (version 1.0);
+  [`foundation_check/report/report.pdf`](foundation_check/report/report.pdf): the separate
+  foundation-model report (version 1.0).
+- [`docs/code_guide.md`](docs/code_guide.md): every function in `dataset/`, `models/`,
+  `scripts/` and `dft_check/`: what it does, inputs and outputs with shapes and units, why it is written that
   way, which test checks it, and how to debug it.
 - [`docs/walkthrough_C_film.ipynb`](docs/walkthrough_C_film.ipynb): model C step by step on
   carbazole, from xTB labels to FiLM scales and shifts, symmetry checks and a short NVE run.
+- [`docs/walkthrough_dft_pyscf.ipynb`](docs/walkthrough_dft_pyscf.ipynb): the DFT check step by
+  step in PySCF, from water to three states of a test molecule, the stability analysis, and the
+  findings table rebuilt from the stored results.
 - [`docs/DECISIONS_LOG.md`](docs/DECISIONS_LOG.md): every design decision and deviation, with
   date, reason and evidence.
 - [`docs/setup_log.md`](docs/setup_log.md) and
@@ -475,7 +528,12 @@ protocol) is recorded with its date and reason in [`docs/DECISIONS_LOG.md`](docs
 ## 11. Acknowledgements and tools
 
 Built on [MACE](https://github.com/ACEsuit/mace) (mace-torch), e3nn, ASE, RDKit and tblite.
-The built-in charge and spin embedding used as a baseline is part of mace-torch.
+The built-in charge and spin embedding used as a baseline is part of mace-torch. The DFT check
+uses [PySCF](https://pyscf.org) with pyscf-dispersion. The foundation-model comparison uses
+MACE-OMOL-0 ([ACEsuit/mace-foundations](https://github.com/ACEsuit/mace-foundations), Academic
+Software License) and UMA ([fairchem](https://github.com/facebookresearch/fairchem), FAIR
+Chemistry License v1), both trained on OMol25 (Levine et al., 2025); this work used UMA
+(Wood et al., 2025).
 
 Code in this repository was written with the help of an AI coding assistant (Claude, by
 Anthropic). Every function is covered by a test or an independent check, and I have reviewed

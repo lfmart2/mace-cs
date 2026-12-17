@@ -1,7 +1,9 @@
-# Code guide: every function in `dataset/`, `models/` and `scripts/`
+# Code guide: every function in `dataset/`, `models/`, `scripts/` and `dft_check/`
 
 Project: MACE charge–spin conditioning ablation (github.com/lfmart2/mace-cs).
 Written 2026-12-11 from the project-file copies of the code (the versions pushed to GitHub on 2026-12-10, commit 2927761).
+Updated 2026-12-16: section 20 (`dft_check/`, the PySCF DFT spot check), `run_convergence.sh` in section 15,
+and the DFT tests in section 16. Companion notebook for section 20: `docs/walkthrough_dft_pyscf.ipynb`.
 Labels are GFN2-xTB throughout; nothing here is DFT.
 
 ## 0. How to use this guide
@@ -63,6 +65,13 @@ SMILES ──fragments.py──► molecules.json (180 family + 20 phenoxazine, 
    │    ──► results/eval/*.json, results/summary.{json,md}
    └─▼ models/md.py + scripts/nve.py
         10 ps NVE stability tests ──► results/nve/<run>/*.json
+
+Label check, outside the models (section 20; PySCF, not used for training):
+ data/splits/{test,heldout_scaffold}.extxyz
+   ▼ dft_check/export_dft_inputs.py   xTB singlet minima ──► xyz/<mol>.xyz + xtb_reference.json
+   ▼ dft_check/dft_single_points.py   ωB97X-D3(BJ)/def2-SVP, 3 states ──► <mol>_<state>.json
+   ▼ dft_check/stability_check.py     UKS internal stability ──► <mol>_<state>_stability.json
+   ▼ dft_check/compare_dft_xtb.py     xTB − DFT gap statistics ──► summary.{md,json}, per_molecule.csv, parity.pdf
 ```
 
 What happens to one molecule inside a model's forward pass (model C):
@@ -735,6 +744,12 @@ Slope of a straight-line fit of E_tot(t), in meV/atom/ps. Checked by `::test_dri
   `run_queue.sh`. Pass `--dtype float32` for anything you want to compare with them.
 - **Debug run:** `python -u scripts/train.py --model C --limit 50 --epochs 2 --dtype float32 --run_dir runs/debug_C`.
 
+### `run_convergence.sh`
+Convergence check (DL 28): Built-in and C, seed 0, 80 epochs with Stage Two from epoch 61
+(`--stage_two_start 60`), everything else as `run_queue.sh`. Writes new directories
+`runs/conv80_<model>_L1_s0`, so the main runs are never touched; resumable and skips finished
+runs like the queue. Results: `models/convergence80/FINDINGS.md` in the project files.
+
 ### `run_queue.sh`
 Runs the 12 production runs in order (seed 0 of C, A, Built-in, B; then seeds 1, 2) with
 identical settings; skips runs with `results.json`; resumes runs with `last.pt`; stops at the
@@ -784,6 +799,7 @@ first failure and `--pdb` to drop into the debugger there.
 | `tests/test_sampling.py` | relaxation, Hessian vs ASE Vibrations, harmonic sampling energy, MD reproducibility, provenance counts |
 | `tests/test_models.py` | states, offsets, FiLM identity and equivariance, C = MACE at identity, invariance, equivariance, permutation, finite-difference forces, state dependence, mixed batches, gradients reach state parameters, parameter order, identical offsets |
 | `tests/test_eval.py` | error metrics, same-geometry gaps, seed statistics, drift, MD events, NVE harness (EMT), calculator, `load_run` round trip |
+| `dft_check/test_dft_check.py` | 12 tests: export selection and XYZ round trip, open-shell guess electron counts, water IE within 12.0–13.2 eV (independent physical check), singlet-orbital guess reaches the same triplet as the default guess, the no-dispersion variant differs only by the D3 energy, statistics on known numbers, ranks with ties, flags, end-to-end comparison, stability replacement. Needs PySCF and pyscf-dispersion, so it is **not** in the CI run; run it with `cd dft_check && OPENBLAS_NUM_THREADS=1 pytest -q test_dft_check.py` (about 10 s). |
 
 Small test models use 8 channels, max_ell 2, correlation 2 and float64, so tolerances can be
 1e-9; the checks do not depend on size. Model C is always tested with **randomised** FiLM
@@ -868,3 +884,215 @@ None of these changes a reported number; they are worth knowing and, where marke
    use `run_queue.sh` / `nve.py` settings when reproducing.
 5. **`load_run` changes the global default dtype**; in a notebook, call
    `torch.set_default_dtype(...)` again afterwards if you build other models.
+
+---
+
+## 20. `dft_check/`: the DFT spot check of the xTB labels (PySCF)
+
+**What it is.** A check of the reference labels, not of the models (DL 29, 29a, 30, 30a in the
+project's decisions log; findings in `dft_check/FINDINGS.md`). For all 18 test molecules and all
+20 held-out phenoxazines, at each molecule's GFN2-xTB singlet minimum, it computes the vertical
+IE and S–T gap with one DFT method and compares them with the xTB values at the same geometry.
+The models stay trained on, and compared against, xTB; nothing here is "DFT accuracy".
+
+**Method in one line.** ωB97X-D3(BJ)/def2-SVP, density fitting with def2-universal-jkfit, RKS
+for the singlet, UKS for the cation and triplet (ΔSCF: two separate SCF solutions, energy
+difference), open shells started from the singlet orbitals, internal stability analysis of
+every open-shell solution.
+
+**The physics in four equations** (energies are total SCF energies at one fixed geometry R):
+
+```
+IE_vert(R) = E_UKS[N−1 electrons, M = 2](R) − E_RKS[N electrons, M = 1](R)
+ΔE_ST(R)   = E_UKS[N electrons, M = 3](R)   − E_RKS[N electrons, M = 1](R)
+⟨S²⟩_exact = S(S+1) = 0.75 (doublet), 2.00 (triplet);  spin contamination = ⟨S²⟩ − ⟨S²⟩_exact
+error      = xTB − DFT;  shift = mean(error);  scatter = mean|error − shift|
+```
+
+**Running environment.** The production run was on a 4-core JupyterHub server with PySCF 2.13.
+Locally, `pip install pyscf pyscf-dispersion` in the `mace-cs` environment is enough (tested in
+the cloud with PySCF 2.15.1 beside torch 2.15 and mace-torch 0.3.17). Always set
+`OPENBLAS_NUM_THREADS=1` **before** NumPy is imported: PySCF parallelises with OpenMP, and a
+second BLAS thread pool inside it made the run 2.7× slower.
+
+Repository layout: the four scripts and the test file sit directly in `dft_check/`; stored
+results are in `dft_check/results/` (`dft/`, `stability/`, `xtb_reference.json`, `comparison/`,
+`comparison_before_stability/`, logs).
+
+### 20.1 `export_dft_inputs.py` (runs in `mace-cs`, seconds)
+
+#### `sha256(path)` — L34
+File hash of the source split, stored in `xtb_reference.json` so the comparison traces to the data.
+
+#### `select_singlet_minima(frames)` — L38
+- **Does:** keeps records with `source == "min"` and `source_state == "singlet"`, groups them by
+  molecule, and returns one entry per molecule with symbols, positions and the xTB energy of
+  each of the three states.
+- **In / Out:** list of `Atoms` from a split file → `{mol_id: {mol_id, smiles, geom_id, symbols,
+  positions [N][3] Å, xtb_energy_eV {singlet, cation, triplet}}}`.
+- **Why:** the singlet minimum is one well-defined geometry per molecule that every model also
+  saw labelled in all three states; checking that the three records share coordinates (to 1e-8 Å)
+  guarantees the xTB gaps are true same-geometry differences.
+- **Checked by:** `test_dft_check.py::test_select_singlet_minima_picks_min_records_and_gaps`,
+  `::test_select_singlet_minima_rejects_mismatched_geometry`.
+- **If it breaks:** "no singlet-minimum label for [...]" means a relaxation of that molecule was
+  quarantined during the dataset build; look it up in `data/quarantine.jsonl`.
+
+#### `write_xyz(path, entry, split)` — L73
+Plain XYZ; the comment line is JSON (`mol_id`, `smiles`, `geom_id`, `xtb_energy_eV`, `split`),
+coordinates with 10 decimals. Checked by `::test_xyz_round_trip` (with `read_xyz`).
+
+#### `main()` — L82
+For each `--splits` file: select, write `<out>/xyz/<mol_id>.xyz`, collect xTB IE and S–T gap
+per molecule; write `<out>/xtb_reference.json` with the source hashes.
+
+### 20.2 `dft_single_points.py` (runs with PySCF; minutes per molecule)
+
+Constants: `HARTREE_TO_EV = 27.211386245988` (CODATA 2018, same as ASE), `STATES` as in the
+dataset (name → charge, multiplicity).
+
+#### `read_xyz(path)` — L45
+- **Out:** `(symbols: list[str], coords [N,3] Å, meta: dict)`; the comment line is parsed as
+  JSON, `mol_id` defaults to the file name. Raises if the atom count does not match line 1.
+
+#### `build_molecule(symbols, coords, charge, mult, basis, verbose=3)` — L64
+PySCF `gto.M(...)` in Å. **Unit and convention trap:** PySCF's `spin` is 2S = number of unpaired
+electrons = multiplicity − 1, not the multiplicity (MACE's `total_spin` *is* the multiplicity).
+`mol.nelectron` = ΣZ − charge; `mol.nao_nr()` = number of basis functions (231 for the 21-atom
+test_009 in def2-SVP).
+
+#### `make_scf(mol, xc, dispersion, density_fit)` — L77
+- **Does:** `dft.RKS` if `mol.spin == 0`, else `dft.UKS`; functional `wb97x-d3bj`; `conv_tol = 1e-9` Eh;
+  density fitting with `def2-universal-jkfit` (approximates the four-centre Coulomb and exchange
+  integrals with three-centre ones; much faster, errors far below the effects measured here).
+- **The functional name:** in PySCF `"wb97x-d3bj"` is ωB97X-V's exchange–correlation part
+  without its VV10 non-local term, plus D3(BJ) from `pyscf-dispersion`. `"wb97x-d"` is not
+  supported. With `dispersion=False` the same functional runs as `xc = "wb97x-v"`, `nlc = False`.
+- **Why the no-dispersion variant is safe:** D3(BJ) depends only on the geometry, not on charge
+  or spin, so it is the same number in all three states and cancels exactly in the IE and S–T gap.
+- **Checked by:** `::test_no_dispersion_variant_differs_only_by_d3_energy`.
+
+#### `open_shell_guess(singlet_mo, n_electrons, mult)` — L92
+- **Does:** builds a UKS starting density from the converged singlet orbitals C (`[n_ao, n_mo]`):
+  `n_α = (n_el + n_unpaired)/2`, `n_β = n_el − n_α`, `D_σ = C · diag(occ_σ) · Cᵀ`. For the cation
+  the singlet HOMO is emptied in β; for the triplet the β HOMO electron moves to the α LUMO.
+- **Out:** `ndarray [2, n_ao, n_ao]` (α and β densities).
+- **Why:** PySCF's default atomic (minao) guess made a triplet oscillate for more than 18 minutes
+  in the cloud test; the singlet orbitals are already the right shape.
+- **Checked by:** `::test_open_shell_guess_has_right_electron_counts` (tr(D_σ S) = n_σ for the
+  water triplet 6/4 and cation 5/4), `::test_singlet_orbital_guess_reaches_same_triplet_as_default_guess`.
+- **Caveat:** a good guess finds *a* solution quickly, not necessarily the lowest one; that is
+  what the stability check is for (20.3).
+
+#### `run_state(symbols, coords, state, basis, xc, dispersion, density_fit, use_gpu, verbose=3, singlet_mo=None, diis_cycles=50)` — L112
+- **Does:** one SCF. DIIS for at most 50 cycles; if not converged, the second-order (Newton)
+  solver continues from the last density for up to 50 more. Computes ⟨S²⟩ for open shells.
+- **Out:** dict with `energy_Eh`, `energy_eV`, `dispersion_Eh`, `converged`, `guess`,
+  `diis_cycles`, `second_order_fallback`, `s2`, `s2_exact`, `spin_contamination`, `n_ao`,
+  `n_electrons`, `wall_s`, and `_mo_coeff` (singlet only, kept in memory for the open-shell
+  guess, never written to JSON).
+- **Checked by:** `::test_water_vertical_ie_is_physical` (independent check: water's experimental
+  vertical IE is 12.6 eV; this method lands within 12.0–13.2 eV, ⟨S²⟩ within 0.05).
+- **Production facts:** 114/114 converged; 4 triplets needed the Newton fallback; about 80 s per
+  state for a 21-atom molecule on 4 cores.
+
+#### `environment(use_gpu)` — L182 and `gpu_available()` — L212
+Records PySCF/NumPy/Python versions, host, CPU, OpenMP threads, GPU and whether
+`pyscf-dispersion` is importable (project rule: record versions). `gpu_available` returns True
+only if CuPy and GPU4PySCF import and a GPU is visible; the run used the CPU.
+
+#### `main()` — L222
+For each XYZ: works out which states are still missing (`<mol_id>_<state>.json` absent), always
+(re)computes the singlet first if an open shell is missing (its orbitals are the guess), runs the
+states, writes each JSON through a `.tmp` file renamed last (a partial file never counts as done).
+Resumable: rerun the same command. Refuses to run `wb97x-d3bj` without `pyscf-dispersion`
+unless `--no-dispersion` is given.
+
+### 20.3 `stability_check.py`
+
+#### `check(symbols, coords, state, singlet_mo, basis, xc, max_rounds)` — L27
+- **Does:** reconverges the open shell exactly as `run_state` does (same guess, DIIS then Newton),
+  then up to `max_rounds` times: PySCF's internal stability analysis (`mf.stability(return_status=True)`
+  looks for an orbital rotation, within UKS, that lowers the energy); if unstable, restarts the
+  SCF from the rotated orbitals.
+- **Out:** `E_initial_Eh`, `E_final_Eh`, `lowering_meV`, `stable_per_round`, `stable_at_end`,
+  `converged`, `s2_final`.
+- **Why:** an SCF can converge to a saddle point. Here 14 of 38 UKS triplets were saddle
+  points, lowered by 8–285 meV; all 38 cations were stable. The final numbers use the stable
+  energies.
+- **Checked by:** `compare_dft_xtb.apply_stability` refuses a stability file whose
+  `E_initial_Eh` does not reproduce the main run (all matched to 6e-10 Eh); the cloud test on
+  test_009's triplet found the same 20 meV lowering as the production run.
+
+#### `main()` — L58
+For each XYZ and each requested open-shell state: singlet first (guess), then `check`, one
+`<mol_id>_<state>_stability.json` per state, resumable. Much slower than the single points
+(each stability analysis solves an eigenvalue problem over orbital rotations): about 20 h for
+all 76 open shells on 4 cores.
+
+### 20.4 `compare_dft_xtb.py` (NumPy only; seconds)
+
+#### `load_dft(results)` — L40
+`{mol_id: {state: record}}` from every JSON in the results folder.
+
+#### `apply_stability(dft, stability, tol_Eh=1e-5)` — L48
+Replaces each open-shell energy by `E_final_Eh`, keeps the old value as
+`energy_Eh_first_solution`, updates ⟨S²⟩; raises `ValueError` if `E_initial_Eh` differs from the
+main result by more than `tol_Eh` (not the same calculation). Returns notes for states lowered
+by more than 0.05 meV. Checked by `::test_apply_stability_replaces_energy_and_checks_identity`.
+
+#### `rankdata(x)` — L79
+Average ranks with ties sharing the mean rank, as `scipy.stats.rankdata`; written out so the
+script needs only NumPy on the server. Checked by `::test_rankdata_ties`.
+
+#### `stats(xtb, dft)` — L91
+Over molecules, for `error = xtb − dft` (eV in, meV out): `MSE` (mean signed = the shift), `MAE`,
+`RMSE`, `MAE_shift_removed` (= mean |error − shift|, the scatter around a constant offset),
+Pearson r and Spearman ρ (Pearson r of the ranks), the latter only for n ≥ 3 and non-constant
+data. Checked by `::test_stats_on_known_numbers`.
+
+#### `build_table(reference, dft, s2_tol)` — L112
+One row per molecule with all three DFT states: xTB and DFT IE and S–T gap, ⟨S²⟩ of cation and
+triplet, stability lowerings, and `flags` (SCF not converged, still unstable, |⟨S²⟩ − exact| >
+`s2_tol` = 0.1). Flagged molecules are kept and listed, never dropped. Checked by
+`::test_build_table_flags_spin_contamination_and_skips_incomplete`.
+
+#### `summarise(rows)` — L147
+`stats` for IE and S–T for every combination of {all, unflagged} × {test, heldout_scaffold, any}.
+
+#### `fmt(v, nd)` — L163, `write_markdown(path, rows, summary, method)` — L167, `parity_plot(path, rows)` — L205
+Formatting, the Markdown summary and per-molecule table, and the two-panel parity plot (xTB vs
+DFT with the line DFT + mean shift).
+
+#### `main()` — L234
+Load → optional `apply_stability` → table → summary → `per_molecule.csv`, `summary.json`,
+`summary.md`, `parity.pdf`. Checked end to end by `::test_compare_end_to_end`. To reproduce the
+final tables from the stored results:
+```bash
+python dft_check/compare_dft_xtb.py --reference dft_check/results/xtb_reference.json \
+    --results dft_check/results/dft --stability dft_check/results/stability --out /tmp/cmp
+```
+
+### 20.5 Debugging the DFT runs
+
+| Symptom | Likely cause | What to do |
+|---|---|---|
+| Very slow, CPU at 100% on all cores but little progress | nested OpenMP + OpenBLAS threads | set `OPENBLAS_NUM_THREADS=1` before starting Python |
+| `SCF not converged` after 50 DIIS cycles | hard open shell (seen for 4 triplets) | the Newton fallback runs automatically; check `second_order_fallback` in the JSON |
+| ⟨S²⟩ far above 0.75 or 2.0 | spin contamination, or a broken-symmetry solution | the comparison flags > 0.1; run `stability_check.py` for that state |
+| Triplet energy changes after the stability check | the first solution was a saddle point | expected for 1 in 3 triplets here; use `--stability` in the comparison |
+| `ValueError: E_initial ... does not match` | stability run used other geometry, basis or settings | rerun `stability_check.py` with the same XYZ and defaults |
+| `pyscf-dispersion is not installed` | package missing | `pip install pyscf-dispersion`, or `--no-dispersion` (identical gaps) |
+| `KeyError`/unknown functional for `wb97x-d` | not available in PySCF | use the default `wb97x-d3bj` |
+| Energies differ from the stored JSON by ~1e-8 Eh | different machine or BLAS | expected; the gaps change by far less than 1 meV |
+
+### 20.6 What the numbers mean (summary of FINDINGS.md)
+
+xTB − DFT, stable solutions: vertical IE shift +4.36 eV (test) and +4.79 eV (held-out), scatter
+260 and 85 meV, r 0.85 and 0.96; S–T gap shift −0.70 and −0.61 eV, scatter 244 and 93 meV,
+r 0.55 and 0.81. The models' errors against xTB on the test set (IE 166–204, S–T 93–112 meV) are
+smaller than the xTB–DFT scatter, so the labels, not the conditioning scheme, bound accuracy
+against DFT; and because xTB tracks DFT *better* on the held-out phenoxazines, the models'
+larger held-out errors come from transfer to a new scaffold, not from worse labels. Scope:
+38 minima, one functional, a small basis without diffuse functions (DFT IEs probably 0.1–0.3 eV
+low), ΔSCF triplets.
